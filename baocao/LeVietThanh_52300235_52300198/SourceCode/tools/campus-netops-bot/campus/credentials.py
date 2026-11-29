@@ -9,7 +9,7 @@ from __future__ import annotations
 import os
 import threading
 
-DEFAULT_PATH = os.path.expanduser(r"~/.claude/campus-lab-credentials.md")
+DEFAULT_PATH = os.path.expanduser(r"~/campus-lab-credentials.md")
 
 
 class CredentialError(Exception):

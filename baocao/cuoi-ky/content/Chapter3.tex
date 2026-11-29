@@ -46,8 +46,6 @@ Kiến trúc có ba mặt phẳng: dữ liệu (switch, tường lửa, Edge, ro
 
 \subsection{Sơ đồ vật lý và sơ đồ logic}\label{sec:so_do}
 
-Sơ đồ vật lý (Hình~\ref{fig:kien_truc_tong_the_campus}) thể hiện toàn bộ thiết bị và đấu nối cổng của hệ thống trên EVE-NG: 74 node, 107 phân đoạn mạng, nhãn cổng và địa chỉ giao diện.
-
 \afterpage{\begin{landscape}
 \begin{figure}[p]
     \centering
@@ -57,10 +55,7 @@ Sơ đồ vật lý (Hình~\ref{fig:kien_truc_tong_the_campus}) thể hiện to�
     \caption{Sơ đồ vật lý của hệ thống trên EVE-NG}
     \label{fig:kien_truc_tong_the_campus}
 \end{figure}
-\end{landscape}}
-
-Sơ đồ logic (Hình~\ref{fig:so_do_logic}) thể hiện hệ thống ở lớp 3: subnet và gateway của từng VLAN, các mạng transit, miền định tuyến (OSPF Area~0 tại Campus chính, eBGP underlay với hai nhà cung cấp, OMP và overlay IPsec giữa các Edge) và vị trí các dịch vụ.
-
+\end{landscape}
 \begin{figure}[p]
     \centering
     \makebox[\textwidth][c]{\hspace*{-1.5cm}\resizebox{18cm}{!}{%
@@ -125,6 +120,12 @@ Sơ đồ logic (Hình~\ref{fig:so_do_logic}) thể hiện hệ thống ở lớ
     \caption{Sơ đồ logic của hệ thống: subnet, gateway và miền định tuyến}
     \label{fig:so_do_logic}
 \end{figure}
+\clearpage}
+
+Sơ đồ vật lý (Hình~\ref{fig:kien_truc_tong_the_campus}) thể hiện toàn bộ thiết bị và đấu nối cổng của hệ thống trên EVE-NG: 74 node, 107 phân đoạn mạng, nhãn cổng và địa chỉ giao diện.
+
+Sơ đồ logic (Hình~\ref{fig:so_do_logic}) thể hiện hệ thống ở lớp 3: subnet và gateway của từng VLAN, các mạng transit, miền định tuyến (OSPF Area~0 tại Campus chính, eBGP underlay với hai nhà cung cấp, OMP và overlay IPsec giữa các Edge) và vị trí các dịch vụ.
+
 
 \subsection{Thiết kế chi tiết từng site}
 

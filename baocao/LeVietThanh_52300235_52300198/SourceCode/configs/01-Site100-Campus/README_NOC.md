@@ -66,9 +66,9 @@ ryu-manager --ofp-tcp-listen-port 6653 campus_switch_13.py campus_noc_monitor.py
 - **Mất gói dữ liệu** = ping liên tục từ controller tới host sau Access (gửi đều theo chu kỳ, mất = không trả lời sau 1 s).
 - Sau mỗi lần cây đổi, controller phát **RARP thay cho host** đi theo đường mới để Core-SW1/2 (switch truyền thống) học lại vị trí MAC ngay – thiếu bước này dữ liệu mất ~11–12 s.
 
-Chạy bộ thử tự động (ghi `log/sdn-eval/`): `.claude/skills/campus-network-lab/scripts/lab/sdn_recovery_test.py`
+Chạy bộ thử tự động (ghi `log/sdn-eval/`): `scripts/lab/sdn_recovery_test.py`
 
-Cắt **thật** (hạ tap trên host 1) và đẩy kết quả lên tab Kịch bản: `.claude/skills/campus-network-lab/scripts/lab/sdn_realcut_test.py --cases A4-D1,D1-C1,D2-C1,A4-D1+D2-C1` (hoặc `--node 8 --node-hold 60` để tắt hẳn một OVS). Tap = `vunl6_<node>_<N-3>` với cổng `ensN`.
+Cắt **thật** (hạ tap trên máy chủ EVE-NG) và đẩy kết quả lên tab Kịch bản: `scripts/lab/sdn_realcut_test.py --cases A4-D1,D1-C1,D2-C1,A4-D1+D2-C1` (hoặc `--node 8 --node-hold 60` để tắt hẳn một OVS). Tap = `vunl6_<node>_<N-3>` với cổng `ensN`.
 
 ## Kết quả đo 04/10/2026 (host 1, ping 0,1 s tới PC-HanhChinh-S100)
 

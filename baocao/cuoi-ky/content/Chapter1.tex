@@ -8,37 +8,25 @@ Hai công nghệ Software-Defined Networking (SDN) và Software-Defined Wide Are
 
 \subsection{Mục tiêu thực hiện đề tài}
 
-Đề tài thiết kế, triển khai và kiểm chứng một mô hình mạng Campus đa cơ sở, trong đó mạng nội bộ cơ sở chính do SDN điều khiển và các cơ sở được kết nối bằng SD-WAN. Các mục tiêu cụ thể:
+Đề tài thiết kế, triển khai và kiểm chứng một mô hình mạng Campus đa cơ sở, trong đó mạng nội bộ cơ sở chính do SDN điều khiển và các cơ sở được kết nối bằng SD-WAN.
 
-\begin{itemize}
-    \item Thiết kế Campus chính theo mô hình Core--Distribution--Access với gateway dự phòng Virtual Router Redundancy Protocol (VRRP), định tuyến Open Shortest Path First (OSPF), cặp tường lửa Cisco Adaptive Security Virtual Appliance (ASAv) chạy High Availability (HA), vùng Demilitarized Zone (DMZ) và Server Farm; thiết kế mô hình chi nhánh rút gọn Firewall-as-Core cho ba cơ sở Cần Thơ, Đà Nẵng, Nha Trang.
-    \item Xây dựng quy hoạch VLAN, địa chỉ IP, System-IP, Transport Locator (TLOC) và số hiệu hệ tự trị Autonomous System Number (ASN) thống nhất cho toàn hệ thống.
-    \item Phát triển ứng dụng Controller Ryu theo OpenFlow 1.3 điều khiển toàn bộ switch lớp 2 Open vSwitch (OVS) tại cơ sở chính: học MAC theo VLAN, cây chuyển tiếp tính tập trung, tự phục hồi, kênh quản trị VLAN 99 không phụ thuộc STP, thêm VLAN và áp chính sách qua Application Programming Interface (API), cùng giao diện giám sát Campus SDN Console.
-    \item Triển khai Cisco SD-WAN (Viptela) kết nối các site qua hai nhà cung cấp Internet và MPLS với underlay Border Gateway Protocol (BGP), xác thực bằng Public Key Infrastructure (PKI), giao thức Overlay Management Protocol (OMP), giám sát đường hầm bằng Bidirectional Forwarding Detection (BFD), chính sách Service Level Agreement (SLA), định tuyến theo ứng dụng Application-Aware Routing (AAR) và cảnh báo sự cố qua email.
-    \item Cho người dùng các cơ sở ra Internet tại chỗ theo Direct Internet Access (DIA) qua Network Address Translation (NAT), có dự phòng; cung cấp các dịch vụ dùng chung Dynamic Host Configuration Protocol (DHCP), Domain Name System (DNS), Web, Mail, Syslog và bảo vệ bằng Access Control List (ACL) nhiều lớp.
-    \item Kiểm thử theo lớp, đo các tiêu chí đánh giá của đề cương và ghi nhận trung thực các hạn chế.
-\end{itemize}
+Về thiết kế, Campus chính được xây dựng theo mô hình Core--Distribution--Access với gateway dự phòng Virtual Router Redundancy Protocol (VRRP), định tuyến Open Shortest Path First (OSPF), cặp tường lửa Cisco Adaptive Security Virtual Appliance (ASAv) chạy High Availability (HA), vùng Demilitarized Zone (DMZ) và Server Farm; ba cơ sở Cần Thơ, Đà Nẵng, Nha Trang dùng mô hình chi nhánh rút gọn Firewall-as-Core. Toàn hệ thống dùng chung một quy hoạch thống nhất cho VLAN, địa chỉ IP, System-IP, Transport Locator (TLOC) và số hiệu hệ tự trị Autonomous System Number (ASN).
+
+Ở cơ sở chính, đề tài phát triển ứng dụng Controller Ryu theo OpenFlow 1.3 điều khiển toàn bộ switch lớp 2 Open vSwitch (OVS). Ứng dụng học MAC theo VLAN, tính cây chuyển tiếp tập trung, tự phục hồi khi có sự cố, duy trì kênh quản trị VLAN 99 không phụ thuộc STP, cho phép thêm VLAN và áp chính sách qua Application Programming Interface (API), đi kèm giao diện giám sát Campus SDN Console.
+
+Giữa các cơ sở, đề tài triển khai Cisco SD-WAN (Viptela) qua hai nhà cung cấp Internet và MPLS với underlay Border Gateway Protocol (BGP), xác thực bằng Public Key Infrastructure (PKI), giao thức Overlay Management Protocol (OMP), giám sát đường hầm bằng Bidirectional Forwarding Detection (BFD), chính sách Service Level Agreement (SLA), định tuyến theo ứng dụng Application-Aware Routing (AAR) và cảnh báo sự cố qua email. Người dùng các cơ sở ra Internet tại chỗ theo Direct Internet Access (DIA) qua Network Address Translation (NAT) và có đường dự phòng; các dịch vụ dùng chung Dynamic Host Configuration Protocol (DHCP), Domain Name System (DNS), Web, Mail, Syslog được bảo vệ bằng Access Control List (ACL) nhiều lớp. Cuối cùng, hệ thống được kiểm thử theo lớp và đo đầy đủ các tiêu chí đánh giá của đề cương.
 
 \subsection{Đối tượng và phạm vi nghiên cứu}
 
 Đối tượng nghiên cứu là hệ thống mạng Campus đa cơ sở trong môi trường đại học: chuyển mạch và phân đoạn VLAN, dự phòng lớp 2 và lớp 3, định tuyến nội bộ và liên miền, tường lửa và DMZ, SDN với OpenFlow, SD-WAN và các dịch vụ mạng nền tảng.
 
-Phạm vi thực hiện:
-\begin{itemize}
-    \item Mô hình được hiện thực trên nền tảng mô phỏng Emulated Virtual Environment -- Next Generation (EVE-NG) với 74 node: Campus chính (Site 100), ba cơ sở phụ (Site 200, 300, 400), trung tâm điều khiển SD-WAN (Site 900), hai router mô phỏng nhà cung cấp Internet, MPLS và một cơ sở mở rộng (Site 500). Switch Cisco dùng image IOS on Linux (IOL).
-    \item SDN áp dụng cho tầng Distribution và Access của Campus chính (sáu OVS); tầng Core và tường lửa giữ cơ chế truyền thống theo mô hình Hybrid SDN. Liên kết giữa các cơ sở do SD-WAN đảm nhận.
-    \item Mạng WAN mô phỏng dùng dải \texttt{203.0.113.0/24} và \texttt{100.64.0.0/10}; router nhà cung cấp Internet nối ra mạng thật của phòng lab. Mạng không dây và xác thực 802.1X nằm ngoài phạm vi.
-    \item Đánh giá theo tám mục tiêu kỹ thuật của thiết kế mạng (mở rộng, khả dụng, hiệu suất, bảo mật, quản lý, sử dụng, thích ứng, kinh tế), trong đó giữ đủ các chỉ số thuộc bảy nhóm tiêu chí của đề cương (hiệu năng, mở rộng, độ tin cậy, quản trị, bảo mật, Quality of Service (QoS), quy mô); thông lượng và độ trễ đo trong môi trường ảo hóa nên không phản ánh hiệu năng thiết bị thật.
-\end{itemize}
+Mô hình được hiện thực trên nền tảng mô phỏng Emulated Virtual Environment -- Next Generation (EVE-NG) với 74 node, gồm Campus chính (Site 100), ba cơ sở phụ (Site 200, 300, 400), trung tâm điều khiển SD-WAN (Site 900), hai router mô phỏng nhà cung cấp Internet, MPLS và một cơ sở mở rộng (Site 500); switch Cisco dùng image IOS on Linux (IOL). SDN được áp dụng cho tầng Distribution và Access của Campus chính (sáu OVS), còn tầng Core và tường lửa giữ cơ chế truyền thống theo mô hình Hybrid SDN; liên kết giữa các cơ sở do SD-WAN đảm nhận. Mạng WAN mô phỏng dùng dải \texttt{203.0.113.0/24} và \texttt{100.64.0.0/10}, trong đó router nhà cung cấp Internet nối ra mạng thật của phòng lab. Mạng không dây và xác thực 802.1X nằm ngoài phạm vi đề tài.
+
+Kết quả được đánh giá theo tám mục tiêu kỹ thuật của thiết kế mạng (mở rộng, khả dụng, hiệu suất, bảo mật, quản lý, sử dụng, thích ứng, kinh tế), trong đó giữ đủ các chỉ số thuộc bảy nhóm tiêu chí của đề cương (hiệu năng, mở rộng, độ tin cậy, quản trị, bảo mật, Quality of Service (QoS), quy mô). Thông lượng và độ trễ được đo trong môi trường ảo hóa nên không phản ánh hiệu năng thiết bị thật.
 
 \subsection{Phương pháp nghiên cứu}
 
-\begin{itemize}
-    \item Nghiên cứu tài liệu: các chuẩn và tài liệu kỹ thuật về OSPF, BGP, VRRP, BFD, OpenFlow 1.3, OVS, Ryu, Cisco ASA và Cisco SD-WAN.
-    \item Thiết kế: phân tích yêu cầu, xây dựng kiến trúc, sơ đồ vật lý và sơ đồ logic, quy hoạch địa chỉ, định tuyến, SDN, SD-WAN, dịch vụ và bảo mật.
-    \item Hiện thực: cấu hình từ dưới lên (underlay, controller, hạ tầng, dịch vụ, chính sách); phát triển ứng dụng Ryu bằng Python; quản lý cấu hình mọi thiết bị bằng Git.
-    \item Kiểm thử theo lớp: liên kết, lớp 2, lớp 3, dịch vụ, ứng dụng; mọi kết luận dựa trên đầu ra lệnh, bộ đếm hoặc bắt gói; các phép đo được tự động hóa bằng script để có thể chạy lại.
-\end{itemize}
+Đề tài kết hợp bốn phương pháp. Trước hết là nghiên cứu tài liệu, gồm các chuẩn và tài liệu kỹ thuật về OSPF, BGP, VRRP, BFD, OpenFlow 1.3, OVS, Ryu, Cisco ASA và Cisco SD-WAN. Từ đó, nhóm thiết kế hệ thống: phân tích yêu cầu, xây dựng kiến trúc, sơ đồ vật lý và sơ đồ logic, quy hoạch địa chỉ, định tuyến, SDN, SD-WAN, dịch vụ và bảo mật. Phần hiện thực được cấu hình từ dưới lên (underlay, controller, hạ tầng, dịch vụ, chính sách), ứng dụng Ryu được phát triển bằng Python và cấu hình mọi thiết bị được quản lý bằng Git. Cuối cùng, hệ thống được kiểm thử theo lớp, từ liên kết, lớp 2, lớp 3 đến dịch vụ và ứng dụng; mọi kết luận dựa trên đầu ra lệnh, bộ đếm hoặc bắt gói, và các phép đo được tự động hóa bằng script để có thể chạy lại.
 
 \subsection{Ý nghĩa thực tiễn và bố cục báo cáo}
 

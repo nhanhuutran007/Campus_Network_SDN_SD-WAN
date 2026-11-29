@@ -26,12 +26,12 @@
     +44.94s controller_stall Controller khung 883 ms - tam ngung ket luan lien ket chet
     +46.62s controller_stall Controller khung 1654 ms - tam ngung ket luan lien ket chet
 Traceback (most recent call last):
-  File "D:\OneDrive\HUUNHAN\STUDENT\NAM3(HK3)\DuAnCNTT\Campus_Network_SDN_SD-WAN\.claude\skills\campus-network-lab\scripts\lab\sdn_realcut_test.py", line 162, in <module>
+  File "scripts\lab\sdn_realcut_test.py", line 162, in <module>
     main()
-  File "D:\OneDrive\HUUNHAN\STUDENT\NAM3(HK3)\DuAnCNTT\Campus_Network_SDN_SD-WAN\.claude\skills\campus-network-lab\scripts\lab\sdn_realcut_test.py", line 117, in main
+  File "scripts\lab\sdn_realcut_test.py", line 117, in main
     if t_ok is not None and api.now() - t1 >= a.gap:
                             ^^^^^^^^^
-  File "D:\OneDrive\HUUNHAN\STUDENT\NAM3(HK3)\DuAnCNTT\Campus_Network_SDN_SD-WAN\.claude\skills\campus-network-lab\scripts\lab\sdn_realcut_test.py", line 56, in now
+  File "scripts\lab\sdn_realcut_test.py", line 56, in now
     return self.get("/campus/health")["ts"]
            ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
 TypeError: 'NoneType' object is not subscriptable

@@ -5,7 +5,7 @@ Quy tắc chấm (thang 0-10), giải thích đầy đủ ở Bảng tab:co_so_c
       Khả dụng : gián đoạn lớn nhất S1-S6, 3,6 s (SDN) và 5,9 s (RSTP giả lập xóa MAC đúng, biến thể thuận lợi nhất)
       Sử dụng  : tỷ lệ mất gói của người dùng trong 6 kịch bản cắt, 2,45 % và 7,62 %
       Thích ứng: % thời gian thoại thỏa SLA khi đường đang dùng bị thêm 200 ms trong 150 s, 95,3 % (có AAR) và 0,7 %
-  - Trục dấu †: chấm định tính theo bằng chứng trong báo cáo, không phải tỉ lệ từ số đo.
+  - Các trục q=True: chấm định tính theo bằng chứng trong báo cáo, không phải tỉ lệ từ số đo.
 Chạy: python ve_bieu_do_radar.py <out.png>
 """
 import sys
@@ -65,7 +65,7 @@ ax.plot(a, trad, color=TRAD, linewidth=2, linestyle="--", marker="o", markersize
         label="Mạng truyền thống (đối chứng)")
 
 for th, (name, t, p, q) in zip(ang, axes):
-    lab = name + (" †" if q else "")
+    lab = name
     val = "%s / %s" % (("%g" % t).replace(".", ","), ("%g" % p).replace(".", ","))
     x = np.sin(th)
     ha = "center" if abs(x) < 0.3 else ("left" if x > 0 else "right")
@@ -73,7 +73,7 @@ for th, (name, t, p, q) in zip(ang, axes):
             linespacing=1.4)
 
 ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.11), ncol=2, frameon=False, fontsize=15, labelcolor=INK)
-fig.text(0.5, 0.025, "Số dưới tên trục: truyền thống / đề xuất.  † chấm định tính, không phải tỉ lệ từ số đo.",
+fig.text(0.5, 0.025, "Số dưới tên trục: truyền thống / đề xuất. Mở rộng, Hiệu suất, Bảo mật, Quản lý, Kinh tế chấm định tính.",
          ha="center", fontsize=13, color=INK2)
 fig.subplots_adjust(left=0.2, right=0.8, top=0.86, bottom=0.18)
 fig.savefig(OUT, facecolor="white", bbox_inches="tight", pad_inches=0.15)

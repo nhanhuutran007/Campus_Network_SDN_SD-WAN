@@ -56,11 +56,11 @@
 	% --- PHẦN CUỐI CỦA BÁO CÁO ---
 	
 	% Tự động tạo TÀI LIỆU THAM KHẢO
-	% Lệnh này ép buộc hiển thị TẤT CẢ tài liệu trong file .bib
-    \nocite{*}
-    % Giữ tài liệu tham khảo trong đúng một trang: dãn dòng đơn, khoảng cách giữa các mục nhỏ
-    {\linespread{1.1}\selectfont
-    \setlength{\bibitemsep}{2pt}
+	% Chỉ liệt kê tài liệu được trích dẫn trong báo cáo (chia nhóm Tiếng Việt / Tiếng Anh bằng tach_tltk.py:
+    % pdflatex main; bibtex main; python tach_tltk.py; pdflatex main; pdflatex main)
+    % Giữ tài liệu tham khảo trong 2 trang: chữ small, dãn dòng 0.9, không cách giữa các mục
+    {\linespread{0.9}\small
+    \setlength{\bibitemsep}{0pt}
     \bibliography{tailieuthamkhao}}
 	
 	\input{appendix} % Phụ lục mã nguồn

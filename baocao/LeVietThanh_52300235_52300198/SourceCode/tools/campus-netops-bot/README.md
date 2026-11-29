@@ -2,7 +2,7 @@
 
 Bản sao của dự án [Netmiko-MCP-Telegram](https://github.com/nhanhuutran007/Netmiko-MCP-Telegram) (Trần Hữu Nhân), được điều chỉnh để vận hành lab EVE-NG của đồ án. Bản gốc giữ nguyên ở repo riêng.
 
-Người vận hành hỏi bằng ngôn ngữ tự nhiên qua Telegram, terminal hoặc MCP (Claude Desktop / MCP Inspector), ví dụ *"BFD của vEdge1-S300 có đủ phiên không?"*. Agent LangGraph (LLM chuẩn OpenAI: OpenRouter mặc định, đổi được sang Google AI Studio qua `.env`) chọn thiết bị, chạy lệnh qua console EVE-NG rồi tóm tắt kết quả.
+Người vận hành hỏi bằng ngôn ngữ tự nhiên qua Telegram, terminal hoặc MCP (MCP Inspector), ví dụ *"BFD của vEdge1-S300 có đủ phiên không?"*. Agent LangGraph (LLM chuẩn OpenAI: OpenRouter mặc định, đổi được sang Google AI Studio qua `.env`) chọn thiết bị, chạy lệnh qua console EVE-NG rồi tóm tắt kết quả.
 
 ## Giai đoạn 1 (đã xong): nền tảng chỉ đọc
 

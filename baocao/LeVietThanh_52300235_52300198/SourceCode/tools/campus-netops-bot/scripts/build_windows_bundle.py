@@ -98,7 +98,7 @@ def main():
     os.makedirs(os.path.join(DIST, "logs"))
     if a.with_secrets:
         step("secrets/credentials.md (chỉ netops + vManage)")
-        src = os.path.expanduser(r"~/.claude/campus-lab-credentials.md")
+        src = os.path.expanduser(r"~/campus-lab-credentials.md")
         rows = ["| Thiết bị | Tài khoản | Mật khẩu | Ghi chú |", "|---|---|---|---|"]
         with open(src, encoding="utf-8") as f:
             for line in f:

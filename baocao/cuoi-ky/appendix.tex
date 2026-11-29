@@ -2,7 +2,13 @@
 \section*{PHỤ LỤC}
 \phantomsection\addcontentsline{toc}{section}{PHỤ LỤC}
 
-\subsection*{A. Trích đoạn ứng dụng Ryu campus\_switch\_13.py}
+\setcounter{table}{0}\renewcommand{\thetable}{A.\arabic{table}}
+\setcounter{figure}{0}\renewcommand{\thefigure}{A.\arabic{figure}}
+\setcounter{lstlisting}{0}\renewcommand{\thelstlisting}{A.\arabic{lstlisting}}
+
+Phụ lục này bổ sung các nội dung không đưa vào phần chính của báo cáo: trích đoạn mã nguồn và cấu hình tiêu biểu (A.1--A.5), bảng tham số và bảng kiểm triển khai (A.6, A.7), hướng dẫn tái lập hệ thống và phép đo (A.8), hình ảnh minh chứng vận hành (A.9) và danh mục mã nguồn, dữ liệu nộp kèm (A.10).
+
+\subsection*{A.1 Trích đoạn ứng dụng Ryu campus\_switch\_13.py}
 
 \begin{lstlisting}[style=customcode, language=Python, caption={Đồ thị liên kết và tham số thăm dò của khối SDN}]
 DIST = (5, 8)
@@ -27,7 +33,7 @@ LINK_TIMEOUT = 2.0          # OVS<->OVS: mat probe > 2 s -> chet
 CORE_TIMEOUT = 3.5          # OVS<->Core
 \end{lstlisting}
 
-\begin{lstlisting}[style=customcode, language=Python, caption={Tính cây dữ liệu tập trung (rút gọn)}]
+\begin{lstlisting}[style=customcode, language=Python, caption={Tính cây dữ liệu tập trung}]
 def compute_data_tree(connected, link_up, frozen=None):
     """Goc = Core-SW1 neu con lien ket song toi no, nguoc lai Core-SW2.
     frozen: Access mat ket noi controller nhung van chay bang flow cu
@@ -55,9 +61,9 @@ def compute_data_tree(connected, link_up, frozen=None):
 \end{lstlisting}
 
 
-\subsection*{B. Chính sách tập trung trên vSmart}
+\subsection*{A.2 Chính sách tập trung trên vSmart}
 
-\begin{lstlisting}[style=customcode, caption={SLA class, AAR, data policy và control policy trên vSmart (rút gọn)}]
+\begin{lstlisting}[style=customcode, caption={SLA class, AAR, data policy và control policy trên vSmart}]
 policy
  sla-class SLA_REALTIME
   loss 2
@@ -132,9 +138,9 @@ apply-policy
   data-policy DP_BRANCH from-service
 \end{lstlisting}
 
-\subsection*{C. Cấu hình tường lửa chi nhánh}
+\subsection*{A.3 Cấu hình tường lửa chi nhánh}
 
-\begin{lstlisting}[style=customcode, caption={Giao diện, ACL, DHCP, IP SLA và tuyến trên Brand-FW Site 200 (rút gọn)}]
+\begin{lstlisting}[style=customcode, caption={Giao diện, ACL, DHCP, IP SLA và tuyến trên Brand-FW Site 200}]
 interface GigabitEthernet0/0.60
  vlan 60
  nameif vlan60
@@ -178,12 +184,227 @@ route outside1 0.0.0.0 0.0.0.0 10.2.1.2 2
 route outside2 9.9.9.9 255.255.255.255 10.2.1.6 1
 \end{lstlisting}
 
-\subsection*{D. Hướng dẫn tái lập hệ thống và phép đo}
-\setcounter{table}{0}\renewcommand{\thetable}{D.\arabic{table}}
+\subsection*{A.4 Cấu hình vEdge chi nhánh}
 
-Phụ lục này tóm tắt các bước dựng lại hệ thống và chạy lại các phép đo trong báo cáo. Toàn bộ topology nằm trong một tệp lab EVE-NG (\texttt{Campus Network SDN SD-WAN.unl}, 74 node, 107 phân đoạn mạng); cấu hình nguồn của từng thiết bị nằm trong thư mục \texttt{configs/} của kho mã, mỗi site một thư mục. Địa chỉ và tham số chính xem ở Bảng~\ref{tab:cac_site}, \ref{tab:vlan_campus_chinh}, \ref{tab:vlan_chi_nhanh} và \ref{tab:system_ip_tloc}.
+Khối lệnh dưới đây là cấu hình vEdge1 Site 200 (transport MPLS). Các vEdge chi nhánh khác dùng cùng khuôn, chỉ khác \texttt{host-name}, \texttt{system-ip}, \texttt{site-id}, số AS, địa chỉ giao diện và \texttt{color}; vEdge2 dùng color \texttt{biz-internet} và láng giềng BGP với router Internet. Phần tài khoản quản trị được lược bỏ.
 
-D.1. Thứ tự khởi động. Các nhóm node được bật theo thứ tự phụ thuộc, nhóm sau chờ nhóm trước sẵn sàng (Bảng~\ref{tab:thu_tu_khoi_dong}). Toàn bộ lab lên đủ sau khoảng 25--30 phút trên máy chủ 48 luồng, 188 GB RAM. Thứ tự này tránh hai lỗi đã gặp: OVS bật trước Controller làm bão broadcast trên VLAN 99, và vEdge bật trước vBond phải chờ thêm một chu kỳ kết nối lại.
+\begin{lstlisting}[style=customcode, caption={Cấu hình vEdge1 Site 200}]
+system
+ host-name               vEdge1-S200
+ system-ip               10.200.200.1
+ site-id                 200
+ organization-name       site-900
+ vbond 10.9.0.12
+!
+bfd app-route poll-interval 120000
+omp
+ no shutdown
+ graceful-restart
+ advertise connected
+ advertise static
+!
+security
+ ipsec
+  integrity-type ip-udp-esp esp
+!
+vpn 0
+ router
+  bgp 65010
+   neighbor 100.64.200.2
+    no shutdown
+    remote-as 64512
+    address-family ipv4-unicast
+ interface ge0/2
+  ip address 100.64.200.1/30
+  nat
+  tunnel-interface
+   encapsulation ipsec
+   color mpls
+   allow-service dhcp
+   allow-service dns
+   allow-service icmp
+   allow-service https
+   no allow-service sshd
+   no allow-service netconf
+  no shutdown
+ ip route 0.0.0.0/0 100.64.200.2
+!
+vpn 1
+ name LAN
+ interface ge0/0
+  ip address 10.2.1.2/30
+  no shutdown
+ interface ge0/3
+  ip address 10.2.2.1/30
+  no shutdown
+ ip route 0.0.0.0/0 vpn 0
+ ip route 10.2.0.0/16 10.2.1.1
+!
+vpn 512
+ interface eth0
+  ip dhcp-client
+  no shutdown
+\end{lstlisting}
+
+\subsection*{A.5 Cấu hình cặp tường lửa HA tại Campus chính}
+
+Khối lệnh dưới đây trích cấu hình FW-ASAv-Active: giao diện có địa chỉ chính và địa chỉ \texttt{standby}, failover qua Gi0/5, ACL cho DMZ, OSPF và IP SLA theo dõi đường ra Internet. Đơn vị Standby nhận cấu hình qua đồng bộ failover, chỉ khác dòng \texttt{failover lan unit secondary}.
+
+\begin{lstlisting}[style=customcode, caption={Trích cấu hình FW-ASAv-Active Site 100}]
+hostname FW-ASAv-Active
+interface GigabitEthernet0/0
+ nameif inside
+ security-level 100
+ ip address 10.1.2.1 255.255.255.248 standby 10.1.2.4
+interface GigabitEthernet0/1
+ nameif inside2
+ security-level 100
+ ip address 10.1.2.9 255.255.255.248 standby 10.1.2.12
+ ospf cost 20
+interface GigabitEthernet0/2
+ nameif outside
+ security-level 0
+ ip address 10.1.3.1 255.255.255.248 standby 10.1.3.4
+ ospf hello-interval 2
+interface GigabitEthernet0/3
+ nameif outside2
+ security-level 0
+ ip address 10.1.3.9 255.255.255.248 standby 10.1.3.12
+ ospf hello-interval 2
+interface GigabitEthernet0/4
+ nameif dmz
+ security-level 50
+ ip address 10.1.1.1 255.255.255.240 standby 10.1.1.14
+interface GigabitEthernet0/5
+ description LAN Failover Interface
+!
+object-group service WEB_SVC tcp
+ port-object eq www
+ port-object eq https
+object-group service MAIL_SVC tcp
+ port-object eq smtp
+ port-object eq 587
+ port-object eq imap4
+ port-object eq 993
+access-list DMZ_IN extended permit udp 10.1.1.0 255.255.255.240 host 10.1.90.11 eq syslog
+access-list DMZ_IN extended permit udp 10.1.1.0 255.255.255.240 host 10.1.90.10 eq domain
+access-list DMZ_IN extended permit tcp 10.1.1.0 255.255.255.240 host 10.1.90.10 eq domain
+access-list DMZ_IN extended permit icmp 10.1.1.0 255.255.255.240 10.0.0.0 255.0.0.0 echo
+access-list DMZ_IN extended deny ip 10.1.1.0 255.255.255.240 10.0.0.0 255.0.0.0 log
+access-list DMZ_IN extended permit tcp 10.1.1.0 255.255.255.240 any eq www
+access-list DMZ_IN extended permit tcp 10.1.1.0 255.255.255.240 any eq https
+access-list DMZ_IN extended permit udp 10.1.1.0 255.255.255.240 any eq ntp
+access-list DMZ_IN extended deny ip 10.1.1.0 255.255.255.240 any log warnings
+access-group DMZ_IN in interface dmz
+!
+failover
+failover lan unit primary
+failover lan interface failover GigabitEthernet0/5
+failover polltime unit 1 holdtime 5
+failover polltime interface 1 holdtime 5
+failover interface ip failover 10.1.255.1 255.255.255.248 standby 10.1.255.2
+!
+router ospf 1
+ network 10.1.1.0 255.255.255.240 area 0
+ network 10.1.2.0 255.255.255.248 area 0
+ network 10.1.2.8 255.255.255.248 area 0
+ network 10.1.3.0 255.255.255.248 area 0
+ network 10.1.3.8 255.255.255.248 area 0
+ default-information originate always
+!
+sla monitor 10
+ type echo protocol ipIcmpEcho 1.1.1.1 interface outside
+ frequency 3
+sla monitor schedule 10 life forever start-time now
+track 10 rtr 10 reachability
+route outside 0.0.0.0 0.0.0.0 10.1.3.2 1 track 10
+route outside2 0.0.0.0 0.0.0.0 10.1.3.10 2
+timeout floating-conn 0:00:30
+\end{lstlisting}
+
+\subsection*{A.6 Bảng kiểm kê tham số định danh SD-WAN}
+
+Bảng~\ref{tab:a_tham_so_vedge} liệt kê tham số định danh và underlay của mười vEdge, lấy trực tiếp từ cấu hình đang chạy. Quy ước chung: System-IP có dạng \texttt{10.200.<site>.<n>} (riêng ba chi nhánh 300, 400, 500 dùng octet thứ ba là 30, 40, 50), vEdge1 dùng color \texttt{mpls}, vEdge2 dùng color \texttt{biz-internet}; mỗi site có một số AS riêng để chạy eBGP với router nhà cung cấp (MPLS AS 64512, Internet AS 64511). Hai vEdge Site 100 có cả hai color nên Campus chính có bốn TLOC.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{|L{2.3cm}|P{2.2cm}|P{1.0cm}|P{1.3cm}|L{\dimexpr\textwidth-2.3cm-2.2cm-1.0cm-1.3cm-10\tabcolsep-6\arrayrulewidth\relax}|}
+    \caption{Tham số định danh và underlay của các vEdge}\label{tab:a_tham_so_vedge} \\
+    \hline
+    \textbf{vEdge} & \textbf{System-IP} & \textbf{Site} & \textbf{AS} & \textbf{TLOC (color: địa chỉ, láng giềng BGP)} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{vEdge} & \textbf{System-IP} & \textbf{Site} & \textbf{AS} & \textbf{TLOC (color: địa chỉ, láng giềng BGP)} \\
+    \hline
+    \endhead
+    \hline
+    \endfoot
+    vEdge1-S100 & 10.200.100.1 & 100 & 65000 & mpls: \texttt{100.64.100.1/30}, \texttt{100.64.100.2}; biz-internet: \texttt{203.0.113.1/30}, \texttt{203.0.113.2} \\
+    \hline
+    vEdge2-S100 & 10.200.100.2 & 100 & 65000 & biz-internet: \texttt{203.0.113.5/30}, \texttt{203.0.113.6}; mpls: \texttt{100.64.100.5/30}, \texttt{100.64.100.6} \\
+    \hline
+    vEdge1-S200 & 10.200.200.1 & 200 & 65010 & mpls: \texttt{100.64.200.1/30}, \texttt{100.64.200.2} \\
+    \hline
+    vEdge2-S200 & 10.200.200.2 & 200 & 65010 & biz-internet: \texttt{203.0.113.9/30}, \texttt{203.0.113.10} \\
+    \hline
+    vEdge1-S300 & 10.200.30.1 & 300 & 65020 & mpls: \texttt{100.64.30.1/30}, \texttt{100.64.30.2} \\
+    \hline
+    vEdge2-S300 & 10.200.30.2 & 300 & 65020 & biz-internet: \texttt{203.0.113.13/30}, \texttt{203.0.113.14} \\
+    \hline
+    vEdge1-S400 & 10.200.40.1 & 400 & 65030 & mpls: \texttt{100.64.40.1/30}, \texttt{100.64.40.2} \\
+    \hline
+    vEdge2-S400 & 10.200.40.2 & 400 & 65030 & biz-internet: \texttt{203.0.113.17/30}, \texttt{203.0.113.18} \\
+    \hline
+    vEdge1-S500 & 10.200.50.1 & 500 & 65040 & mpls: \texttt{100.64.50.1/30}, \texttt{100.64.50.2} \\
+    \hline
+    vEdge2-S500 & 10.200.50.2 & 500 & 65040 & biz-internet: \texttt{203.0.113.21/30}, \texttt{203.0.113.22} \\
+\end{longtable}
+\endgroup
+
+\subsection*{A.7 Bảng kiểm đưa chi nhánh mới vào hoạt động}
+
+Site 500 được thêm vào hệ thống theo đúng trình tự ở Bảng~\ref{tab:a_bang_kiem_site_moi}. Trình tự này dùng lại khuôn cấu hình của chi nhánh có sẵn, nên phần việc chủ yếu là thay định danh và địa chỉ; mỗi bước có một phép kiểm tra để xác nhận trước khi sang bước sau.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{|P{1.0cm}|L{6.0cm}|L{\dimexpr\textwidth-1.0cm-6.0cm-6\tabcolsep-4\arrayrulewidth\relax}|}
+    \caption{Bảng kiểm đưa một chi nhánh mới vào hoạt động}\label{tab:a_bang_kiem_site_moi} \\
+    \hline
+    \textbf{Bước} & \textbf{Công việc} & \textbf{Kiểm tra} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Bước} & \textbf{Công việc} & \textbf{Kiểm tra} \\
+    \hline
+    \endhead
+    \hline
+    \endfoot
+    1 & Thêm node trên EVE-NG: hai vEdge, Brand-FW, SwitchBrand, switch khối, máy trạm; nối cổng WAN của vEdge tới router Internet và router MPLS & Các liên kết hiển thị đúng trên topology \\
+    \hline
+    2 & Trên router nhà cung cấp: thêm giao diện \texttt{/30} và láng giềng BGP với AS của site mới (khoảng 10 dòng mỗi router) & \texttt{show ip bgp summary} có láng giềng mới \\
+    \hline
+    3 & Cấu hình vEdge từ khuôn chi nhánh: \texttt{system-ip}, \texttt{site-id}, \texttt{organization-name}, \texttt{vbond}, VPN~0 (BGP, \texttt{tunnel-interface} và color), VPN~1 (LAN), chỉ 9--10 dòng khác chi nhánh có sẵn & BGP \texttt{Established}, có tuyến mặc định trong VPN~0 \\
+    \hline
+    4 & PKI: vEdge sinh CSR, CA ký, cài Root CA và chứng chỉ lên vEdge; thêm số serial vào danh sách cho phép trên vManage, vSmart, vBond & \texttt{show certificate validity} hợp lệ \\
+    \hline
+    5 & Chờ vEdge kết nối controller & \texttt{show control connections}: vBond, vSmart, vManage ở trạng thái \texttt{up} \\
+    \hline
+    6 & Trên vSmart: thêm một sequence cho site mới trong control policy \texttt{PREFER-VE1}; các site list khai theo dải nên tự gồm site mới & \texttt{show policy from-vsmart} trên vEdge có đủ chính sách \\
+    \hline
+    7 & Cấu hình Brand-FW và switch từ khuôn chi nhánh: sub-interface từng VLAN, DHCP, ACL, IP SLA, \texttt{track} và tuyến mặc định & \texttt{show track} hai đối tượng \texttt{Up} \\
+    \hline
+    8 & Kiểm thử đầu cuối & BFD \texttt{up} trên cả hai color; máy trạm nhận DHCP, ping được Campus chính, các chi nhánh và Internet \\
+\end{longtable}
+\endgroup
+
+\subsection*{A.8 Hướng dẫn tái lập hệ thống và phép đo}
+
+Mục này tóm tắt các bước dựng lại hệ thống và chạy lại các phép đo trong báo cáo. Toàn bộ topology nằm trong một tệp lab EVE-NG (\texttt{Campus Network SDN SD-WAN.unl}, 74 node, 107 phân đoạn mạng); cấu hình nguồn của từng thiết bị nằm trong thư mục \texttt{configs/} của kho mã, mỗi site một thư mục. Địa chỉ và tham số chính xem ở Bảng~\ref{tab:cac_site}, \ref{tab:vlan_campus_chinh}, \ref{tab:vlan_chi_nhanh} và \ref{tab:system_ip_tloc}.
+
+A.8.1. Thứ tự khởi động. Các nhóm node được bật theo thứ tự phụ thuộc, nhóm sau chờ nhóm trước sẵn sàng (Bảng~\ref{tab:thu_tu_khoi_dong}). Toàn bộ lab lên đủ sau khoảng 25--30 phút trên máy chủ 48 luồng, 188 GB RAM. Thứ tự này tránh hai lỗi đã gặp: OVS bật trước Controller làm bão broadcast trên VLAN 99, và vEdge bật trước vBond phải chờ thêm một chu kỳ kết nối lại.
 
 \begingroup
 \small
@@ -218,7 +439,7 @@ D.1. Thứ tự khởi động. Các nhóm node được bật theo thứ tự p
 \end{longtable}
 \endgroup
 
-D.2. Lệnh kiểm chứng trạng thái. Sau khi khởi động, trạng thái từng lớp được kiểm bằng các lệnh ở Bảng~\ref{tab:lenh_kiem_chung}; hệ thống chỉ được coi là sẵn sàng khi mọi dòng cho đúng kết quả mong đợi.
+A.8.2. Lệnh kiểm chứng trạng thái. Sau khi khởi động, trạng thái từng lớp được kiểm bằng các lệnh ở Bảng~\ref{tab:lenh_kiem_chung}; hệ thống chỉ được coi là sẵn sàng khi mọi dòng cho đúng kết quả mong đợi.
 
 \begingroup
 \small
@@ -259,6 +480,133 @@ D.2. Lệnh kiểm chứng trạng thái. Sau khi khởi động, trạng thái 
 \end{longtable}
 \endgroup
 
-D.3. Công cụ đo. Các phép đo trong báo cáo được tự động hóa bằng script Python trong kho mã (thư mục \texttt{scripts/} và \texttt{.claude/skills/campus-network-lab/scripts/lab/}). Script đăng nhập máy chủ EVE-NG, mở console thiết bị qua kênh chuyển tiếp của SSH, hoặc chạy đầu đo trong network namespace gắn vào phân đoạn mạng cần đo. Mật khẩu được đọc từ tệp cục bộ lúc chạy, không nằm trong mã. Các script chính: \texttt{sdn\_realcut\_test.py} (cắt liên kết thật trên OVS, đo gián đoạn), \texttt{sdn\_vlan\_test.py} và \texttt{sdn\_policy\_test.py} (thêm VLAN, áp chính sách), \texttt{sdn\_load\_test.py} (tải cao), \texttt{branch\_failover\_test.py} và \texttt{fw\_failover\_test.py} (cắt đường truyền, vEdge, tường lửa), \texttt{icmp\_probe.py} (đầu đo ICMP 5 gói/giây, phân biệt luồng mới và luồng đang chạy), \texttt{site\_join\_test.py}, \texttt{cfgload\_test.py}, \texttt{sdwan\_policy\_time.py}, \texttt{sla\_stats.py}, \texttt{bw\_util.py} và \texttt{mttr\_test.py} (năm tiêu chí vận hành), \texttt{sdwan\_reliability.py} (độ khả dụng từ API vManage).
+A.8.3. Công cụ đo. Các phép đo trong báo cáo được tự động hóa bằng script Python trong mã nguồn nộp kèm (thư mục \texttt{scripts/} và \texttt{scripts/lab/}, xem Mục A.10). Script đăng nhập máy chủ EVE-NG, mở console thiết bị qua kênh chuyển tiếp của SSH, hoặc chạy đầu đo trong network namespace gắn vào phân đoạn mạng cần đo. Mật khẩu được đọc từ tệp cục bộ lúc chạy, không nằm trong mã. Các script chính: \texttt{sdn\_realcut\_test.py} (cắt liên kết thật trên OVS, đo gián đoạn), \texttt{sdn\_vlan\_test.py} và \texttt{sdn\_policy\_test.py} (thêm VLAN, áp chính sách), \texttt{sdn\_load\_test.py} (tải cao), \texttt{branch\_failover\_test.py} và \texttt{fw\_failover\_test.py} (cắt đường truyền, vEdge, tường lửa), \texttt{icmp\_probe.py} (đầu đo ICMP 5 gói/giây, phân biệt luồng mới và luồng đang chạy), \texttt{site\_join\_test.py}, \texttt{cfgload\_test.py}, \texttt{sdwan\_policy\_time.py}, \texttt{sla\_stats.py}, \texttt{bw\_util.py} và \texttt{mttr\_test.py} (năm tiêu chí vận hành), \texttt{sdwan\_reliability.py} (độ khả dụng từ API vManage).
 
-D.4. Cắt liên kết thật. Mọi phép đo phục hồi cắt liên kết bằng cách hạ giao diện ảo của node trên máy chủ (\texttt{ip link set vunl0\_<node>\_<cổng> down}), giữ một khoảng thời gian cố định rồi bật lại. Thiết bị hai đầu không nhận được sự kiện mất sóng mang, giống đứt cáp ở giữa đường truyền, nên thời gian đo được gồm cả thời gian phát hiện của từng giao thức.
+A.8.4. Cắt liên kết thật. Mọi phép đo phục hồi cắt liên kết bằng cách hạ giao diện ảo của node trên máy chủ (\texttt{ip link set vunl0\_<node>\_<cổng> down}), giữ một khoảng thời gian cố định rồi bật lại. Thiết bị hai đầu không nhận được sự kiện mất sóng mang, giống đứt cáp ở giữa đường truyền, nên thời gian đo được gồm cả thời gian phát hiện của từng giao thức.
+
+\subsection*{A.9 Hình ảnh minh chứng vận hành}
+
+Mục này bổ sung các ảnh chụp và biểu đồ từ quá trình vận hành, làm bằng chứng cho các kết quả đã tóm tắt ở Chương 4.
+
+Campus SDN Console. Hình~\ref{fig:a_console_tai} là trang Tải thiết bị khi mạng hoạt động bình thường: mỗi Distribution chuyển khoảng 3,7~Mbit/s, Controller chỉ dùng 4,1\% CPU, không switch nào rớt gói. Hình~\ref{fig:a_console_vlan} là trang VLAN: thêm một VLAN chỉ cần nhập số hiệu, tên và chọn cổng access; Console gọi một lệnh API để Controller cài flow cho toàn bộ OVS và hiển thị cấu hình tương ứng cần làm trên hai Core.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\hspace*{-0.75cm}\includegraphics[width=17cm]{image/sdn-console-taithietbi-20261108.png}}
+    \caption{Campus SDN Console: trang Tải thiết bị khi mạng bình thường}
+    \label{fig:a_console_tai}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\hspace*{-0.75cm}\includegraphics[width=17cm]{image/sdn-console-vlan-20261108.png}}
+    \caption{Campus SDN Console: trang VLAN, thêm VLAN bằng một lệnh API}
+    \label{fig:a_console_vlan}
+\end{figure}
+
+Hai biểu đồ tiếp theo bổ sung cho phép đo SDN. Hình~\ref{fig:a_vlan_daucuoi} tách thời gian của một yêu cầu thêm VLAN: phần SDN xong sau 2,9 giây kể từ lúc gửi yêu cầu, hai Core xong sau 5,3 giây, máy trạm ping được gateway sau 37,8 giây và DHCP Server sau 42,0 giây (trung bình ba lần). Hình~\ref{fig:a_packetin} cho thấy CPU tiến trình Ryu tăng gần tuyến tính theo số gói Packet-in; ở mức 1000 MAC mới mỗi giây, Ryu dùng khoảng 41\% CPU.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{image/bd-vlan-daucuoi.png}
+    \caption{Thời gian từ lúc gửi yêu cầu thêm VLAN tới khi máy trạm dùng được}
+    \label{fig:a_vlan_daucuoi}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{image/bd-sdn-packetin.png}
+    \caption{CPU tiến trình Ryu theo số gói Packet-in mỗi giây}
+    \label{fig:a_packetin}
+\end{figure}
+
+vManage. Hình~\ref{fig:a_vmanage_control} là kết nối điều khiển của vEdge1 Site 100: đủ 2/2 kết nối tới vSmart trên hai color, kèm kết nối tới vManage. Hình~\ref{fig:a_vmanage_health} cho thấy cả năm site có kết nối BFD đầy đủ, không site nào ở trạng thái Partial hay Unavailable. Hình~\ref{fig:a_vmanage_edge} là danh sách WAN Edge, mọi thiết bị ở trạng thái hợp lệ (Valid). Hình~\ref{fig:a_vmanage_tunnel} là năm đường hầm tốt nhất theo trễ, mất gói và jitter của vEdge2 Site 200.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\hspace*{-0.75cm}\includegraphics[width=17cm]{image/vmanage-control-s100-20261107.png}}
+    \caption{vManage: kết nối điều khiển của vEdge1 Site 100}
+    \label{fig:a_vmanage_control}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\hspace*{-0.75cm}\includegraphics[width=17cm]{image/vmanage-health-20261107.png}}
+    \caption{vManage: sức khỏe transport và kết nối BFD của năm site}
+    \label{fig:a_vmanage_health}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\hspace*{-0.75cm}\includegraphics[width=17cm]{image/vmanage-wan-edge-list-20261107.png}}
+    \caption{vManage: danh sách WAN Edge, mọi thiết bị ở trạng thái Valid}
+    \label{fig:a_vmanage_edge}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\hspace*{-0.75cm}\includegraphics[width=17cm]{image/vmanage-7ngay-tunnel-chiso.png}}
+    \caption{vManage: năm đường hầm tốt nhất theo trễ, mất gói và jitter}
+    \label{fig:a_vmanage_tunnel}
+\end{figure}
+
+Thông lượng và failover chi tiết. Hình~\ref{fig:a_tcp} là thông lượng TCP trung bình giữa các cặp site qua overlay, đồng đều ở mức 1,7--2,0~Mbit/s, đúng bằng giới hạn của WAN mô phỏng. Hình~\ref{fig:a_failover_4site} chi tiết thời gian mất kết nối của từng lần cắt tại bốn chi nhánh, tách luồng mới và luồng đang chạy, bổ sung cho Hình~\ref{fig:bd_failover_4site}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{image/bd-tcp-thongluong.png}
+    \caption{Thông lượng TCP trung bình giữa các cặp site qua overlay}
+    \label{fig:a_tcp}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{image/bd-failover-4site.png}
+    \caption{Thời gian mất kết nối từng lần cắt tại bốn chi nhánh}
+    \label{fig:a_failover_4site}
+\end{figure}
+
+\subsection*{A.10 Danh mục mã nguồn và dữ liệu kèm theo}
+
+Mã nguồn, cấu hình và dữ liệu đo được nộp kèm báo cáo trong hai thư mục \texttt{SourceCode} và \texttt{Data} (Bảng~\ref{tab:danh_muc_ma_nguon}). Các tệp cấu hình đã được lược bỏ mật khẩu và khóa riêng.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{|L{5.0cm}|L{\dimexpr\textwidth-5.0cm-4\tabcolsep-3\arrayrulewidth\relax}|}
+    \caption{Danh mục mã nguồn và dữ liệu kèm theo báo cáo}\label{tab:danh_muc_ma_nguon} \\
+    \hline
+    \textbf{Thư mục, tệp} & \textbf{Nội dung} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Thư mục, tệp} & \textbf{Nội dung} \\
+    \hline
+    \endhead
+    \hline
+    \endfoot
+    \texttt{Campus Network SDN SD-WAN.unl} & Topology EVE-NG 74 node, gồm cấu hình nhúng của các thiết bị \\
+    \hline
+    \texttt{configs/\allowbreak 01-Site100-Campus} & Cấu hình Core-SW1/2, cặp FW-ASAv, vEdge Site 100, script OVS của sáu switch, ứng dụng Ryu \texttt{campus\_switch\_13.py} \\
+    \hline
+    \texttt{configs/\allowbreak 02-Site200}, \texttt{03-Site300}, \texttt{04-Site400}, \texttt{07-Site500} & Cấu hình Brand-FW, SwitchBrand, switch khối và hai vEdge của từng chi nhánh \\
+    \hline
+    \texttt{configs/\allowbreak 05-Site900-Controller} & Cấu hình vManage, vSmart (chính sách tập trung), vBond và switch Site 900 \\
+    \hline
+    \texttt{configs/\allowbreak 06-ServiceProvider} & Cấu hình router nhà cung cấp Internet và MPLS \\
+    \hline
+    \texttt{scripts/} & Công cụ đo ping, thông lượng, độ tin cậy SD-WAN, giám sát, ký chứng chỉ và onboard vEdge \\
+    \hline
+    \texttt{scripts/lab/} & Script đo và kiểm thử dùng trong Chương 4 và Mục A.8 (cắt liên kết, failover, QoS, bảo mật, năm tiêu chí vận hành), kèm \texttt{README.md} hướng dẫn chạy \\
+    \hline
+    \texttt{tools/\allowbreak campus-netops-bot} & Mã nguồn Campus NetOps Bot (Telegram) \\
+    \hline
+    \texttt{web/} & Trang web Campus chạy trên Web Server DMZ \\
+    \hline
+    \texttt{bieu-do/} & Script vẽ các biểu đồ trong báo cáo \\
+    \hline
+    \texttt{Data/log} & Nhật ký và số liệu thô của các phép đo: failover chi nhánh, tường lửa HA, SDN, BFD, thông lượng, Site 500 \\
+    \hline
+    \texttt{Data/\allowbreak ket-qua-kiem-thu} & Biên bản kiểm thử chính sách tập trung và failover SD-WAN \\
+\end{longtable}
+\endgroup
