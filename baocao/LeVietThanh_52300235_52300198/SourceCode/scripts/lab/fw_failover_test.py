@@ -7,7 +7,6 @@ Ket qua: log/fw-failover/<kich-ban>_<thoi-gian>.csv (+ in tom tat).
 """
 import csv, os, sys, threading, time
 from datetime import datetime
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "host2-sync"))
 from eve import client, password, PORT_BASE
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -68,7 +67,7 @@ def main():
     scen, tnode, tkind, tcmds = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4].split(";;")
     warm = float(sys.argv[5]) if len(sys.argv) > 5 else 15
     after = float(sys.argv[6]) if len(sys.argv) > 6 else 90
-    ssh = client("h1"); stop = threading.Event(); events = []
+    ssh = client(); stop = threading.Event(); events = []
     th = [threading.Thread(target=run_flow, args=(ssh, n, i, c, stop, events), daemon=True) for n, i, c in FLOWS]
     for t in th:
         t.start()

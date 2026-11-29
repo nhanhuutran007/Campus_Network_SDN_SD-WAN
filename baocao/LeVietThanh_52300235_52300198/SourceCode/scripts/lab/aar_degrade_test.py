@@ -8,7 +8,6 @@ Ghi JSONL (duong dan la tham so dau tien).
 import json, os, re, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "host2-sync"))
 from eve import client
 
 OUT = sys.argv[1]
@@ -17,7 +16,7 @@ DST = "100.64.200.1"
 REMOTE = "10.200.200.1"
 PERIOD = 60
 BEFORE, DURING_MAX, AFTER_MAX = 3, 14, 12
-ssh = client("h1")
+ssh = client()
 
 
 def srv(cmd):

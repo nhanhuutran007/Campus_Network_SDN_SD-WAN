@@ -4,7 +4,7 @@
 campus_web.py  –  Giao dien WEB giam sat / do luong Campus SDN + SD-WAN
 ================================================================
 Web server nho (chi thu vien chuan) + giao dien trinh duyet. KHONG dung console
-hay SSH vao host EVE-NG (10.215.28.26): moi so lieu lay tu chinh thiet bi theo
+hay SSH vao server EVE-NG: moi so lieu lay tu chinh thiet bi theo
 IP cua no, dung kieu NOC van hanh that:
   * vManage REST API (https://<IP vManage>, mac dinh 10.9.0.10): trang thai
     thiet bi, BFD, control, bo dem interface

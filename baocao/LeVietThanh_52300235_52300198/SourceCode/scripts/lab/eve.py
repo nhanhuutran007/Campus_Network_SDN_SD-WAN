@@ -1,7 +1,7 @@
 """Thư viện SSH dùng chung cho các script đo trong scripts/lab.
 
-    python eve.py h1 "<lệnh>"                 chạy một lệnh trên máy chủ EVE-NG
-    python eve.py h1 put|get <local> <remote> chép tệp qua SFTP
+    python eve.py "<lệnh>"                 chạy một lệnh trên máy chủ EVE-NG
+    python eve.py put|get <local> <remote> chép tệp qua SFTP
 
 Địa chỉ máy chủ EVE-NG và đường dẫn tệp mật khẩu được lấy từ biến môi trường,
 không ghi trong mã:
@@ -32,8 +32,8 @@ def password(tag):
     raise SystemExit("Không tìm thấy mật khẩu cho " + tag)
 
 
-def client(_host="h1"):
-    """Mở phiên SSH tới máy chủ EVE-NG (tham số giữ để tương thích các script)."""
+def client():
+    """Mở phiên SSH tới máy chủ EVE-NG."""
     if not EVE_HOST:
         raise SystemExit("Chưa đặt biến môi trường EVE_HOST")
     c = paramiko.SSHClient()
@@ -44,13 +44,13 @@ def client(_host="h1"):
 
 
 if __name__ == "__main__":
-    c = client(sys.argv[1])
-    if sys.argv[2] in ("put", "get"):
+    c = client()
+    if sys.argv[1] in ("put", "get"):
         s = c.open_sftp()
-        (s.put if sys.argv[2] == "put" else s.get)(sys.argv[3], sys.argv[4])
+        (s.put if sys.argv[1] == "put" else s.get)(sys.argv[2], sys.argv[3])
         s.close()
     else:
-        _, out, err = c.exec_command(sys.argv[2], timeout=600)
+        _, out, err = c.exec_command(sys.argv[1], timeout=600)
         sys.stdout.write(out.read().decode("utf-8", "replace"))
         sys.stderr.write(err.read().decode("utf-8", "replace"))
     c.close()

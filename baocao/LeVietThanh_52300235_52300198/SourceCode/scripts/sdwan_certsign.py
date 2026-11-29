@@ -3,7 +3,7 @@
 """
 sdwan_certsign.py  –  Tu dong ky cert + whitelist vEdge moi QUA IP THIET BI
 ==================================================================================
-Khong dung console/SSH cua host EVE (10.215.28.26): tool SSH thang toi vEdge,
+Khong dung console/SSH cua server EVE-NG: tool SSH thang toi vEdge,
 vManage (CA), vSmart, vBond tren CONTROLLER-LAN 10.9.0.0/24 - giong mot trien khai
 that, noi khong co hypervisor de console vao. Chay tren may lab Win 10.9.0.20.
 

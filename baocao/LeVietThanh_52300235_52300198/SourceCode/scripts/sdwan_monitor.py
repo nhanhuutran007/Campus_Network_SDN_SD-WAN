@@ -3,7 +3,7 @@
 """
 sdwan_monitor.py  –  Lay du lieu THAT tu thiet bi qua vManage REST API
 ================================================================
-Ban web KHONG con dung console/SSH vao host EVE-NG (10.215.28.26). Moi so lieu
+Ban web KHONG con dung console/SSH vao server EVE-NG. Moi so lieu
 lay dung kieu van hanh thuc te: vEdge day trang thai len vManage, NOC goi
 REST API cua vManage theo IP cua vManage (mac dinh 10.9.0.10):
   * /device, /device/bfd/sessions, /device/control/connections   -> tong quan

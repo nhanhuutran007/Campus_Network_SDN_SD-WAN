@@ -7,12 +7,11 @@ ke ca khi laptop mat ket noi.
 import json, os, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "host2-sync"))
 from eve import client, password
 
 script, tags, args = sys.argv[1], [t for t in sys.argv[2].split(",") if t], sys.argv[3:]
 name = os.path.splitext(os.path.basename(script))[0]
-c = client("h1")
+c = client()
 sf = c.open_sftp()
 for f in (os.path.join(HERE, "scon.py"), script):
     sf.put(f, "/root/loadtest/" + os.path.basename(f))

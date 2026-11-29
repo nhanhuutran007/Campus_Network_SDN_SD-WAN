@@ -15,10 +15,9 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "host2-sync"))
 from eve import client, PORT_BASE  # noqa: E402
 
-CTL = os.environ.get("SDN_CTL", "http://10.215.28.71:8080")
+CTL = os.environ.get("SDN_CTL", "http://10.1.99.10:8080")
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", ".."))
 CORE = {"Core-SW1": 3, "Core-SW2": 4}
 
@@ -42,7 +41,7 @@ def drain(ch, quiet=1.5, limit=30):
 
 class Lab(object):
     def __init__(self):
-        self.c = client("h1")
+        self.c = client()
 
     def sh(self, cmd):
         _, o, _ = self.c.exec_command(cmd, timeout=40)

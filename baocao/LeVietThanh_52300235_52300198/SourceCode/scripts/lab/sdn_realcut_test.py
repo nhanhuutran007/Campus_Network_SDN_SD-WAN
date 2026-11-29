@@ -1,7 +1,7 @@
 """sdn_realcut_test.py [--cases A4-D1,D1-C1,A4-D1+D2-C1] [--hold 25] [--gap 25] [--targets ip,ip]
                       [--node 8 --node-hold 60]   (tat han 1 OVS bang unl_wrapper thay vi cat link)
 
-Kiem thu tu phuc hoi bang cat link THAT (09/10/2026): ha tap cua dau OVS tren host 1
+Kiem thu tu phuc hoi bang cat link THAT (09/10/2026): ha tap cua dau OVS tren server EVE-NG
 (`ip link set vunl6_<node>_<if> down`) - khac voi cat mo phong qua Console (flow DROP/PortMod),
 switch va controller khong biet gi truoc. Moi ca:
   1) ping 0,1 s tu controller toi 1 may moi VLAN (pinger cua Console)
@@ -17,10 +17,9 @@ import os
 import sys
 import time
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "host2-sync"))
 from eve import client  # noqa: E402
 
-CTL = os.environ.get("SDN_CTL", "http://10.215.28.97:8080")
+CTL = os.environ.get("SDN_CTL", "http://10.1.99.10:8080")
 LAB = "/opt/unetlab/labs/TranHuuNhan-PKT/Campus Network SDN SD-WAN.unl"
 # Dau OVS cua tung lien ket (khop LINKS trong campus_switch_13.py)
 LINK_END = {'D1-C1': (5, 'ens9'), 'D2-C1': (8, 'ens10'), 'D1-C2': (5, 'ens10'), 'D2-C2': (8, 'ens9'),
@@ -38,7 +37,7 @@ def tap(lid):
 
 class Api(object):
     def __init__(self):
-        self.c = client("h1")
+        self.c = client()
 
     def run(self, cmd, t=60):
         _, o, _ = self.c.exec_command(cmd, timeout=t)

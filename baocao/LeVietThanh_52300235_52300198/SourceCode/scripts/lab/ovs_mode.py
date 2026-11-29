@@ -8,7 +8,6 @@ ben ngoai; neu chua dat thi go lai voi INV (dao hoa/thuong), toi da 6 lan.
 """
 import json, os, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "host2-sync"))
 from eve import client
 
 SCR = os.environ.get("SCR", ".")
@@ -28,7 +27,7 @@ MGMT = {5: "10.1.99.11", 8: "10.1.99.12", 68: "10.1.99.21", 66: "10.1.99.22", 70
 
 
 def mgmt_alive(node):
-    c = client("h1")
+    c = client()
     _, o, _ = c.exec_command("ip netns exec lt_m99 ping -c 3 -W 1 %s | grep -o '[0-9]* received'" % MGMT[node],
                              timeout=20)
     out = o.read().decode().strip()
@@ -37,7 +36,7 @@ def mgmt_alive(node):
 
 
 def ryu_dpids():
-    c = client("h1")
+    c = client()
     _, o, _ = c.exec_command("ip netns exec lt_m99 curl -s -m 5 http://10.1.99.10:8080/stats/switches", timeout=20)
     out = o.read().decode()
     c.close()

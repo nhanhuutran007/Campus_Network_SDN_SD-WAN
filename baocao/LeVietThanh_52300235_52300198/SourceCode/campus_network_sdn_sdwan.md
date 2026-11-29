@@ -820,7 +820,7 @@ graph TB
 | 7 | Internet — Gi0/2 = 203.0.113.250/30 | Switch32 — Gi1/0 = 203.0.113.249/30 | 203.0.113.248/30 | Uplink Internet của Controller |
 | 8 | MPLS — Gi0/1 = 100.64.255.250/30 | Switch32 — Gi1/1 = 100.64.255.249/30 | 100.64.255.248/30 | Uplink MPLS của Controller |
 | 9 | Switch32 — SVI VLAN 10 = 10.9.0.2/24 | — | 10.9.0.0/24 | Gateway Controller LAN |
-| 10 | Switch61 — e0/0 = DHCP (10.215.28.x) | Cloud "Net" (pnet0) — — | LAN thật 10.215.28.0/24 | Uplink cloud (Internet), e0/0 = routed port `no switchport` + `ip address dhcp` |
+| 10 | Switch61 — e0/0 = DHCP (LAN phòng lab) | Cloud "Net" (pnet0) — — | LAN thật của phòng lab | Uplink cloud (Internet), e0/0 = routed port `no switchport` + `ip address dhcp` |
 | 11 | vManager — eth1 = 10.9.1.10/24 | Switch61 — e0/1 = — | 10.9.1.0/24 | Mặt cloud của vManager |
 | 12 | vSmart — eth1 = 10.9.1.11/24 | Switch61 — e0/2 = — | 10.9.1.0/24 | Mặt cloud của vSmart |
 | 13 | vBond — eth0 = 10.9.1.12/24 | Switch61 — e0/3 = — | 10.9.1.0/24 | Mặt cloud của vBond (NAT 1:1 → 203.0.113.100) |
@@ -833,7 +833,7 @@ graph TB
 | # | Đầu A (Thiết bị — Cổng = IP) | Đầu B (Thiết bị — Cổng = IP) | Mạng con | Ghi chú |
 |---|---|---|---|---|
 | 1 | Internet — Gi0/1 = 100.64.254.1/30 | MPLS — Gi0/0 = 100.64.254.2/30 | 100.64.254.0/30 | Backbone SP (Internet ↔ MPLS) |
-| 2 | Internet — Gi0/0 = DHCP (10.215.28.x) | Cloud "Net" — — | 203.0.113.0/24 | Gateway public ra Internet (DHCP từ EVE host) |
+| 2 | Internet — Gi0/0 = DHCP (LAN phòng lab) | Cloud "Net" — — | 203.0.113.0/24 | Gateway public ra Internet (DHCP từ EVE host) |
 | 3 | Internet — Gi0/4 = 203.0.113.2/30 | vEdge1-S100 — ge0/3 = 203.0.113.1/30 | 203.0.113.0/30 | WAN Internet vEdge1-S100 |
 | 4 | Internet — Gi0/3 = 203.0.113.6/30 | vEdge2-S100 — ge0/2 = 203.0.113.5/30 | 203.0.113.4/30 | WAN Internet vEdge2-S100 |
 | 5 | Internet — Gi0/5 = 203.0.113.10/30 | vEdge2-S200 — ge0/0 = 203.0.113.9/30 | 203.0.113.8/30 | WAN Internet vEdge2-S200 |
@@ -849,7 +849,7 @@ graph TB
 
 #### 2.2.9. Site 500 — chi nhánh mới (đang triển khai, 03/10/2026)
 
-Thêm trên host 1 bằng GUI EVE: vEdge65 (node 65, chuyển từ Site 900) + SW-S500 (IOL L2, node 10) + VPC11/VPC12 (node 11/12). Phía SP đã cấu hình (Internet Gi0/8, MPLS Gi0/7, BGP neighbor AS 65040); vEdge65, SW-S500, VPC chưa cấu hình cho Site 500 — giá trị phía vEdge/LAN dưới đây là **dự kiến** theo quy ước octet 2 = site.
+Thêm bằng GUI EVE-NG: vEdge65 (node 65, chuyển từ Site 900) + SW-S500 (IOL L2, node 10) + VPC11/VPC12 (node 11/12). Phía SP đã cấu hình (Internet Gi0/8, MPLS Gi0/7, BGP neighbor AS 65040); vEdge65, SW-S500, VPC chưa cấu hình cho Site 500 — giá trị phía vEdge/LAN dưới đây là **dự kiến** theo quy ước octet 2 = site.
 
 | # | Đầu A (Thiết bị — Cổng = IP) | Đầu B (Thiết bị — Cổng = IP) | Mạng con | Ghi chú |
 |---|---|---|---|---|
@@ -890,7 +890,7 @@ Thêm trên host 1 bằng GUI EVE: vEdge65 (node 65, chuyển từ Site 900) + S
 | **PC-Management** | e0 | 10.1.99.50 | /24 | 99 | PC quản trị (win-7) — truy cập ASDM `https://10.1.99.33` (hoặc `.34`), nối SwitchServerFarm e2/0 (access VLAN 99) |
 
 **ASDM (quản lý FW HA bằng giao diện web):**
-- PC-Management (node 73, win-7) đặt IP tĩnh **10.1.99.50/24, GW 10.1.99.1** → mở trình duyệt (cần Java 8) tới **`https://10.1.99.33`** (active) hoặc **`https://10.1.99.34`** (standby) → tải ASDM Launcher → đăng nhập `admin` / `vnpro@2026`.
+- PC-Management (node 73, win-7) đặt IP tĩnh **10.1.99.50/24, GW 10.1.99.1** → mở trình duyệt (cần Java 8) tới **`https://10.1.99.33`** (active) hoặc **`https://10.1.99.34`** (standby) → tải ASDM Launcher → đăng nhập `admin` / `<mật khẩu lab>`.
 - Cấu hình FW đã khai: `interface Management0/0` (**`management-only`**, nameif management, security 100, 10.1.99.33/24), `http server enable` + `http 10.1.99.0 255.255.255.0 management`. (Hai lệnh `failover … management` cũ không hợp lệ trên ASAv 9.20 và đã bị gỡ.)
 - **Quản trị out-of-band (10/10/2026):** Management0/0 là `management-only` ⇒ 10.1.99.0/24 nằm trong bảng định tuyến riêng `mgmt-only`, chỉ phục vụ truy cập quản trị FW (ASDM/HTTPS). Lưu lượng dữ liệu tới VLAN 99 (ví dụ từ chi nhánh) đi qua cổng data: `route inside 10.1.99.0 255.255.255.0 10.1.2.2` (Core-SW1 – nơi có SVI Vlan99). Trước đây cổng này `no management-only` làm 10.1.99.0/24 là mạng nối trực tiếp của FW ⇒ gói trả về chi nhánh đi ra `management`, định tuyến bất đối xứng, ASA huỷ. VLAN 99 vẫn **không** ra Internet (ACL `INSIDE_OUT`).
 - **Bắt buộc 1 lần trên console cả 2 unit**: `crypto key generate rsa modulus 2048` (RSA key không replicate qua HA). ASDM 7.20(2) nhúng sẵn trong image ASAv (`show version` → Device Manager Version) nên không cần file asdm riêng.
@@ -1015,7 +1015,7 @@ Thêm trên host 1 bằng GUI EVE: vEdge65 (node 65, chuyển từ Site 900) + S
 
 | Thành phần | Interface | IP Address | Subnet | Vai trò |
 |---|---|---|---|---|
-| **Internet** | Gi0/0 | DHCP (vd 10.215.28.23) | /24 | Gateway public ra Cloud "Net" (DHCP từ EVE host) |
+| **Internet** | Gi0/0 | DHCP (LAN phòng lab) | /24 | Gateway public ra Cloud "Net" (DHCP từ EVE host) |
 | **Internet** | Gi0/1 | 100.64.254.1 | /30 | ↔ MPLS Gi0/0 |
 | **Internet** | Gi0/2 | 203.0.113.250 | /30 | ↔ Switch32 Gi1/0 (Controller) |
 | **Internet** | Gi0/3 | 203.0.113.6 | /30 | ↔ vEdge2-S100 |
@@ -1208,7 +1208,7 @@ Phạm vi SDN: **campus chính Site 100** (6 OVS); liên site do SD-WAN đảm n
 - **Cây dữ liệu tính tập trung** trên đồ thị 13 liên kết (Dijkstra từ Core-SW1, dự phòng Core-SW2), **thăm dò liên kết chủ động** (probe `0x88B5` 0,5 s / ARP tới SVI Core 1 s), **VLAN 99 tĩnh có hướng** độc lập với cây, **RARP thay host** sau khi cây đổi để Core học lại MAC, pipeline OpenFlow 2 bảng (bảng 0 kiểm soát + chính sách, bảng 1 chuyển tiếp).
 - **Giao diện tập trung** `http://10.1.99.10:8080/`: Tổng quan, Topology (mô phỏng cắt liên kết), Khôi phục, Lưu lượng, VLAN, Chính sách, Tải thiết bị, Hiệu năng; xuất CSV.
 
-| Mục tiêu | Kết quả đo (host 1, 04/10/2026) |
+| Mục tiêu | Kết quả đo (04/10/2026) |
 |---|---|
 | Thời gian thêm VLAN / khu vực mạng | SDN: **3,8 ms** (1 lệnh API, mọi OVS liên quan xác nhận); Core-SW1/2 (IOL truyền thống): 18 lệnh CLI/thiết bị, script đẩy xong ≈ 1,2 s/thiết bị khi chờ đúng prompt (số 36 s cũ chủ yếu do chờ cố định sau mỗi lệnh). Đo đầu cuối 07/11/2026 (3 lần, IP tĩnh, sai số ~5 s): SDN + 2 Core xong 5,3 s, ping gateway 37,8 s, DHCP-Server 42,0 s; chưa gồm scope DHCP làm tay |
 | Thời gian khôi phục khi mất liên kết | Hội tụ controller **< 16 ms**; gián đoạn dữ liệu: cổng báo down 0–0,3 s, đứt ngầm Access–Dist 1,8 s, Dist–Core 2,9–3,4 s, mất hẳn Dist-SW1 1,9 s; quay về 0–0,4 s |

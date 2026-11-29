@@ -15,8 +15,8 @@ ryu-manager --ofp-tcp-listen-port 6653 campus_switch_13.py campus_noc_monitor.py
 ## Truy cập giao diện
 
 - Từ PC-Management (VLAN 99): `http://10.1.99.10:8080/`
-- Từ laptop qua host 1 (node 9 có IP LAN ở `ens6`, hiện `10.215.28.71`, DHCP – có thể đổi):
-  `ssh -L 8080:10.215.28.71:8080 root@<host1>` rồi mở `http://localhost:8080/`
+- Từ laptop qua máy chủ EVE-NG (node 9 có IP LAN ở `ens6`, cấp bằng DHCP):
+  `ssh -L 8080:<IP ens6 của node 9>:8080 root@<máy chủ EVE-NG>` rồi mở `http://localhost:8080/`
 - Không dùng CDN (VLAN 99 không ra Internet): biểu đồ vẽ bằng canvas trong trang.
 
 ## Các tab và mục tiêu đánh giá
@@ -70,7 +70,7 @@ Chạy bộ thử tự động (ghi `log/sdn-eval/`): `scripts/lab/sdn_recovery_
 
 Cắt **thật** (hạ tap trên máy chủ EVE-NG) và đẩy kết quả lên tab Kịch bản: `scripts/lab/sdn_realcut_test.py --cases A4-D1,D1-C1,D2-C1,A4-D1+D2-C1` (hoặc `--node 8 --node-hold 60` để tắt hẳn một OVS). Tap = `vunl6_<node>_<N-3>` với cổng `ensN`.
 
-## Kết quả đo 04/10/2026 (host 1, ping 0,1 s tới PC-HanhChinh-S100)
+## Kết quả đo 04/10/2026 (ping 0,1 s tới PC-HanhChinh-S100)
 
 | Liên kết | Kiểu | detect | converge | Mất gói khi cắt | Khi khôi phục |
 |---|---|---|---|---|---|
@@ -191,7 +191,7 @@ Kết quả (10/10/2026, sau khi tắt ONOS + VLAN 99 mới):
 
 ## Kiểm thử cold-start + cắt link thật 09/10/2026
 
-Cắt **thật** = `ip link set vunl6_<node>_<if> down` trên host 1 (VM không biết, giống rút dây). Ping 0,1 s từ controller tới 4 VLAN (`10.1.40.102`, `10.1.10.100`, `10.1.20.100`, `10.1.30.100`).
+Cắt **thật** = `ip link set vunl6_<node>_<if> down` trên máy chủ EVE-NG (VM không biết, giống rút dây). Ping 0,1 s từ controller tới 4 VLAN (`10.1.40.102`, `10.1.10.100`, `10.1.20.100`, `10.1.30.100`).
 
 | Ca | Trước sửa (app 04/10) | Sau sửa (09/10) |
 |---|---|---|

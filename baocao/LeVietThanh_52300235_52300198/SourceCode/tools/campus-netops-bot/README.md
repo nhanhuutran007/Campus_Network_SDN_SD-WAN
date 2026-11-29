@@ -238,9 +238,9 @@ NetOps-Server (10.1.90.10, Site 100) SSH thẳng tới 12 thiết bị chi nhán
                                                            (chỉ thấy câu hỏi + output đã che bí mật, KHÔNG thấy mật khẩu)
                                                      │
                                                      │ SSH :22 (root, mật khẩu từ file credentials cục bộ)
-                                                     │ qua Tailscale 100.86.110.39 hoặc LAN 10.215.26.50
+                                                     │ qua SSH tới EVE_HOST
                                                      ▼
-                                     Server EVE-NG (SDWAN_LAB) — một kết nối SSH, nhiều kênh direct-tcpip
+                                     Server EVE-NG — một kết nối SSH, nhiều kênh direct-tcpip
              ┌───────────────────────────────┼───────────────────────────────────┐
              ▼                               ▼                                   ▼
   127.0.0.1:32768+node-id         10.9.1.10:443 (vManage)              <ens6 node 9>:8080 (Ryu)
@@ -264,7 +264,7 @@ pip install -r requirements.txt
 copy .env.example .env                              # rồi điền API_KEY, TELEGRAM_*, EVE_HOST
 ```
 
-File credentials (`CAMPUS_CRED_FILE`) là bảng Markdown `| thiết bị | tài khoản | mật khẩu | ghi chú |`. Khoá tra cứu là chuỗi con của cột đầu: `EVE-NG SDWAN_LAB`, `FW-ASAv 1, 2`, `vEdge Site 100`, `vEdge chi nhánh`, `vManager (33)`, `vSmart (34)`, `vBond (35)`.
+File credentials (`CAMPUS_CRED_FILE`) là bảng Markdown `| thiết bị | tài khoản | mật khẩu | ghi chú |`. Khoá tra cứu là chuỗi con của cột đầu: `EVE-NG`, `FW-ASAv 1, 2`, `vEdge Site 100`, `vEdge chi nhánh`, `vManager (33)`, `vSmart (34)`, `vBond (35)`.
 
 ## Chạy
 
@@ -279,7 +279,7 @@ python scripts/export_netbox.py                                  # CSV import Ne
 
 Lệnh Telegram: `/devices 300`, `/show Core-SW1 show vrrp brief`, `/ping vEdge1-S300 100.64.30.2 0`, `/diag vEdge2-S200`, `/diag dhcp 300`, `/diag site 300`, `/diag sdn`, `/alarms 24`, `/health`, `/sdn`, `/flows Dist-SW1`, `/change`, `/changes`, `/undo`, `/compliance`, `/backup`, `/drift`. Lần đầu nhắn `/start`, bot sẽ trả về `chat_id` để bạn điền vào `.env`.
 
-Bot cần đi tới server EVE (`EVE_HOST`): IP Tailscale `100.86.110.39` hoặc LAN `10.215.26.50`. Muốn chạy 24/7 thì đặt bot trên chính VM EVE, hoặc một máy trong tailnet có Internet để gọi Telegram/LLM.
+Bot cần đi tới server EVE (`EVE_HOST`). Muốn chạy 24/7 thì đặt bot trên chính máy chủ EVE-NG hoặc một máy cùng mạng có Internet.
 
 ## Lộ trình
 

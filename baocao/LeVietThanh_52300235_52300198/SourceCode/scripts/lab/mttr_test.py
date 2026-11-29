@@ -18,14 +18,13 @@ import json, os, re, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "tools", "campus-netops-bot"))
-sys.path.insert(0, os.path.join(HERE, "..", "host2-sync"))
 from campus import service  # noqa: E402
 from eve import client, PORT_BASE  # noqa: E402
 
 OUT = sys.argv[1]
 REPS = int(sys.argv[2]) if len(sys.argv) > 2 else 3
 ONLY = sys.argv[3].split(",") if len(sys.argv) > 3 else ["sdn", "wan", "l2", "relay"]
-ssh = client("h1")
+ssh = client()
 
 
 def srv(cmd):

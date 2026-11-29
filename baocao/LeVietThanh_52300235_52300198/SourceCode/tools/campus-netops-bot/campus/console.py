@@ -223,9 +223,9 @@ class EveConsole:
 
     def __init__(self, creds: CredentialStore | None = None):
         self.creds = creds or CredentialStore()
-        self.host = os.getenv("EVE_HOST", "100.86.110.39")
+        self.host = os.getenv("EVE_HOST", "")
         self.tenant = int(os.getenv("EVE_TENANT", "0"))
-        self.cred_tag = os.getenv("EVE_CRED_TAG", "EVE-NG SDWAN_LAB")
+        self.cred_tag = os.getenv("EVE_CRED_TAG", "EVE-NG")
         self.port_base = 32768 + 128 * self.tenant
         self._ssh = None
         self._ssh_lock = threading.Lock()

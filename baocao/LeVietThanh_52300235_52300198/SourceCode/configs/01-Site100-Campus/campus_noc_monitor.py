@@ -927,7 +927,7 @@ class CampusNocMonitor(app_manager.RyuApp):
             pass
 
     def scen_add_external(self, res):
-        """Ket qua cat THAT tu script lab (ha tap tren host 1) - cung dinh dang."""
+        """Ket qua cat THAT tu script lab (ha tap tren server EVE-NG) - cung dinh dang."""
         if not isinstance(res, dict) or not res.get('id'):
             raise ValueError('thieu id')
         res.setdefault('ts', time.time())

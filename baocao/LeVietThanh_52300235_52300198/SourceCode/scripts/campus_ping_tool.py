@@ -617,7 +617,7 @@ def vedge_login(chan, user='admin', password='admin', timeout=5):
     raise RuntimeError('khong vao duoc prompt # tren vEdge (cuoi: {!r})'.format(_last_line(banner)[-60:]))
 
 
-VEDGE_LAB_PASSWORDS = ('vnpro@123', 'vnpro@2026', 'okok')   # mat khau lab da ghi nhan (S200-S400 / S100 / node 65)
+VEDGE_LAB_PASSWORDS = tuple(p for p in os.environ.get('VEDGE_LAB_PASSWORDS', '').split(',') if p)   # mat khau lab, dat qua bien moi truong
 
 
 def vedge_config(ssh, node_id, user, password, cmds):
@@ -1145,7 +1145,7 @@ class CampusPingGUI(tk.Tk):
                                        font=FONT_SMALL, bd=1, relief='solid')
         sf = tk.Frame(self.ssh_frame, bg=BG3); sf.pack(fill='x', padx=6, pady=4)
         for i, (lbl, attr, default, show) in enumerate([
-            ('Host IP:', 'ssh_host', '10.215.28.26', ''),
+            ('Host IP:', 'ssh_host', '', ''),
             ('User:',    'ssh_user', 'root',        ''),
             ('Password:','ssh_pass', '#PKT@2026#',             '*'),
             ('Port:',    'ssh_port', '22',           ''),
@@ -1612,7 +1612,7 @@ class CampusPingGUI(tk.Tk):
         ssh = self._ssh_client if (self.ssh_var.get() and self._ssh_client) else None
         if not ssh:
             messagebox.showwarning('SSH chua ket noi',
-                'Vui long ket noi SSH truoc (root@10.215.28.26)\n'
+                'Vui long ket noi SSH truoc (root@<IP server EVE-NG>)\n'
                 'roi moi chay Auto-Discover IPs.')
             return
         threading.Thread(target=self._discover_thread, args=(ssh,), daemon=True).start()
@@ -1747,7 +1747,7 @@ class FailoverTab(tk.Frame):
             row=4, column=0, sticky='w', pady=4)
         upf = tk.Frame(row, bg=BG2); upf.grid(row=4, column=1, sticky='w')
         self.vuser_var = tk.StringVar(value='admin')
-        self.vpass_var = tk.StringVar(value='vnpro@123')
+        self.vpass_var = tk.StringVar(value='')
         tk.Entry(upf, textvariable=self.vuser_var, width=9, bg=BG3, fg=WHITE,
                  insertbackground=WHITE, relief='flat').pack(side='left', padx=2)
         tk.Entry(upf, textvariable=self.vpass_var, width=9, bg=BG3, fg=WHITE,

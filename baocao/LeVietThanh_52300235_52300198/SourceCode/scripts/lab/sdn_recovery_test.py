@@ -2,7 +2,7 @@
                        [--node 5 --node-hold 30 --node-boot 180]   (tat han 1 OVS bang unl_wrapper)
 
 Bai thu muc tieu 2 (thoi gian khoi phuc khi mat lien ket) cho SDN campus Site 100.
-Goi REST cua campus_switch_13/noc tren SDN_CONTROLLER qua host 1 (node 9 co IP LAN
+Goi REST cua campus_switch_13/noc tren SDN_CONTROLLER qua server EVE-NG (node 9 co IP LAN
 o ens6 - xem CTL), khong can VNC:
   1) bat ping lien tuc tu controller toi --target (mac dinh PC-HanhChinh-S100)
   2) voi moi lien ket x che do: cat -> giu --hold s -> khoi phuc -> nghi --gap s
@@ -16,16 +16,15 @@ import os
 import sys
 import time
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "host2-sync"))
 from eve import client  # noqa: E402
 
-CTL = os.environ.get("SDN_CTL", "http://10.215.28.71:8080")
+CTL = os.environ.get("SDN_CTL", "http://10.1.99.10:8080")
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", ".."))
 
 
 class Api(object):
     def __init__(self):
-        self.c = client("h1")
+        self.c = client()
 
     def _run(self, cmd):
         _, o, _ = self.c.exec_command(cmd, timeout=30)

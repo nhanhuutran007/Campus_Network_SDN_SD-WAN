@@ -1,4 +1,4 @@
-"""vpcping.py <vpc_id> <target> <count> <tap[,tap]|none> <cut_at_s> <hold_s> : CHAY TREN HOST 1 (eve.py put roi python3). VPCS ping -i 100 (data plane, khong qua controller) trong khi ha tap that; in so goi mat + cac chuoi mat lien tiep."""
+"""vpcping.py <vpc_id> <target> <count> <tap[,tap]|none> <cut_at_s> <hold_s> : CHAY TREN SERVER EVE-NG (eve.py put roi python3). VPCS ping -i 100 (data plane, khong qua controller) trong khi ha tap that; in so goi mat + cac chuoi mat lien tiep."""
 import socket,sys,time,threading,subprocess,re
 vid,tgt,cnt,tap,cut_at,hold=int(sys.argv[1]),sys.argv[2],int(sys.argv[3]),sys.argv[4],float(sys.argv[5]),float(sys.argv[6])
 PORT_BASE=int(__import__("os").environ.get("PORT_BASE","32768"))

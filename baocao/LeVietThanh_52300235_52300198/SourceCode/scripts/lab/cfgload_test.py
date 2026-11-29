@@ -6,13 +6,12 @@ Cuoi cung so running-config voi ban da luu: phai trung khop.
 """
 import json, os, re, sys, time
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "host2-sync"))
 from eve import client, password, PORT_BASE
 
 NID, TAG, OUT = int(sys.argv[1]), sys.argv[2], sys.argv[3]
 REPS = int(sys.argv[4]) if len(sys.argv) > 4 else 3
 ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
-ssh = client("h1")
+ssh = client()
 ch = ssh.get_transport().open_channel("direct-tcpip", ("127.0.0.1", PORT_BASE + NID), ("127.0.0.1", 0))
 ch.settimeout(0.1)
 
