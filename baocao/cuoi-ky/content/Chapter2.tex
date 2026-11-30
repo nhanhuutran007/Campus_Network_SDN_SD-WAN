@@ -92,6 +92,8 @@ SD-WAN. B4 của Google \citep{jain2013b4} là một trong những WAN điều k
 
 Khoảng trống và vị trí của đề tài. Bảng~\ref{tab:nghien_cuu_lien_quan} đối chiếu các công trình trên với đề tài. Các công trình khảo sát thường tập trung vào một phía: SDN cho mạng nội bộ, hoặc SD-WAN cho kết nối diện rộng. Phần hiện thực SD-WAN thường được dựng lại bằng phần mềm mã nguồn mở thay vì dùng hệ thống thương mại. Đề tài kết hợp cả hai phía trong một hệ thống: SDN bằng Ryu và OVS cho Campus chính, Cisco SD-WAN (Viptela) cho kết nối các cơ sở, cùng các cơ chế truyền thống như VRRP, OSPF và tường lửa HA. Hệ thống được kiểm chứng bằng các phép cắt liên kết thật và đo thời gian phục hồi ở cả hai lớp.
 
+Từ các công trình trên, nhóm rút ra ba định hướng cho thiết kế. Thứ nhất, theo hướng Hybrid SDN \citep{levin2014panopticon, vissicchio2014hybrid}, đề tài không thay toàn bộ mạng bằng SDN mà chỉ đưa lớp 2 của Campus chính lên OVS do Controller điều khiển; lớp 3 (VRRP, OSPF trên hai Core) và biên mạng (tường lửa HA) vẫn dùng cơ chế truyền thống, nên sự cố Controller không ảnh hưởng gateway của máy trạm. Thứ hai, từ kết quả của \citet{sharma2013inband}, nhóm chấp nhận rằng cơ chế tính lại cây sau sự cố (restoration) trên kênh điều khiển in-band chỉ đạt mức giây; vì vậy kênh quản trị VLAN 99 được thiết kế nhiều đường, còn việc dựng sẵn đường dự phòng (protection) được để lại cho hướng phát triển. Thứ ba, khác với các hiện thực SD-WAN mã nguồn mở \citep{troia2020sdwan}, đề tài dùng Cisco SD-WAN để kiểm chứng tính năng của một hệ thống thương mại, đồng thời đo cả trễ và mất gói qua overlay để đối chiếu với nhận xét của \citet{sun2024sdwan} rằng SD-WAN có thể làm tăng độ trễ.
+
 \begingroup
 \small
 \setlength{\tabcolsep}{4pt}
