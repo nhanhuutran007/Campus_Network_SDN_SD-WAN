@@ -227,7 +227,7 @@ Toàn bộ mạng nội bộ dùng \texttt{10.0.0.0/8}: octet thứ hai là mã 
     \small
     \caption{Phân hoạch VLAN và mạng hạ tầng tại Campus chính}
     \label{tab:vlan_campus_chinh}
-    \begin{tabularx}{\textwidth}{|c|L{2.6cm}|L{2.2cm}|L{1.8cm}|Y|}
+    \begin{tabularx}{\textwidth}{|c|L{2.85cm}|L{2.2cm}|L{1.8cm}|Y|}
         \hline
         \textbf{VLAN} & \textbf{Khu vực} & \textbf{Subnet} & \textbf{Gateway} & \textbf{Địa chỉ đáng chú ý} \\
         \hline
@@ -241,23 +241,23 @@ Toàn bộ mạng nội bộ dùng \texttt{10.0.0.0/8}: octet thứ hai là mã 
         \hline
         90 & Server Farm & 10.1.90.0/24 & .1 (VRRP) & DHCP/DNS .10, Syslog .11 \\
         \hline
-        99 & Quản trị, kênh SDN & 10.1.99.0/24 & .1 (Core-SW1) & Controller .10; Dist-SW .11, .12; Access-SW .21--.24; ASDM .33, .34; PC-Management .50 \\
+        99 & Quản trị (SDN) & 10.1.99.0/24 & .1 & SVI trên Core-SW1; Controller .10; Dist-SW .11, .12; Access-SW .21--.24; ASDM .33, .34; PC-Mgmt .50 \\
         \hline
         100 & Transit hai Core & 10.1.0.4/30 & -- & Core-SW1 .5, Core-SW2 .6 \\
         \hline
-        101 & Transit inside & 10.1.2.0/29 & .1 (FW) & FW standby .4; Core-SW1 .2, Core-SW2 .3 \\
+        101 & Transit inside & 10.1.2.0/29 & .1 (FW) & Core .2/.3; FW standby .4 \\
         \hline
-        102 & Transit inside2 & 10.1.2.8/29 & .9 (FW) & FW standby .12; Core-SW1 .11, Core-SW2 .10 \\
+        102 & Transit inside2 & 10.1.2.8/29 & .9 (FW) & Core .11/.10; FW standby .12 \\
         \hline
-        103 & Transit outside & 10.1.3.0/29 & -- & FW .1 (standby .4); vEdge1 .2 \\
+        103 & Transit outside & 10.1.3.0/29 & -- & FW .1/.4; vEdge1 .2 \\
         \hline
-        104 & Transit outside2 & 10.1.3.8/29 & -- & FW .9 (standby .12); vEdge2 .10 \\
+        104 & Transit outside2 & 10.1.3.8/29 & -- & FW .9/.12; vEdge2 .10 \\
         \hline
-        DMZ & DMZ (SwitchDMZ) & 10.1.1.0/28 & .1 (FW) & Web .10, Mail .11 \\
+        DMZ & Vùng DMZ & 10.1.1.0/28 & .1 (FW) & Web .10, Mail .11 \\
         \hline
         -- & Liên kết failover & 10.1.255.0/29 & -- & Primary .1, Secondary .2 \\
         \hline
-        -- & Beacon SLA (VPN 1) & 10.1.255.1/32 & -- & loopback0 của hai vEdge Site 100 \\
+        -- & Beacon SLA & 10.1.255.1/32 & -- & loopback0 hai vEdge \\
         \hline
     \end{tabularx}
 \end{table}
