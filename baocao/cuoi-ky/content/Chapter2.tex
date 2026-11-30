@@ -10,7 +10,7 @@ Mô hình Core--Distribution--Access (Hình~\ref{fig:core_distribution_access}) 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.78\textwidth]{image/mohinh.png}
+    \includegraphics[width=0.62\textwidth]{image/mohinh.png}
     \caption{Mô hình mạng phân cấp Core--Distribution--Access}
     \label{fig:core_distribution_access}
 \end{figure}
@@ -25,13 +25,13 @@ STP và Rapid-PVST+. Kết nối dự phòng tạo vòng lặp lớp 2; vì fram
 
 EtherChannel và LACP. EtherChannel gộp nhiều liên kết song song thành một Port-Channel có băng thông bằng tổng thành viên, STP xem như một cổng và vẫn chạy khi một thành viên lỗi. LACP (IEEE 802.3ad, nay thuộc IEEE 802.1AX) là giao thức thương lượng theo chuẩn mở.
 
-VRRP. Máy trạm chỉ khai một default gateway nên gateway hỏng làm cả VLAN mất kết nối. VRRP (RFC~5798 \citep{rfc5798_vrrpv3}) cho nhiều router chia sẻ một địa chỉ IP ảo; router có priority cao nhất là \textit{Master}, trả lời ARP bằng MAC ảo \texttt{0000.5e00.01xx}; khi Master ngừng quảng bá quá \textit{Master Down Interval}, \textit{Backup} tiếp quản mà máy trạm không phải đổi cấu hình.
+VRRP. Máy trạm chỉ khai một default gateway nên gateway hỏng làm cả VLAN mất kết nối. RFC~5798 mô tả tình huống này là ``a single point of failure. Loss of the default router results in a catastrophic event, isolating all end-hosts that are unable to detect any alternate path that may be available'' \citep[mục~1.2]{rfc5798_vrrpv3}. VRRP được thiết kế ``to eliminate the single point of failure inherent in the static default-routed environment'' (cùng nguồn): nhiều router chia sẻ một địa chỉ IP ảo; router có priority cao nhất là \textit{Master}, trả lời ARP bằng MAC ảo \texttt{0000.5e00.01xx}; khi Master ngừng quảng bá quá \textit{Master Down Interval}, \textit{Backup} tiếp quản mà máy trạm không phải đổi cấu hình.
 
 \subsection{Định tuyến}
 
 Thiết bị chọn tuyến theo \textit{longest prefix match}, rồi khoảng cách quản trị và metric; nhiều tuyến cùng metric có thể dùng song song (ECMP).
 
-OSPF (RFC~2328 \citep{rfc2328_ospfv2}) là giao thức trạng thái liên kết: router trao đổi LSA để có cùng cơ sở dữ liệu topology trong một area rồi chạy Dijkstra tìm đường ngắn nhất; láng giềng ở trạng thái \texttt{FULL} khi đã đồng bộ; \texttt{default-information originate} quảng bá tuyến mặc định vào miền OSPF. Trong đề tài, OSPF Area~0 chạy giữa hai Core, tường lửa biên và hai vEdge của cơ sở chính.
+OSPF (RFC~2328) là giao thức trạng thái liên kết; theo đặc tả, ``Each OSPF router maintains an identical database describing the Autonomous System's topology. From this database, a routing table is calculated by constructing a shortest-path tree'' \citep{rfc2328_ospfv2}. Router trao đổi LSA để có cùng cơ sở dữ liệu topology trong một area rồi chạy Dijkstra tìm đường ngắn nhất; láng giềng ở trạng thái \texttt{FULL} khi đã đồng bộ; \texttt{default-information originate} quảng bá tuyến mặc định vào miền OSPF. Trong đề tài, OSPF Area~0 chạy giữa hai Core, tường lửa biên và hai vEdge của cơ sở chính.
 
 BGP (RFC~4271 \citep{rfc4271_bgp4}) định tuyến giữa các AS, chạy trên TCP 179 và chọn tuyến theo tập thuộc tính (AS\_PATH, NEXT\_HOP, LOCAL\_PREF\ldots), phù hợp thể hiện chính sách giữa khách hàng và nhà cung cấp; nhà cung cấp thường gửi tuyến mặc định cho khách hàng bằng \texttt{default-originate}. Đề tài dùng eBGP làm underlay của hai nhà cung cấp Internet và MPLS.
 
@@ -51,16 +51,16 @@ Tường lửa trạng thái ghi nhớ từng phiên trong bảng kết nối v�
 
 \subsection{Công nghệ SDN}
 
-SDN \citep{mckeown2008openflow, kreutz2015sdn} tách mặt phẳng điều khiển khỏi mặt phẳng dữ liệu: quyết định chuyển tiếp tập trung tại Controller, switch chỉ thực thi các flow được cài xuống. Kiến trúc gồm ba lớp (Hình~\ref{fig:sdn_architecture}): lớp ứng dụng (chuyển mạch, giám sát, bảo mật) giao tiếp với Controller qua \textit{northbound API}, thường là REST; lớp điều khiển thu thập topology, thống kê và chuyển yêu cầu thành flow; lớp hạ tầng gồm các switch chuyển tiếp theo bảng flow qua \textit{southbound API}.
+Theo \citet{kreutz2015sdn}, SDN thay đổi cách xây dựng mạng ``by breaking vertical integration, separating the network's control logic from the underlying routers and switches, promoting (logical) centralization of network control, and introducing the ability to program the network''. Nói cách khác, SDN \citep{mckeown2008openflow} tách mặt phẳng điều khiển khỏi mặt phẳng dữ liệu: quyết định chuyển tiếp tập trung tại Controller, switch chỉ thực thi các flow được cài xuống. Kiến trúc gồm ba lớp (Hình~\ref{fig:sdn_architecture}): lớp ứng dụng (chuyển mạch, giám sát, bảo mật) giao tiếp với Controller qua \textit{northbound API}, thường là REST; lớp điều khiển thu thập topology, thống kê và chuyển yêu cầu thành flow; lớp hạ tầng gồm các switch chuyển tiếp theo bảng flow qua \textit{southbound API}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.64\textwidth]{image/SDN_ARCHITECTURE.jpg}
+    \includegraphics[width=0.52\textwidth]{image/SDN_ARCHITECTURE.jpg}
     \caption{Kiến trúc tổng quan của SDN}
     \label{fig:sdn_architecture}
 \end{figure}
 
-OpenFlow 1.3 \citep{onf_openflow_134} là giao thức southbound tiêu chuẩn, chạy trên TCP 6653. Mỗi flow entry gồm trường so khớp (cổng vào, MAC, EtherType, VLAN, IP, cổng TCP/UDP), priority, tập lệnh (output, drop, push/pop VLAN, set-field), bộ đếm, timeout và \textit{cookie}. Flow priority 0 (\textit{table-miss}) quyết định gói chưa có quy tắc, thường gửi lên Controller. Switch gửi \texttt{Packet-In}; Controller trả \texttt{Packet-Out} và/hoặc \texttt{Flow-Mod}. VLAN trong OpenFlow 1.3 được so khớp bằng trường \texttt{vlan\_vid} có bit \texttt{OFPVID\_PRESENT} (0x1000); tên \texttt{dl\_vlan} chỉ thuộc OpenFlow 1.0. Khi mất Controller, switch ở chế độ \texttt{standalone} quay về học MAC truyền thống, còn ở chế độ \texttt{secure} chỉ dùng flow đang có. Kênh điều khiển có thể đi mạng riêng (\textit{out-of-band}) hoặc chung với dữ liệu (\textit{in-band}); với in-band, một số switch tự cài quy tắc ẩn để giữ kết nối Controller, có thể gây bão broadcast nếu mạng có vòng.
+OpenFlow 1.3 là giao thức southbound tiêu chuẩn, chạy trên TCP 6653. Đặc tả của ONF viết: ``Using the OpenFlow switch protocol, the controller can add, update, and delete flow entries in flow tables, both reactively (in response to packets) and proactively'' \citep[tr.~8]{onf_openflow_134}. Mỗi flow entry gồm trường so khớp (cổng vào, MAC, EtherType, VLAN, IP, cổng TCP/UDP), priority, tập lệnh (output, drop, push/pop VLAN, set-field), bộ đếm, timeout và \textit{cookie}. Flow priority 0 (\textit{table-miss}) quyết định gói chưa có quy tắc, thường gửi lên Controller. Switch gửi \texttt{Packet-In}; Controller trả \texttt{Packet-Out} và/hoặc \texttt{Flow-Mod}. VLAN trong OpenFlow 1.3 được so khớp bằng trường \texttt{vlan\_vid} có bit \texttt{OFPVID\_PRESENT} (0x1000); tên \texttt{dl\_vlan} chỉ thuộc OpenFlow 1.0. Khi mất Controller, switch ở chế độ \texttt{standalone} quay về học MAC truyền thống, còn ở chế độ \texttt{secure} chỉ dùng flow đang có. Kênh điều khiển có thể đi mạng riêng (\textit{out-of-band}) hoặc chung với dữ liệu (\textit{in-band}); với in-band, một số switch tự cài quy tắc ẩn để giữ kết nối Controller, có thể gây bão broadcast nếu mạng có vòng.
 
 OVS \citep{pfaff2015ovs} là switch ảo mã nguồn mở hỗ trợ OpenFlow; mỗi bridge có DPID, phiên bản OpenFlow, địa chỉ Controller, fail mode, cổng mang \texttt{tag} (access) hoặc \texttt{trunks} (trunk). Ryu \citep{ryu_434_docs} là framework SDN viết bằng Python theo mô hình hướng sự kiện, kèm \texttt{ofctl\_rest} cung cấp REST API. ONOS là Controller phân tán viết bằng Java, có giao diện đồ họa và phát hiện topology qua LLDP, nhưng tốn nhiều CPU và bộ nhớ hơn Ryu.
 
@@ -95,7 +95,7 @@ Khoảng trống và vị trí của đề tài. Bảng~\ref{tab:nghien_cuu_lien
 \begingroup
 \small
 \setlength{\tabcolsep}{4pt}
-\begin{longtable}{|L{3.0cm}|L{2.2cm}|L{\dimexpr\textwidth-3.0cm-2.2cm-4.2cm-8\tabcolsep-5\arrayrulewidth\relax}|L{4.2cm}|}
+\begin{longtable}{|L{3.4cm}|L{2.6cm}|L{3.6cm}|L{\dimexpr\textwidth-3.4cm-2.6cm-3.6cm-8\tabcolsep-5\arrayrulewidth\relax}|}
     \caption{Đối chiếu các công trình liên quan với đề tài}\label{tab:nghien_cuu_lien_quan} \\
     \hline
     \textbf{Công trình} & \textbf{Phạm vi} & \textbf{Cách hiện thực} & \textbf{Nội dung chính} \\
@@ -107,20 +107,20 @@ Khoảng trống và vị trí của đề tài. Bảng~\ref{tab:nghien_cuu_lien
     \endhead
     \hline
     \endfoot
-    \citet{casado2007ethane}, \citet{mckeown2008openflow} & LAN doanh nghiệp, Campus & Controller tập trung, OpenFlow & Đặt nền cho điều khiển tập trung trong mạng Campus \\
+    \citet{casado2007ethane}, \citet{mckeown2008openflow} & LAN Campus & Controller tập trung, OpenFlow & Nền tảng điều khiển tập trung cho mạng Campus \\
     \hline
-    \citet{levin2014panopticon} & LAN doanh nghiệp & Hybrid SDN, triển khai từng phần & Khoảng 10\% switch Distribution chạy SDN đủ để phần lớn mạng vận hành như một SDN \\
+    \citet{levin2014panopticon} & LAN doanh nghiệp & Hybrid SDN, triển khai từng phần & Chỉ khoảng 10\% switch cần chạy SDN \\
     \hline
-    \citet{sharma2013inband} & Mạng OpenFlow & Kênh điều khiển in-band, mô phỏng & Restoration không đạt 50~ms; protection đạt \\
+    \citet{sharma2013inband} & Mạng OpenFlow & Điều khiển in-band, mô phỏng & Restoration không đạt 50~ms, protection đạt \\
     \hline
-    \citet{jain2013b4} & WAN giữa trung tâm dữ liệu & SDN tập trung, hệ thống thật & Tăng hiệu suất sử dụng đường truyền WAN \\
+    \citet{jain2013b4} & WAN liên DC & SDN tập trung, hệ thống thật & Tăng hiệu suất sử dụng đường truyền WAN \\
     \hline
-    \citet{troia2020sdwan} & WAN doanh nghiệp & OpenDaylight + OVS, mô phỏng & SD-WAN mã nguồn mở có giám sát và chọn đường theo chính sách \\
+    \citet{troia2020sdwan} & WAN doanh nghiệp & OpenDaylight + OVS, mô phỏng & SD-WAN mã nguồn mở, chọn đường theo chính sách \\
     \hline
-    \citet{seremet2019mpls} & WAN doanh nghiệp & IP/MPLS truyền thống so với SDN controller & So sánh định tuyến theo chính sách với điều khiển tập trung trên nhiều đường WAN \\
+    \citet{seremet2019mpls} & WAN doanh nghiệp & IP/MPLS so với SDN controller & Định tuyến theo chính sách trên nhiều đường WAN \\
     \hline
-    \citet{sun2024sdwan} & WAN đa site & Mạng thực nghiệm có thêm SD-WAN & Đo phần cứng, hiệu năng, bảo mật; SD-WAN có thể làm tăng trễ \\
+    \citet{sun2024sdwan} & WAN đa site & Mạng thực nghiệm thêm SD-WAN & Đo hiệu năng, bảo mật; SD-WAN có thể tăng trễ \\
     \hline
-    \textbf{Đề tài} & Campus + WAN đa cơ sở & Ryu + OVS (Hybrid SDN), Cisco SD-WAN Viptela 20.10, tường lửa HA; EVE-NG 74 node & Kết hợp SDN và SD-WAN trong một hệ thống; đo phục hồi qua các phép cắt thật ở cả hai lớp \\
+    \textbf{Đề tài} & Campus + WAN đa cơ sở & Ryu + OVS, Cisco SD-WAN, ASAv HA & Kết hợp SDN và SD-WAN; đo phục hồi ở cả hai lớp \\
 \end{longtable}
 \endgroup

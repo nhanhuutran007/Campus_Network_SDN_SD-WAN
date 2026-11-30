@@ -6,7 +6,7 @@ Chương này trình bày việc hiện thực thiết kế ở Chương~\ref{se
 
 Hệ thống chạy trong một lab EVE-NG gồm 74 node và 107 phân đoạn mạng (Bảng~\ref{tab:nen_tang_trien_khai_ch4}). Việc triển khai tuân theo các nguyên tắc: địa chỉ, VLAN, Site-ID và ánh xạ cổng thống nhất giữa thiết kế, topology và cấu hình, mỗi thiết bị có tệp cấu hình nguồn quản lý bằng Git; triển khai từ dưới lên (underlay trước overlay, hạ tầng trước dịch vụ, kết nối trước chính sách); chẩn đoán theo lớp và dừng ở lớp đầu tiên sai; các phép đo lặp lại được tự động hóa bằng script; không đưa tài khoản, mật khẩu, khóa riêng vào báo cáo.
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \small
     \caption{Nền tảng và số lượng node trong mô hình}
@@ -89,7 +89,7 @@ router ospf 1
 
 Đo thời gian chuyển đổi của tường lửa HA bằng hai luồng ping liên tục (VLAN 10 ra Internet và VLAN 90 tới Site 200 qua SD-WAN) trong khi gây lỗi (Hình~\ref{fig:fw_ha_failover}): chuyển vai trò chủ động gián đoạn dưới 1 giây; rút cáp inside của đơn vị Active 15 giây, còn 11 giây sau khi rút chu kỳ thăm dò giao diện xuống 1 giây; hỏng SW-WAN-Edge1 23 giây, còn 19 giây; tắt hẳn đơn vị Active 21 giây, chủ yếu do dựng lại OSPF trên đơn vị mới.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.78\textwidth]{image/fw-ha-failover.png}
     \caption[Gián đoạn khi gây lỗi cặp tường lửa HA Site 100]{Thời gian gián đoạn khi gây lỗi cặp tường lửa HA Site 100, trước và sau tinh chỉnh}
@@ -113,14 +113,14 @@ ovs-vsctl set port ens6 tag=10
 ovs-vsctl set-controller br0 tcp:10.1.99.10:6653
 \end{lstlisting}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \makebox[\textwidth][c]{\hspace*{-0.75cm}\includegraphics[width=17cm]{image/sdn-console-topology.png}}
     \caption[Campus SDN Console: đồ thị liên kết và cây dữ liệu]{Campus SDN Console: đồ thị liên kết và cây dữ liệu khi mạng bình thường (xanh: thuộc cây, xám: dự phòng)}
     \label{fig:console_topology}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \makebox[\textwidth][c]{\hspace*{-0.75cm}\includegraphics[width=17cm]{image/sdn-console-tongquan.png}}
     \caption[Campus SDN Console: trang Tổng quan]{Campus SDN Console -- trang Tổng quan: 6/6 switch, 13/13 liên kết, thời gian hội tụ và nhật ký sự kiện}
@@ -159,7 +159,7 @@ Sau khi khởi động đồng thời toàn bộ Campus chính, sáu switch kế
 
 Hình~\ref{fig:console_policy} là trang Chính sách khi thử luật chặn ICMP giữa VLAN 10 và VLAN 40: năm gói ping từ VLAN 10 tới VLAN 40 đều bị chặn và bộ đếm của luật tăng đúng 5 gói.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \makebox[\textwidth][c]{\hspace*{-0.75cm}\includegraphics[width=17cm]{image/sdn-console-chinhsach-20261108.png}}
     \caption[Campus SDN Console: trang Chính sách]{Trang Chính sách: luật chặn ICMP VLAN 10 -- VLAN 40 khớp 5 gói, thời gian áp toàn campus 12,6 ms}
@@ -168,12 +168,12 @@ Hình~\ref{fig:console_policy} là trang Chính sách khi thử luật chặn IC
 
 Kịch bản tự phục hồi: trang Kịch bản của Console chạy sáu kịch bản cắt liên kết (đứt ngầm, giữ 15 giây), tiêu chí đạt là gián đoạn khi cắt không quá 5 giây, khi khôi phục không quá 3 giây và mạng trở về đủ 13/13 liên kết, 6/6 switch. Cả sáu kịch bản đều đạt (Bảng~\ref{tab:sdn_kich_ban}, Hình~\ref{fig:bd_sdn}, Hình~\ref{fig:console_kichban}); cột cuối là kết quả trước khi tắt ONOS và thiết kế lại kênh VLAN 99. Phép cắt thật (hạ giao diện ảo trên máy chủ, giữ 20 giây) cho kết quả tương tự: D1-C1 mất 2,8--3,1 giây; tắt hẳn Dist-SW2 chỉ mất 0--5 gói.
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \small
     \caption[Kết quả kịch bản tự phục hồi SDN]{Kết quả kịch bản tự phục hồi SDN (ping 0,1 giây tới bốn VLAN)}
     \label{tab:sdn_kich_ban}
-    \begin{tabularx}{\textwidth}{|L{3.0cm}|P{2.2cm}|P{1.9cm}|P{1.6cm}|Y|}
+    \begin{tabularx}{\textwidth}{|L{3.0cm}|P{2.0cm}|P{1.6cm}|P{1.3cm}|Y|}
         \hline
         \textbf{Kịch bản} & \textbf{Gián đoạn khi cắt} & \textbf{Khi khôi phục} & \textbf{Về đủ sau} & \textbf{Trước khi sửa} \\
         \hline
@@ -192,14 +192,14 @@ Kịch bản tự phục hồi: trang Kịch bản của Console chạy sáu k�
     \end{tabularx}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.78\textwidth]{image/bd-sdn-kichban.png}
     \caption[Gián đoạn của sáu kịch bản tự phục hồi SDN]{Gián đoạn của sáu kịch bản tự phục hồi SDN so với ngưỡng đạt 5 giây}
     \label{fig:bd_sdn}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \makebox[\textwidth][c]{\hspace*{-0.75cm}\includegraphics[width=17cm]{image/sdn-console-kichban-20261108.png}}
     \caption[Campus SDN Console: trang Kịch bản]{Trang Kịch bản của Campus SDN Console: sáu kịch bản S1--S6 đều Đạt}
@@ -208,12 +208,12 @@ Kịch bản tự phục hồi: trang Kịch bản của Console chạy sáu k�
 
 Đo dưới tải cao: VPCS chỉ sinh vài trăm kbit/s nên nhóm dùng các network namespace trên máy chủ gắn vào cổng Access, Server Farm, DMZ và LAN chi nhánh để chạy iperf3; song song, công cụ ping Controller qua VLAN 99 và đọc tải qua REST (Bảng~\ref{tab:sdn_tai_cao}). Trong toàn bộ 64 phép đo, ping Controller nhận 6321/6321 gói, luôn 6/6 switch và 13/13 liên kết: lưu lượng dữ liệu không ảnh hưởng mặt phẳng điều khiển. Đường liên VLAN giới hạn ở khoảng 170 Mbit/s, nhiều khả năng do Core IOL chuyển mạch bằng phần mềm; mọi đường qua tường lửa dừng ở khoảng 0,1 Mbit/s do ASAv chưa có giấy phép --- đây là giới hạn của môi trường, không phải của thiết kế.
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \small
     \caption{Thông lượng dưới tải cao giữa các máy trạm}
     \label{tab:sdn_tai_cao}
-    \begin{tabularx}{\textwidth}{|L{4.6cm}|P{3.6cm}|Y|}
+    \begin{tabularx}{\textwidth}{|L{4.4cm}|P{3.9cm}|Y|}
         \hline
         \textbf{Đường đo} & \textbf{TCP, 3 lần (Mbit/s)} & \textbf{UDP: tốc độ phát $\rightarrow$ mất gói} \\
         \hline
@@ -236,12 +236,12 @@ CPU và RAM được lấy mẫu mỗi 30 giây từ máy chủ theo từng ti�
 
 Brand-FW của ba chi nhánh dùng cùng khuôn (trích cấu hình ở Phụ lục C): sub-interface cho từng VLAN, ACL \texttt{SDWAN\_IN} trên hai cổng outside, \texttt{VLAN99\_IN} cho vùng quản trị, hai cặp tuyến có \texttt{track} và \texttt{dhcpd} cho mỗi VLAN. Switch chi nhánh là IOL lớp 2: SwitchBrand có trunk lên Brand-FW mang hai VLAN nghiệp vụ và VLAN 99, mỗi trunk xuống switch khối chỉ mang VLAN của khối đó và VLAN 99. Mọi máy trạm chi nhánh nhận địa chỉ trong dải \texttt{.100--.199} với gateway \texttt{.1}, DNS \texttt{10.1.90.10} và tên miền \texttt{campus.internal} (Bảng~\ref{tab:dhcp_chi_nhanh_ch4}).
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \small
     \caption{Kết quả kiểm thử DHCP tại các cơ sở phụ}
     \label{tab:dhcp_chi_nhanh_ch4}
-    \begin{tabularx}{\textwidth}{|c|Y|Y|}
+    \begin{tabularx}{\textwidth}{|c|L{5.9cm}|Y|}
         \hline
         \textbf{Site} & \textbf{VLAN khối 1: địa chỉ nhận được} & \textbf{VLAN khối 2: địa chỉ nhận được} \\
         \hline
@@ -258,7 +258,7 @@ Brand-FW của ba chi nhánh dùng cùng khuôn (trích cấu hình ở Phụ l�
 
 Controller, PKI và underlay. Ba controller được cấu hình System-IP, Site-ID 900, \texttt{organization-name site-900} và địa chỉ vBond; vManage đóng vai trò CA. Mỗi vEdge được đưa vào fabric theo quy trình: cấu hình cơ sở (System-IP, Site-ID, tổ chức, vBond, giao diện WAN có \texttt{tunnel-interface}), tuyến tới controller, tạo CSR, ký bằng Root CA, cài Root CA và chứng thư, đăng ký chassis/serial trên cả ba controller rồi xác minh kết nối điều khiển. Underlay BGP được cấu hình trên hai router nhà cung cấp và trong VPN 0 của từng vEdge; trên IOS, \texttt{default-originate} phải nằm trong \texttt{address-family ipv4} thì tuyến mặc định mới được gửi. Khối lệnh~\ref{lst:vedge_ch4} trích cấu hình vEdge1-S100; chính sách trên vSmart được trích ở Phụ lục B.
 
-\begin{lstlisting}[style=customcode,caption={Trích cấu hình vEdge1-S100},label={lst:vedge_ch4}]
+\begin{lstlisting}[style=customcode,multicols=2,caption={Trích cấu hình vEdge1-S100},label={lst:vedge_ch4}]
 system
  system-ip 10.200.100.1
  site-id 100
@@ -295,8 +295,8 @@ vpn 1
 
 \begingroup
 \small
-\begin{longtable}{|L{3.4cm}|L{5.4cm}|L{4.7cm}|}
-    \caption[Các vấn đề SD-WAN, nguyên nhân gốc và cách khắc phục]{Các vấn đề SD-WAN và truy cập Internet, nguyên nhân gốc và cách khắc phục}\label{tab:loi_sdwan} \\
+\begin{longtable}{|L{4.2cm}|L{5.0cm}|L{4.3cm}|}
+    \caption{Các vấn đề SD-WAN, nguyên nhân gốc và cách khắc phục}\label{tab:loi_sdwan} \\
     \hline
     \textbf{Hiện tượng} & \textbf{Nguyên nhân gốc} & \textbf{Khắc phục} \\
     \hline
@@ -335,14 +335,14 @@ vpn 1
 
 Control plane, underlay và BFD. Ba controller và mười vEdge đều reachable trên vManage (Hình~\ref{fig:vmanage_overview}); mỗi vEdge Site 100 có 2/2 kết nối tới vSmart, mỗi vEdge chi nhánh 1/1; mọi phiên eBGP ở trạng thái Established; toàn bộ phiên BFD đều up (16/16 mỗi vEdge Site 100, 10/10 mỗi vEdge chi nhánh, tổng 112 đường hầm), cả năm site đạt BFD Full (Hình~\ref{fig:bfd_s200} là đầu ra trên vEdge2 Site 200). Máy trạm các chi nhánh ping nhau 10/10 và truy cập được dịch vụ tại Campus chính.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \makebox[\textwidth][c]{\hspace*{-0.75cm}\includegraphics[width=17cm]{image/vmanage-overview-20261107.png}}
     \caption[Trang tổng quan vManage]{Trang tổng quan vManage: ba controller, mười WAN Edge reachable, năm site và 112 đường hầm ở mức tốt}
     \label{fig:vmanage_overview}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.85\textwidth]{image/sdwan-bfd-s200.png}
     \caption[Phiên BFD và OMP trên vEdge2 Site 200]{vEdge2 Site 200: mười phiên BFD tới các TLOC của Site 100, 300, 400, 500 và phiên OMP với vSmart}
@@ -353,7 +353,7 @@ Chất lượng đường truyền. Thống kê app-route từ Site 200 tới Si
 
 Chính sách tập trung. Mọi vEdge nhận đúng chính sách từ vSmart (\texttt{show policy from-vsmart}); \texttt{PREFER-VE1} không có trên vEdge vì control policy được vSmart thực thi khi gửi tuyến OMP. Công cụ kiểm thử tự động đọc bộ đếm của từng luật qua API vManage, sinh lưu lượng thật từ máy trạm chi nhánh rồi đọc lại bộ đếm; chạy từ máy trạm cả bốn chi nhánh, mỗi nơi đạt 10/10 lần kiểm tra (Bảng~\ref{tab:kiem_thu_chinh_sach}). Các lớp AAR còn lại cũng được kiểm chứng: 50 gói UDP DSCP 46 làm \texttt{AAR\_VOICE} tăng 50; kết nối tới Server Farm, Mail, Web làm \texttt{AAR\_FARM}, \texttt{AAR\_MAIL}, \texttt{AAR\_WEB} tăng. Ping mang DSCP 46 được tính vào \texttt{AAR\_ICMP} vì chính sách dừng ở sequence khớp đầu tiên.
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \small
     \caption[Kết quả kiểm thử chính sách tập trung]{Kết quả kiểm thử chính sách tập trung (bộ đếm ghi theo máy trạm Site 200)}
@@ -381,7 +381,7 @@ Chính sách tập trung. Mọi vEdge nhận đúng chính sách từ vSmart (\t
 
 Failover tại chi nhánh. Khi cắt MPLS hoặc mất vEdge1, Brand-FW phát hiện mất beacon và chuyển lưu lượng nội bộ sang vEdge2; khi cắt Internet hoặc mất vEdge2, lưu lượng Internet chuyển sang vEdge1 và thoát qua MPLS; khi nối lại, lưu lượng tự quay về. Phép đo dùng cách cắt thật tại máy chủ (thiết bị không nhận sự kiện liên kết), lặp 46 lần trên bốn chi nhánh, ICMP 5 gói/giây với hai đầu đo: \textit{luồng mới} đổi ICMP id mỗi gói, \textit{luồng đang chạy} giữ nguyên id (Bảng~\ref{tab:failover_chi_nhanh}, Hình~\ref{fig:bd_failover_4site}). Luồng mới khôi phục sau 3,2--13,4 giây, không khác biệt đáng kể giữa các site; luồng đang chạy sau 18,6--38,1 giây vì ASA giữ kết nối trên đường cũ tới khi hết \texttt{timeout floating-conn 0:00:30}. Phép đo cũng phát hiện vEdge1 Site 500 thiếu lệnh \texttt{nat} trên cổng MPLS; sau khi bổ sung, Site 500 khôi phục Internet sau 7,8--10,3 giây. Bắt gói đồng thời trên Brand-FW và vEdge cho thấy giới hạn chính là chiều về (chờ BFD mặc định khoảng 7 giây để Site 100 bỏ đường cũ), chiều đi phụ thuộc 2--4 lần thăm dò SLA thất bại. Timer BFD 500~ms $\times$ 4 rút gián đoạn còn 3,4--6,7 giây nhưng làm phiên với vEdge 1 vCPU tự rớt, nên không được áp dụng.
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \small
     \caption{Thời gian khôi phục khi cắt thật tại chi nhánh (giây)}
@@ -403,7 +403,7 @@ Failover tại chi nhánh. Khi cắt MPLS hoặc mất vEdge1, Brand-FW phát hi
     \end{tabularx}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.9\textwidth]{image/bd-failover-4site-don-gian.png}
     \caption[Thời gian mất kết nối khi xảy ra sự cố tại chi nhánh]{Thời gian mất kết nối trung bình khi xảy ra sự cố (cột: trung bình 4 site; vạch đen: khoảng chênh giữa các site)}
@@ -414,12 +414,12 @@ Hai kịch bản đầu đo lưu lượng liên site, hai kịch bản sau đo l
 
 Failover tại Site 100 được đo cùng cách, luồng từ Server Farm tới máy trạm Site 200 (Bảng~\ref{tab:failover_s100}). Mất một transport, lưu lượng tự chuyển sang đường hầm còn lại sau khoảng 8--9 giây; mất vEdge2 không ảnh hưởng. Phép đo phát hiện lỗi thiết kế: mất hẳn vEdge1 làm Campus chính mất kết nối tới chi nhánh suốt thời gian sự cố (Bảng~\ref{tab:loi_sdwan}); sau khi phân phối OMP vào OSPF, luồng mới khôi phục sau 12,2--14,4 giây. Lưu lượng ra Internet của Campus chính, sau khi thêm \texttt{sla monitor}/\texttt{track}, tự chuyển sang vEdge2 trong cả 9/9 lần: luồng mới sau 3,6--7,6 giây, luồng đang chạy sau 19,0--23,0 giây.
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \small
     \caption[Thời gian gián đoạn khi cắt thật tại Site 100]{Thời gian gián đoạn khi cắt thật tại Site 100, luồng Server Farm tới máy trạm Site 200, giây [số lần]}
     \label{tab:failover_s100}
-    \begin{tabularx}{\textwidth}{|L{4.0cm}|Y|Y|Y|}
+    \begin{tabularx}{\textwidth}{|L{3.4cm}|Y|Y|Y|}
         \hline
         \textbf{Kịch bản} & \textbf{Trước khi sửa} & \textbf{Sau khi sửa, luồng mới} & \textbf{Sau khi sửa, luồng đang chạy} \\
         \hline
@@ -440,12 +440,12 @@ AAR khi đường truyền suy giảm. Dùng \texttt{netem} tăng trễ 400~ms t
 
 Mất controller. Mỗi controller được tắt đột ngột 2 phút rồi bật lại, trong khi hai luồng ICMP chạy qua overlay từ Site 200 tới Site 300 và Site 500 (Bảng~\ref{tab:mat_controller}). Không lần nào mất gói: đường hầm IPsec và bảng tuyến đã có tiếp tục được dùng, OMP \textit{graceful restart} giữ tuyến khi vắng vSmart, BFD giữ 10/10 phiên.
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \small
     \caption[Ảnh hưởng khi mất từng controller SD-WAN]{Ảnh hưởng khi mất từng controller (vEdge1-S200, hai luồng 5 gói/giây)}
     \label{tab:mat_controller}
-    \begin{tabularx}{\textwidth}{|L{1.9cm}|c|P{2.0cm}|Y|Y|}
+    \begin{tabularx}{\textwidth}{|L{1.9cm}|c|P{2.0cm}|L{5.2cm}|Y|}
         \hline
         \textbf{Thiết bị} & \textbf{Số lần} & \textbf{Gói mất} & \textbf{vEdge phát hiện mất} & \textbf{Kết nối lại sau khi bật} \\
         \hline
@@ -464,12 +464,12 @@ Site 500 và khả năng mở rộng. VPC11 nhận DHCP \texttt{10.5.10.100}, th
 
 Truy cập Internet được triển khai theo từng giai đoạn, kiểm thử xong mới sang giai đoạn sau: router Internet NAT ra mạng thật; vEdge bật \texttt{nat} và tuyến mặc định kiểu NAT; Brand-FW tách tuyến nội bộ và tuyến Internet; DNS chuyển tiếp tên ngoài; chính sách theo vùng; ma trận kiểm thử (Bảng~\ref{tab:kiem_thu_internet}, Hình~\ref{fig:dia_brandfw}).
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \small
     \caption{Ma trận kiểm thử truy cập Internet}
     \label{tab:kiem_thu_internet}
-    \begin{tabularx}{\textwidth}{|L{5.4cm}|Y|}
+    \begin{tabularx}{\textwidth}{|L{6.8cm}|Y|}
         \hline
         \textbf{Kiểm thử} & \textbf{Kết quả} \\
         \hline
@@ -490,7 +490,7 @@ Truy cập Internet được triển khai theo từng giai đoạn, kiểm thử
     \end{tabularx}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.62\textwidth]{image/dia-brandfw-s200.png}
     \caption[Brand-FW Site 200: track, tuyến mặc định và traceroute]{Brand-FW Site 200: hai đối tượng track, tuyến mặc định qua vEdge2 và traceroute ra Internet}
@@ -501,21 +501,21 @@ Cảnh báo email. Switch LAN Site 900 mở riêng SMTP 587 cho vManage, vManage
 
 Dịch vụ. DHCP Server có bốn scope VLAN 10--40 đang hoạt động (Hình~\ref{fig:dhcp_scopes}); relay từ hai Core có \texttt{giaddr} \texttt{.2} và \texttt{.3} nên máy chủ chọn đúng scope. DNS có zone \texttt{campus.internal} với bản ghi A, MX (Hình~\ref{fig:dns_zone}), zone ngược cho DMZ và chuyển tiếp tên ngoài. Web Server chạy Nginx với chứng chỉ cho \texttt{www.campus.internal}, HTTP chuyển hướng 301 sang HTTPS; Mail Server có năm hộp thư (Hình~\ref{fig:hmail_accounts}).
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.72\textwidth]{image/dhcp-scopes-20261108.png}
     \caption[DHCP Server: bốn scope VLAN 10--40]{DHCP Server (Windows Server 2012 R2): bốn scope VLAN 10--40 đang hoạt động}
     \label{fig:dhcp_scopes}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.72\textwidth]{image/dns-zone-20261108.png}
     \caption[DNS Manager: zone campus.internal và các bản ghi dịch vụ]{DNS Manager: zone \texttt{campus.internal} với bản ghi MX và bản ghi A cho dhcp, dns, mail, syslog, web, www}
     \label{fig:dns_zone}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.66\textwidth]{image/mail-hmail-accounts-20261108.png}
     \caption[hMailServer Administrator: tên miền và năm hộp thư]{hMailServer Administrator: tên miền \texttt{campus.internal} và năm hộp thư}
@@ -526,28 +526,28 @@ Hai vấn đề tại lớp dịch vụ: (1) với \texttt{campus.local}, máy t
 
 Kiểm thử từ máy trạm Ubuntu PC-YTe-S200 (\texttt{10.2.70.103}) qua overlay và tường lửa biên: tên \texttt{www}, \texttt{mail} và bản ghi MX phân giải đúng; trang \texttt{/whoami} của \texttt{www.campus.internal} trả \texttt{client=10.2.70.103}, chứng tỏ gói đi thẳng qua overlay không bị NAT; cổng không công bố (8080) bị chặn; gửi thư SMTP 587 có xác thực và đọc qua IMAP thành công. Từ máy trạm VLAN 40 Campus chính (\texttt{10.1.40.102}), Firefox mở được trang web nội bộ (Hình~\ref{fig:web_s100}), \texttt{/whoami} trả đúng địa chỉ (Hình~\ref{fig:whoami_s100}) và Thunderbird gửi thư thành công (Hình~\ref{fig:mail_s100}). Syslog Server nhận nhật ký thực tế từ tường lửa (hơn 11.000 bản tin) và Web Server, gồm cả các gói bị \texttt{INSIDE\_OUT} chặn (Hình~\ref{fig:syslog_kiwi}).
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.72\textwidth]{image/web-campus-s100-20261108.png}
     \caption[Trang web nội bộ mở từ máy trạm VLAN 40 Campus chính]{Trang web nội bộ \texttt{https://www.campus.internal} mở từ PC-HanhChinh-S100 tại VLAN 40 Campus chính}
     \label{fig:web_s100}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.66\textwidth]{image/web-whoami-s100-20261108.png}
     \caption[Trang whoami: máy chủ Web thấy đúng địa chỉ máy trạm]{Trang \texttt{/whoami}: máy chủ Web thấy đúng địa chỉ máy trạm \texttt{10.1.40.102}, không qua NAT}
     \label{fig:whoami_s100}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.72\textwidth]{image/mail-sent-s100-20261108.png}
     \caption[Thunderbird: thư kiểm thử gửi qua SMTP 587]{Thunderbird trên PC-HanhChinh-S100: thư kiểm thử gửi từ \texttt{hanhchinh@campus.internal} tới \texttt{yte@campus.internal} qua SMTP 587}
     \label{fig:mail_s100}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.78\textwidth]{image/syslog-kiwi-20261108.png}
     \caption[Kiwi Syslog nhận nhật ký từ tường lửa và Web Server]{Kiwi Syslog nhận nhật ký từ tường lửa (\texttt{10.1.2.1}) và Web Server (\texttt{10.1.1.10})}
@@ -562,7 +562,7 @@ Bot có bốn nhóm chức năng chính. Nhóm thứ nhất là hỏi đáp và 
 
 Hình~\ref{fig:bot_health} là kết quả \texttt{/health} (13/13 thiết bị SD-WAN reachable, đủ phiên BFD, bốn kiểm tra SDN đạt); Hình~\ref{fig:bot_diag_fw} là bài chẩn đoán tường lửa HA. Bộ tự kiểm tra của bot đạt 23/23 mục. Trong sự cố ngày 01/11/2026, từ hàng trăm cảnh báo của bot, nhóm xác định được hai vEdge Site 100 rớt OSPF cùng một giây và tìm ra nguyên nhân là cặp tường lửa khởi động lại lặp.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \begin{minipage}[t]{0.42\textwidth}
         \centering
@@ -585,7 +585,7 @@ Bảng~\ref{tab:kiem_thu_tong_hop_ch4} tổng hợp 30 kịch bản kiểm thử
 \begingroup
 \small
 \setlength{\tabcolsep}{4pt}
-\begin{longtable}{|c|L{3.3cm}|L{3.6cm}|c|L{\dimexpr\textwidth-0.9cm-3.3cm-3.6cm-1.1cm-10\tabcolsep-6\arrayrulewidth\relax}|}
+\begin{longtable}{|c|L{3.5cm}|L{4.0cm}|c|L{\dimexpr\textwidth-0.9cm-3.5cm-4.0cm-1.1cm-10\tabcolsep-6\arrayrulewidth\relax}|}
     \caption{Tổng hợp kịch bản kiểm thử và kết quả}\label{tab:kiem_thu_tong_hop_ch4} \\
     \hline
     \textbf{Mã} & \textbf{Kịch bản} & \textbf{Kết quả mong đợi} & \textbf{KQ} & \textbf{Bằng chứng} \\
@@ -665,7 +665,7 @@ Bảng~\ref{tab:kiem_thu_tong_hop_ch4} tổng hợp 30 kịch bản kiểm thử
 
 Năm tiêu chí vận hành của đề cương được đo riêng bằng script trên máy chủ mô phỏng (Bảng~\ref{tab:do_van_hanh}, Bảng~\ref{tab:xu_ly_su_co}). Thời gian thêm site chủ yếu là thời gian khởi động vEdge ảo; phần cấu hình chỉ mất khoảng 10 giây và chưa gồm bước ký chứng chỉ thủ công. Tỷ lệ thỏa SLA tính trên cả các khoảng cắt có chủ đích nên là cận dưới. Bảng~\ref{tab:xu_ly_su_co} chỉ đo phần việc của công cụ (giám sát ghi nhận, NetOps Bot chẩn đoán, thao tác sửa, xác nhận phục hồi), không tính thời gian phản ứng của người vận hành; hai sự cố cấu hình không sinh cảnh báo nào, chỉ lộ ra khi chạy chẩn đoán.
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \small
     \caption{Kết quả đo các tiêu chí vận hành}
@@ -687,7 +687,7 @@ Năm tiêu chí vận hành của đề cương được đo riêng bằng scrip
     \end{tabularx}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \small
     \caption{Thời gian xử lý bốn sự cố gây chủ đích (mỗi sự cố 3 lần)}
@@ -713,7 +713,7 @@ Các phép thử ở các mục triển khai phía trên kiểm tra từng luậ
 
 Mã hóa trên đường truyền. Từ máy chi nhánh, nhóm gửi 20 gói ping tới DHCP Server ở Campus chính. Mỗi gói mang chuỗi đánh dấu \texttt{campus} lặp lại trong phần dữ liệu. Cùng lúc đó, \texttt{tcpdump} bắt gói ở ba điểm: cổng LAN của vEdge1-S200, cổng MPLS của vEdge1-S200 và cổng Internet của vEdge2-S200. Kết quả ở Bảng~\ref{tab:bat_goi_esp}: phía LAN thấy nguyên văn gói ICMP và chuỗi đánh dấu, còn trên hai transport chỉ có UDP 12346 giữa các TLOC, không gói nào chứa chuỗi đánh dấu. Khối lệnh~\ref{lst:goi_esp} là một gói dữ liệu trên đường MPLS: sau tiêu đề UDP chỉ còn dữ liệu đã mã hóa, không thấy địa chỉ máy trạm hay tiêu đề ICMP bên trong. Vài gói ICMP trên transport là gói vEdge tự ping vBond để theo dõi đường truyền, không phải lưu lượng người dùng.
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \small
     \caption[Kết quả bắt gói trên LAN và trên transport]{Bắt gói khi máy chi nhánh ping Campus chính bằng gói có chuỗi đánh dấu}
@@ -742,12 +742,12 @@ IP 100.64.200.1.12346 > 100.64.100.1.12346: UDP, length 178
 
 Quét cổng. Bảng~\ref{tab:quet_cong} tóm tắt hai phép thử, cả hai đều cho kết quả đúng thiết kế. Từ chi nhánh vào DMZ chỉ mở đúng các dịch vụ công bố: Web (80, 443) và Mail (25, 143, 587; cổng 993 được ACL cho phép nhưng máy chủ không mở). Từ DMZ vào trong chỉ tới được DNS của Server Farm, mọi cổng khác tới máy chủ, Core và máy trạm đều bị chặn. Sau phép quét, bộ đếm luật chặn của tường lửa biên tăng từ 0 lên 36 (\texttt{SDWAN\_IN}, chi nhánh vào DMZ) và 82 (\texttt{DMZ\_IN}, DMZ vào trong). Bộ đếm data policy trên vEdge1-S200 ghi nhận 8 gói SSH/Telnet tới DMZ và 4 gói Telnet tới Server Farm bị chặn.
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \small
     \caption{Kết quả quét 14 cổng TCP từ hai vị trí tấn công}
     \label{tab:quet_cong}
-    \begin{tabularx}{\textwidth}{|P{0.8cm}|L{3.8cm}|L{2.6cm}|L{2.2cm}|Y|}
+    \begin{tabularx}{\textwidth}{|P{0.8cm}|L{4.4cm}|L{2.0cm}|L{1.9cm}|Y|}
         \hline
         \textbf{Thử} & \textbf{Nguồn $\rightarrow$ đích} & \textbf{Mở} & \textbf{Đóng (RST)} & \textbf{Nhận xét} \\
         \hline
@@ -770,7 +770,7 @@ Các phép đo ở các mục triển khai phía trên kiểm tra AAR bằng pin
 
 Cách đo. Đường đi qua tường lửa bị ASAv không giấy phép giới hạn khoảng 0,1~Mbit/s, không đủ cho video. Vì vậy phép đo nhắm thẳng vào lớp SD-WAN: Brand-FW Site 200 và Site 300 được tắt tạm thời, thay bằng network namespace mang đúng hai địa chỉ outside của tường lửa (\texttt{10.X.1.1} phía vEdge1, \texttt{10.X.1.5} phía vEdge2) cùng một địa chỉ máy chủ trong dải của site, nên vEdge không phải đổi cấu hình. Với phép thử AAR, đầu nhận đặt trong subnet \texttt{10.1.3.0/29} phía LAN của vEdge1-S100. Hai đầu đo chạy trên cùng máy chủ nên dùng chung đồng hồ, nhờ đó đo được trễ một chiều thật. Công cụ \texttt{qos\_probe.py} sinh ba lớp lưu lượng UDP: thoại EF (160 byte mỗi 20~ms), video AF41 (1200 byte, 600~kbit/s) và lớp thường DSCP 0 cùng nhịp với thoại để đối chứng. Mỗi lớp được tính trễ một chiều, jitter theo RFC~3550 và tỷ lệ mất gói; MOS của thoại tính theo E-model \citep{itut_g107} từ chính các số đo đó. Ngưỡng dùng để đánh giá ở Bảng~\ref{tab:sla_theo_lop}; lớp \texttt{SLA\_VIDEO} và sequence AAR cho DSCP 34 được thêm tạm thời trên vSmart cho phép thử này.
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \small
     \caption{Ngưỡng SLA theo lớp ứng dụng dùng trong phép thử}
@@ -792,12 +792,12 @@ Cách đo. Đường đi qua tường lửa bị ASAv không giấy phép giới
 
 Chất lượng nền và độ ưu tiên khi nghẽn. Không có tải nền, cả ba lớp có trễ một chiều 0,8~ms, jitter 0,2~ms, không mất gói, MOS thoại 4,40; DSCP được giữ nguyên qua overlay (EF và AF41 tới đích đúng giá trị). Khi thêm 4 luồng TCP làm đầy đường WAN khoảng 2~Mbit/s, vEdge chưa có QoS đối xử ba lớp như nhau: thoại mất 22,4\%, video 24,0\%, lớp thường 25,6\%, MOS thoại còn 2,46 (Bảng~\ref{tab:qos_nghen}). Trễ không tăng vì nút cổ chai bỏ gói chứ không xếp hàng. Nhóm bật QoS trên cổng MPLS của vEdge1-S200: access-list ở cổng LAN phân EF vào hàng đợi 0 (ưu tiên tuyệt đối, LLQ), AF41 vào hàng đợi 1 (50\% băng thông), phần còn lại vào hàng đợi 2, kèm \texttt{shaping-rate} 1,5~Mbit/s để hàng đợi hình thành tại vEdge thay vì ở nút cổ chai của nhà cung cấp. Khi đó thoại và video không mất gói nào, MOS thoại 4,36--4,37; lớp thường gánh toàn bộ phần nghẽn (mất 32\%, trễ hàng giây) và TCP nền giảm từ 1,21 xuống khoảng 0,5~Mbit/s (Hình~\ref{fig:bd_qos_nghen}). Video vẫn có trễ trung bình 177~ms, vượt ngưỡng 100~ms của \texttt{SLA\_VIDEO}, vì gói video 1200 byte phải xếp hàng sau thoại trên đường 1,5~Mbit/s; muốn đạt ngưỡng cần thêm băng thông hoặc giảm tốc độ video.
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \small
     \caption[Chất lượng theo lớp khi WAN nghẽn, không QoS và có QoS]{Chất lượng theo lớp khi WAN nghẽn, không QoS và có QoS (trung bình 2 lần, mỗi lần 60 giây)}
     \label{tab:qos_nghen}
-    \begin{tabularx}{\textwidth}{|L{2.6cm}|P{2.4cm}|P{2.4cm}|P{2.4cm}|Y|}
+    \begin{tabularx}{\textwidth}{|L{2.3cm}|P{2.6cm}|P{2.6cm}|P{2.6cm}|Y|}
         \hline
         \textbf{Lớp} & \textbf{Không nghẽn} & \textbf{Nghẽn, không QoS} & \textbf{Nghẽn, có QoS} & \textbf{Nhận xét} \\
         \hline
@@ -810,7 +810,7 @@ Chất lượng nền và độ ưu tiên khi nghẽn. Không có tải nền, c
     \end{tabularx}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.85\textwidth]{image/bd-qos-nghen.png}
     \caption{Tỷ lệ mất gói theo lớp khi WAN nghẽn, không QoS và có QoS}
@@ -821,7 +821,7 @@ AAR khi đường suy giảm nhưng chưa đứt. Trong phép thử này, chu k�
 
 Ở hướng Site 100, vEdge1-S100 có cả hai color nên vEdge1-S200 cài hai đường. Mỗi lớp là một luồng nên được băm cố định vào một đường hầm: thoại và video đi \texttt{biz-internet}, lớp thường đi \texttt{mpls}. Khi tiêm thêm 200~ms vào cổng \texttt{biz-internet} của vEdge1-S100, thoại và video chịu 201~ms khoảng 8 giây rồi được AAR chuyển sang \texttt{mpls} và về 1~ms trong suốt phần còn lại (Hình~\ref{fig:bd_qos_aar}); lớp thường vốn ở \texttt{mpls} không bị ảnh hưởng. Khi tiêm mất gói 5\% thay cho trễ, thoại và video chỉ mất gói khoảng 3 giây đầu rồi được chuyển; tổng mất gói cả phép đo 0,07--0,09\%, MOS thoại 4,39. Ngược lại, khi tiêm trễ vào cổng \texttt{mpls}, lớp thường (không có AAR) chịu 201~ms suốt 150 giây. Ở giây 165--170 của phép thử trễ, cả ba lớp cùng khựng 0,7--2,3 giây nhưng không mất gói; vì lớp không có AAR cũng bị, đây là máy ảo bị máy chủ tạm dừng chứ không do AAR.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.9\textwidth]{image/bd-qos-aar.png}
     \caption[Trễ một chiều theo thời gian khi đường bị suy giảm]{Trễ một chiều theo thời gian khi đường biz-internet của vEdge1-S100 bị thêm 200~ms}
@@ -838,7 +838,7 @@ Tóm lại, overlay giữ nguyên DSCP và AAR tách được riêng thoại, vi
 
 Chuyển sang chế độ truyền thống gây bão broadcast. Khi Dist-SW1 vừa chuyển sang \texttt{NORMAL}, các liên kết Dist--Core lên 21.000--53.000 gói/giây và mọi VLAN mất kết nối. Nhóm dừng bão bằng cách cô lập Dist-SW1. Nguyên nhân: trunk giữa Core và Dist không mang VLAN 1, nên Rapid-PVST+ không gửi BPDU chuẩn IEEE cho OVS; RSTP của OVS không ``thấy'' hai Core và không chặn được vòng đi qua chúng. Mạng chỉ ổn định sau khi tạm thêm VLAN 1 vào các trunk đó và đặt Core-SW1 làm gốc cây cho VLAN 1. Như vậy, chống vòng của mạng truyền thống phụ thuộc vào việc mọi switch được cấu hình STP nhất quán; một lỗi cấu hình là đủ gây bão. Ở chế độ SDN, Controller tự tính cây từ đồ thị liên kết nên không có rủi ro này.
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \small
     \caption[Gián đoạn khi cắt liên kết: SDN so với mạng truyền thống]{Gián đoạn khi cắt liên kết: SDN so với mạng truyền thống trên cùng topology (giây)}
@@ -868,7 +868,7 @@ Mạng truyền thống không tự phục hồi khi đứt ngầm. Ở lần đ
 
 Cận dưới của mạng truyền thống. Để tách riêng thời gian hội tụ của RSTP, nhóm đo thêm một biến thể: trong lúc cắt, bảng MAC động trên hai Core được xóa mỗi 2 giây, giả lập một mạng STP cấu hình đồng nhất, nơi thông báo thay đổi topology xóa MAC ở mọi VLAN. Khi đó mạng truyền thống phục hồi sau 4,2--5,9 giây ở S1, S5, S6, cao hơn SDN khoảng 1,5--2 giây, và còn mất thêm 0,4--1,8 giây khi nối lại liên kết; SDN không mất gói khi nối lại (trừ một lần 1,1 giây ở S3). Phần chênh này đến từ cách phát hiện lỗi: RSTP chờ mất ba BPDU liên tiếp (chu kỳ 2 giây), còn ứng dụng Ryu thăm dò mỗi 0,5 giây và kết luận sau 2 giây. Ngoài ra, khi đổi cây, Controller xóa flow đã học trên mọi switch và gửi RARP thay máy trạm, nên Core học lại vị trí máy trạm ngay. Ở S2 biến thể này chỉ mất 0,3 giây vì Access-SW4 đang dùng cổng gốc lên Dist-SW2, nên cắt A4-D1 không chạm đường đang dùng. Lần đo thứ ba của biến thể này cũng có một bất thường: VLAN 20 mất kết nối ở S4--S5 dù Core đã được xóa MAC, nhiều khả năng do bảng MAC của chính các OVS ở chế độ \texttt{NORMAL} không được xóa; lần đo đó được loại khỏi khoảng ở S5.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.95\textwidth]{image/bd-doi-chung-rstp.png}
     \caption[Gián đoạn khi cắt liên kết: SDN và truyền thống]{Gián đoạn khi cắt liên kết ở chế độ SDN và chế độ truyền thống trên cùng topology}
@@ -898,7 +898,7 @@ Bảng~\ref{tab:so_sanh_mo_hinh} so sánh định tính các mô hình theo đ�
     \endfoot
     Phân đoạn & Flat: một miền quảng bá; Two-Tier: VLAN & VLAN, ACL từng thiết bị & VNI, VRF trên fabric & VLAN, luật tập trung trên Controller, VPN overlay \\
     \hline
-    Chống vòng, hội tụ lớp 2 & STP 30--50 giây; RSTP vài giây & RSTP; đo trên cùng topology: 4,2--5,9 giây nếu MAC được xóa đúng, không tự phục hồi trong 20 giây khi trộn với PVST+ & Không cần STP, ECMP & Controller tính cây; đo: hội tụ dưới 16 ms, gián đoạn tối đa 3,6 giây \\
+    Chống vòng, hội tụ lớp 2 & STP 30--50 giây; RSTP vài giây & RSTP; đo: 4,2--5,9 giây nếu xóa MAC đúng, không tự phục hồi khi trộn PVST+ & Không cần STP, ECMP & Controller tính cây; đo: hội tụ dưới 16 ms, gián đoạn tối đa 3,6 giây \\
     \hline
     Thêm VLAN, chính sách & CLI từng switch & CLI từng switch và Core; đo: 18 lệnh mỗi Core & Khai VNI trên các leaf & Đo: một lệnh API, 3,8 ms; chính sách 8,0--12,6 ms \\
     \hline
@@ -920,7 +920,7 @@ Lợi ích kinh tế thường được nêu của SD-WAN là thay một phần 
 
 Hai đơn giá được dùng. Giá Internet cáp quang doanh nghiệp lấy theo bảng giá tổng hợp \citep{chogia_fpt_2026}: gói 1~Gbit/s khoảng $I = 2{,}5$ triệu đồng/tháng. Giá kênh thuê riêng (MPLS VPN) thì nhà mạng không công bố; trang kênh truyền của Viettel chỉ ghi cước thuê bao theo điểm và đề nghị liên hệ để báo giá \citep{viettel_officewan_2023}. Vì vậy giá kênh thuê riêng được giữ làm tham số $L$ (triệu đồng/tháng mỗi site), và kết luận được rút ra theo $L$ thay vì theo một con số giả định.
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \small
     \caption[Chi phí đường truyền hằng tháng theo ba phương án]{Chi phí đường truyền hằng tháng cho năm site theo ba phương án (chưa gồm thiết bị và giấy phép)}
@@ -1076,9 +1076,9 @@ Tổng hợp lại, cả tám mục tiêu đều đạt. Điểm mạnh nhất c
 \end{longtable}
 \endgroup
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.95\textwidth]{image/bd-radar-8-muc-tieu.png}
+    \includegraphics[width=0.8\textwidth]{image/bd-radar-8-muc-tieu.png}
     \caption{Tám trục điểm tổng hợp của mạng truyền thống và mô hình đề xuất}
     \label{fig:bd_radar}
 \end{figure}
@@ -1109,7 +1109,7 @@ Về thiết kế, hệ thống có quy hoạch địa chỉ thống nhất theo
 
 Người dùng các cơ sở ra Internet tại chỗ, có dự phòng qua MPLS; DNS, Web HTTPS, Mail, Syslog dùng được từ mọi cơ sở dưới hai lớp kiểm soát; NetOps Bot giám sát, chẩn đoán theo lớp và thay đổi cấu hình có duyệt qua Telegram. Trong phép đối chứng trên cùng topology, khi sáu OVS chạy RSTP như switch truyền thống, mạng không tự phục hồi trong 20 giây sau khi đứt ngầm một liên kết đang dùng (bảng MAC của Core không được xóa ở các VLAN dữ liệu) và chỉ phục hồi sau 4,2--5,9 giây khi giả lập việc xóa MAC đúng, trong khi SDN phục hồi sau 1,6--3,6 giây. Bắt gói xác nhận lưu lượng giữa các cơ sở được mã hóa trên cả hai transport, quét cổng xác nhận ranh giới DMZ hoạt động đúng hai chiều.
 
-Về QoS và SLA theo lớp, overlay giữ nguyên DSCP; AAR tách riêng thoại, video khỏi đường suy giảm sau 3--8 giây khi có đường thay thế; khi WAN nghẽn, bật QoS (LLQ cho thoại) giữ thoại và video không mất gói, MOS thoại 4,37 so với 2,46 khi chưa có QoS. Cuối cùng, phương pháp triển khai từ dưới lên, chẩn đoán theo lớp có bằng chứng và phép đo tự động hóa đã giúp nhóm xác định được nguyên nhân gốc của nhiều sự cố không hiển nhiên.
+Về QoS và SLA theo lớp, overlay giữ nguyên DSCP; AAR tách riêng thoại, video khỏi đường suy giảm sau 3--8 giây khi có đường thay thế; khi WAN nghẽn, bật QoS (LLQ cho thoại) giữ thoại và video không mất gói, MOS thoại 4,37 so với 2,46 khi chưa có QoS.
 
 \subsubsection{Hạn chế}
 
@@ -1121,10 +1121,10 @@ QoS và AAR chưa được áp trọn vẹn: QoS mới được bật thử trê
 
 \subsubsection{Hướng phát triển}
 
-Hướng phát triển đầu tiên là nâng độ sẵn sàng của lớp điều khiển: chạy Controller dự phòng nóng (vai trò master/slave của OpenFlow), tách Controller khỏi các dịch vụ nặng và bổ sung controller SD-WAN dự phòng. Tiếp theo là giảm thời gian failover bằng timer BFD ngắn sau khi đủ vCPU cho mọi vEdge, giảm chu kỳ SLA trên Brand-FW và dùng OSPF graceful restart cho tường lửa HA. Về chất lượng dịch vụ, QoS cần được bật trên mọi vEdge (LLQ cho thoại, hàng đợi riêng cho video, shaping theo băng thông thật), đồng thời điều chỉnh control policy để vEdge2 cùng được cài đường, cho AAR có lựa chọn giữa các chi nhánh.
+Hướng phát triển đầu tiên là nâng độ sẵn sàng của lớp điều khiển: chạy Controller dự phòng nóng, tách Controller khỏi các dịch vụ nặng và bổ sung controller SD-WAN dự phòng. Tiếp theo là giảm thời gian failover bằng timer BFD ngắn sau khi đủ vCPU cho mọi vEdge, giảm chu kỳ SLA trên Brand-FW và dùng OSPF graceful restart cho tường lửa HA. Về chất lượng dịch vụ, QoS cần được bật trên mọi vEdge (LLQ cho thoại, hàng đợi riêng cho video), đồng thời điều chỉnh control policy để vEdge2 cùng được cài đường, cho AAR có lựa chọn giữa các chi nhánh.
 
 Về bảo mật, hệ thống có thể được tăng cường bằng 802.1X, chống DHCP/ARP giả mạo bằng flow trên Controller, SSH/SNMPv3, xác thực API và AAA tập trung. Về vận hành, SD-WAN nên được chuẩn hóa bằng template trên vManage, kèm tự động hóa triển khai và kiểm tra nhất quán cấu hình qua API. Cuối cùng, nhóm hướng tới đo kiểm trên một cụm thiết bị thật nhỏ để đối chiếu hiệu năng và thời gian hội tụ với môi trường ảo.
 
 \subsubsection{Kết luận chung}
 
-Kết quả cho thấy SDN và SD-WAN có thể kết hợp trong một kiến trúc mạng Campus đa cơ sở mà không làm mất vai trò của các cơ chế truyền thống: VRRP, OSPF, tường lửa HA và VLAN bảo đảm ổn định tại lớp 3 và biên mạng; Ryu mang lại khả năng lập trình, tự phục hồi và quan sát tập trung cho lớp 2 với thời gian thêm VLAN và áp chính sách tính bằng mili giây; vManage, vSmart, vBond điều phối overlay an toàn, có chính sách tập trung, tự chọn đường và chủ động cảnh báo. Các giới hạn còn lại là cơ sở để tiếp tục phát triển mô hình thành nền tảng thực hành mạng Campus đa cơ sở.
+Kết quả cho thấy SDN và SD-WAN có thể kết hợp trong một kiến trúc mạng Campus đa cơ sở mà không làm mất vai trò của các cơ chế truyền thống: VRRP, OSPF, tường lửa HA và VLAN bảo đảm ổn định tại lớp 3 và biên mạng; Ryu mang lại khả năng lập trình, tự phục hồi và quan sát tập trung cho lớp 2 với thời gian thêm VLAN và áp chính sách tính bằng mili giây; vManage, vSmart, vBond điều phối overlay an toàn, có chính sách tập trung, tự chọn đường và chủ động cảnh báo.

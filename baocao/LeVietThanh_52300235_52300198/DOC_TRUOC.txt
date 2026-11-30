@@ -22,4 +22,3 @@ SourceCode/
 Data/
 - log/                              Số liệu đo gốc (CSV/JSON): hiệu năng và phục hồi SDN, failover FW HA,
                                     failover chi nhánh, BFD, thông lượng, tính sẵn sàng SD-WAN, tiêu chí vận hành
-- ket-qua-kiem-thu/                 Kết quả kiểm thử chính sách tập trung và failover SD-WAN

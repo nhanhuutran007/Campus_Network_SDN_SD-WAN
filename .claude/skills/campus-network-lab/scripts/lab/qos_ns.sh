@@ -21,6 +21,10 @@ up)
       sysctl -qw net.ipv4.conf.all.rp_filter=0 net.ipv4.conf.e1.rp_filter=0 net.ipv4.conf.e2.rp_filter=0
       ip addr add 10.$x.1.1/30 dev e1; ip addr add 10.$x.1.5/30 dev e2; ip addr add 10.$x.200.10/32 dev lo
       ip route add default via 10.$x.1.2 dev e1"
+    # vEdge con nho MAC cua Brand-FW vua tat (ARP song ~20 phut): ping cong vEdge de ARP request
+    # tu namespace cap nhat ngay MAC moi cho 10.X.1.1 / 10.X.1.5 tren vEdge1 / vEdge2.
+    ip netns exec lt_$n ping -c2 -W1 -I e1 10.$x.1.2 >/dev/null 2>&1
+    ip netns exec lt_$n ping -c2 -W1 -I e2 10.$x.1.6 >/dev/null 2>&1
     echo "$n: FW $fw tat, 10.$x.1.1 tren $b1, 10.$x.1.5 tren $b2, may chu 10.$x.200.10"
   done
   ;;

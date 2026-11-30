@@ -370,7 +370,7 @@ Site 500 được thêm vào hệ thống theo đúng trình tự ở Bảng~\re
 \begingroup
 \small
 \setlength{\tabcolsep}{4pt}
-\begin{longtable}{|P{1.0cm}|L{6.0cm}|L{\dimexpr\textwidth-1.0cm-6.0cm-6\tabcolsep-4\arrayrulewidth\relax}|}
+\begin{longtable}{|P{1.0cm}|L{7.6cm}|L{\dimexpr\textwidth-1.0cm-7.6cm-6\tabcolsep-4\arrayrulewidth\relax}|}
     \caption{Bảng kiểm đưa một chi nhánh mới vào hoạt động}\label{tab:a_bang_kiem_site_moi} \\
     \hline
     \textbf{Bước} & \textbf{Công việc} & \textbf{Kiểm tra} \\
@@ -409,7 +409,7 @@ A.8.1. Thứ tự khởi động. Các nhóm node được bật theo thứ tự
 \begingroup
 \small
 \setlength{\tabcolsep}{4pt}
-\begin{longtable}{|P{1.0cm}|L{5.6cm}|L{\dimexpr\textwidth-1.0cm-5.6cm-2.2cm-8\tabcolsep-5\arrayrulewidth\relax}|L{2.2cm}|}
+\begin{longtable}{|P{1.0cm}|L{5.0cm}|L{\dimexpr\textwidth-1.0cm-5.0cm-2.0cm-8\tabcolsep-5\arrayrulewidth\relax}|L{2.0cm}|}
     \caption{Thứ tự khởi động các nhóm node}\label{tab:thu_tu_khoi_dong} \\
     \hline
     \textbf{Bước} & \textbf{Node} & \textbf{Lý do} & \textbf{Chờ sau đó} \\
@@ -490,30 +490,30 @@ Mục này bổ sung các ảnh chụp và biểu đồ từ quá trình vận h
 
 Campus SDN Console. Hình~\ref{fig:a_console_tai} là trang Tải thiết bị khi mạng hoạt động bình thường: mỗi Distribution chuyển khoảng 3,7~Mbit/s, Controller chỉ dùng 4,1\% CPU, không switch nào rớt gói. Hình~\ref{fig:a_console_vlan} là trang VLAN: thêm một VLAN chỉ cần nhập số hiệu, tên và chọn cổng access; Console gọi một lệnh API để Controller cài flow cho toàn bộ OVS và hiển thị cấu hình tương ứng cần làm trên hai Core.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \makebox[\textwidth][c]{\hspace*{-0.75cm}\includegraphics[width=17cm]{image/sdn-console-taithietbi-20261108.png}}
     \caption{Campus SDN Console: trang Tải thiết bị khi mạng bình thường}
     \label{fig:a_console_tai}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \makebox[\textwidth][c]{\hspace*{-0.75cm}\includegraphics[width=17cm]{image/sdn-console-vlan-20261108.png}}
-    \caption{Campus SDN Console: trang VLAN, thêm VLAN bằng một lệnh API}
+    \caption{Campus SDN Console: thêm VLAN bằng một lệnh API}
     \label{fig:a_console_vlan}
 \end{figure}
 
 Hai biểu đồ tiếp theo bổ sung cho phép đo SDN. Hình~\ref{fig:a_vlan_daucuoi} tách thời gian của một yêu cầu thêm VLAN: phần SDN xong sau 2,9 giây kể từ lúc gửi yêu cầu, hai Core xong sau 5,3 giây, máy trạm ping được gateway sau 37,8 giây và DHCP Server sau 42,0 giây (trung bình ba lần). Hình~\ref{fig:a_packetin} cho thấy CPU tiến trình Ryu tăng gần tuyến tính theo số gói Packet-in; ở mức 1000 MAC mới mỗi giây, Ryu dùng khoảng 41\% CPU.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.85\textwidth]{image/bd-vlan-daucuoi.png}
-    \caption{Thời gian từ lúc gửi yêu cầu thêm VLAN tới khi máy trạm dùng được}
+    \caption{Thời gian từ khi thêm VLAN tới khi máy trạm dùng được}
     \label{fig:a_vlan_daucuoi}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.85\textwidth]{image/bd-sdn-packetin.png}
     \caption{CPU tiến trình Ryu theo số gói Packet-in mỗi giây}
@@ -522,28 +522,28 @@ Hai biểu đồ tiếp theo bổ sung cho phép đo SDN. Hình~\ref{fig:a_vlan_
 
 vManage. Hình~\ref{fig:a_vmanage_control} là kết nối điều khiển của vEdge1 Site 100: đủ 2/2 kết nối tới vSmart trên hai color, kèm kết nối tới vManage. Hình~\ref{fig:a_vmanage_health} cho thấy cả năm site có kết nối BFD đầy đủ, không site nào ở trạng thái Partial hay Unavailable. Hình~\ref{fig:a_vmanage_edge} là danh sách WAN Edge, mọi thiết bị ở trạng thái hợp lệ (Valid). Hình~\ref{fig:a_vmanage_tunnel} là năm đường hầm tốt nhất theo trễ, mất gói và jitter của vEdge2 Site 200.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \makebox[\textwidth][c]{\hspace*{-0.75cm}\includegraphics[width=17cm]{image/vmanage-control-s100-20261107.png}}
     \caption{vManage: kết nối điều khiển của vEdge1 Site 100}
     \label{fig:a_vmanage_control}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \makebox[\textwidth][c]{\hspace*{-0.75cm}\includegraphics[width=17cm]{image/vmanage-health-20261107.png}}
     \caption{vManage: sức khỏe transport và kết nối BFD của năm site}
     \label{fig:a_vmanage_health}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \makebox[\textwidth][c]{\hspace*{-0.75cm}\includegraphics[width=17cm]{image/vmanage-wan-edge-list-20261107.png}}
     \caption{vManage: danh sách WAN Edge, mọi thiết bị ở trạng thái Valid}
     \label{fig:a_vmanage_edge}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \makebox[\textwidth][c]{\hspace*{-0.75cm}\includegraphics[width=17cm]{image/vmanage-7ngay-tunnel-chiso.png}}
     \caption{vManage: năm đường hầm tốt nhất theo trễ, mất gói và jitter}
@@ -552,20 +552,21 @@ vManage. Hình~\ref{fig:a_vmanage_control} là kết nối điều khiển của
 
 Thông lượng và failover chi tiết. Hình~\ref{fig:a_tcp} là thông lượng TCP trung bình giữa các cặp site qua overlay, đồng đều ở mức 1,7--2,0~Mbit/s, đúng bằng giới hạn của WAN mô phỏng. Hình~\ref{fig:a_failover_4site} chi tiết thời gian mất kết nối của từng lần cắt tại bốn chi nhánh, tách luồng mới và luồng đang chạy, bổ sung cho Hình~\ref{fig:bd_failover_4site}.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.85\textwidth]{image/bd-tcp-thongluong.png}
     \caption{Thông lượng TCP trung bình giữa các cặp site qua overlay}
     \label{fig:a_tcp}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.9\textwidth]{image/bd-failover-4site.png}
     \caption{Thời gian mất kết nối từng lần cắt tại bốn chi nhánh}
     \label{fig:a_failover_4site}
 \end{figure}
 
+\FloatBarrier
 \subsection*{A.10 Danh mục mã nguồn và dữ liệu kèm theo}
 
 Mã nguồn, cấu hình và dữ liệu đo được nộp kèm báo cáo trong hai thư mục \texttt{SourceCode} và \texttt{Data} (Bảng~\ref{tab:danh_muc_ma_nguon}). Các tệp cấu hình đã được lược bỏ mật khẩu và khóa riêng.
@@ -606,7 +607,5 @@ Mã nguồn, cấu hình và dữ liệu đo được nộp kèm báo cáo trong
     \texttt{bieu-do/} & Script vẽ các biểu đồ trong báo cáo \\
     \hline
     \texttt{Data/log} & Nhật ký và số liệu thô của các phép đo: failover chi nhánh, tường lửa HA, SDN, BFD, thông lượng, Site 500 \\
-    \hline
-    \texttt{Data/\allowbreak ket-qua-kiem-thu} & Biên bản kiểm thử chính sách tập trung và failover SD-WAN \\
 \end{longtable}
 \endgroup

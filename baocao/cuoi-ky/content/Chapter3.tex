@@ -14,7 +14,7 @@ Yêu cầu phi chức năng: không có điểm lỗi đơn tại gateway, lõi,
 
 Hệ thống gồm sáu site và hai miền truyền tải (Bảng~\ref{tab:cac_site}).
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \small
     \caption{Các site và vai trò trong mô hình}
@@ -133,11 +133,9 @@ Sơ đồ logic (Hình~\ref{fig:so_do_logic}) thể hiện hệ thống ở lớ
 
 Hình~\ref{fig:topology_site100} là sơ đồ đấu nối chi tiết Campus chính.
 
-\afterpage{\begin{landscape}
-\begin{figure}[p]
+\begin{figure}[!htbp]
     \centering
-    \vspace*{-1cm}
-    \makebox[\linewidth][c]{\resizebox{!}{16.5cm}{%
+    \resizebox{!}{20.5cm}{%
     \begin{tikzpicture}[
         font=\small, >=stealth,
         dev/.style={draw, rounded corners=2pt, align=center, minimum height=1.1cm, text width=3.3cm, line width=0.8pt, font=\linespread{1}\small},
@@ -146,30 +144,30 @@ Hình~\ref{fig:topology_site100} là sơ đồ đấu nối chi tiết Campus ch
         fw/.style={dev, fill=orange!8, draw=orange!70!black},
         l2/.style={dev, fill=blue!4, draw=blue!50!black},
         core/.style={dev, fill=blue!10, draw=blue!65!black},
-        ovs/.style={dev, fill=green!7, draw=green!40!black, text width=3.5cm},
+        ovs/.style={dev, fill=green!7, draw=green!40!black, text width=3.3cm},
         srv/.style={dev, fill=yellow!8, draw=yellow!45!black},
         lbl/.style={font=\footnotesize, fill=white, inner sep=1.5pt},
         act/.style={line width=1.1pt},
         stb/.style={dashed, line width=0.7pt, black!60}
     ]
-        \node[wan] (inet) at (-3.5,17.0) {Internet\\AS 64511};
-        \node[wan] (mpls) at (3.5,17.0) {MPLS\\AS 64512};
-        \node[edge] (ve1) at (-6.8,15.2) {vEdge1-S100\\System-IP 10.200.100.1};
-        \node[edge] (ve2) at (6.8,15.2) {vEdge2-S100\\System-IP 10.200.100.2};
-        \node[l2] (swe1) at (-6.8,13.2) {SW-WAN-Edge1\\VLAN 103: 10.1.3.0/29};
-        \node[l2] (swe2) at (6.8,13.2) {SW-WAN-Edge2\\VLAN 104: 10.1.3.8/29};
-        \node[fw] (fwa) at (-6.8,9.8) {FW-ASAv-Active\\Primary (.1 / .9)};
-        \node[fw] (fws) at (6.8,9.8) {FW-ASAv-Standby\\Secondary (.4 / .12)};
-        \node[srv, text width=5.2cm] (dmz) at (0,9.45) {DMZ 10.1.1.0/28 (SwitchDMZ)\\Web-Server .10, Mail-Server .11};
-        \node[core] (c1) at (-6.8,6.0) {Core-SW1\\VRRP Master, gốc cây};
-        \node[core] (c2) at (6.8,6.0) {Core-SW2\\VRRP Backup};
-        \node[srv, text width=5.2cm] (farm) at (0,5.3) {SwitchServerFarm\\VLAN 90: DHCP/DNS .10, Syslog .11\\VLAN 99: Controller .10,\\PC-Mgmt .50, FW Mgmt .33/.34};
-        \node[ovs] (d1) at (-3,1.6) {Dist-SW1 (OVS)};
-        \node[ovs] (d2) at (3,1.6) {Dist-SW2 (OVS)};
-        \node[ovs] (a1) at (-7.8,-1.2) {Access-SW1\\VLAN 10 -- CNTT};
-        \node[ovs] (a2) at (-2.6,-1.2) {Access-SW2\\VLAN 20 -- Toán-TK};
-        \node[ovs] (a3) at (2.6,-1.2) {Access-SW3\\VLAN 30 -- Luật};
-        \node[ovs] (a4) at (7.8,-1.2) {Access-SW4\\VLAN 40 -- Hành chính};
+        \node[wan] (inet) at (-3.0,17.0) {Internet\\AS 64511};
+        \node[wan] (mpls) at (3.0,17.0) {MPLS\\AS 64512};
+        \node[edge] (ve1) at (-5.4,15.2) {vEdge1-S100\\System-IP 10.200.100.1};
+        \node[edge] (ve2) at (5.4,15.2) {vEdge2-S100\\System-IP 10.200.100.2};
+        \node[l2] (swe1) at (-5.4,13.2) {SW-WAN-Edge1\\VLAN 103: 10.1.3.0/29};
+        \node[l2] (swe2) at (5.4,13.2) {SW-WAN-Edge2\\VLAN 104: 10.1.3.8/29};
+        \node[fw] (fwa) at (-5.4,9.8) {FW-ASAv-Active\\Primary (.1 / .9)};
+        \node[fw] (fws) at (5.4,9.8) {FW-ASAv-Standby\\Secondary (.4 / .12)};
+        \node[srv, text width=4.6cm] (dmz) at (0,9.45) {DMZ 10.1.1.0/28 (SwitchDMZ)\\Web-Server .10, Mail-Server .11};
+        \node[core] (c1) at (-5.4,6.0) {Core-SW1\\VRRP Master, gốc cây};
+        \node[core] (c2) at (5.4,6.0) {Core-SW2\\VRRP Backup};
+        \node[srv, text width=4.0cm] (farm) at (0,4.85) {SwitchServerFarm\\VLAN 90: DHCP/DNS .10,\\Syslog .11\\VLAN 99: Controller .10,\\PC-Mgmt .50, FW Mgmt .33/.34};
+        \node[ovs] (d1) at (-2.6,0.2) {Dist-SW1 (OVS)};
+        \node[ovs] (d2) at (2.6,0.2) {Dist-SW2 (OVS)};
+        \node[ovs] (a1) at (-5.85,-2.6) {Access-SW1\\VLAN 10 -- CNTT};
+        \node[ovs] (a2) at (-1.95,-2.6) {Access-SW2\\VLAN 20 -- Toán-TK};
+        \node[ovs] (a3) at (1.95,-2.6) {Access-SW3\\VLAN 30 -- Luật};
+        \node[ovs] (a4) at (5.85,-2.6) {Access-SW4\\VLAN 40 -- Hành chính};
 
         \draw[act] (inet) -- (ve1); \draw[act] (inet) -- (ve2);
         \draw[act] (mpls) -- (ve1); \draw[act] (mpls) -- (ve2);
@@ -185,8 +183,8 @@ Hình~\ref{fig:topology_site100} là sơ đồ đấu nối chi tiết Campus ch
         \draw[stb] (fws) -- node[lbl, pos=0.62]{VLAN 102} (c1);
         \draw[stb] (fws) -- node[lbl]{VLAN 101} (c2);
         \draw[act, blue!65!black] ([yshift=3.5mm]c1.east) -- node[lbl, above=1pt]{Po10 (LACP): VLAN 10--40, 100--102} ([yshift=3.5mm]c2.west);
-        \draw[act] (c1.east |- 0,5.75) -- node[lbl]{VLAN 90, 99} (farm.west |- 0,5.75);
-        \draw[act] (farm.east |- 0,5.75) -- node[lbl]{VLAN 90} (c2.west |- 0,5.75);
+        \draw[act] (c1.east |- 0,5.6) -- node[lbl, above=1pt, font=\scriptsize]{VLAN 90, 99} (farm.west |- 0,5.6);
+        \draw[act] (farm.east |- 0,5.6) -- node[lbl, above=1pt, font=\scriptsize]{VLAN 90} (c2.west |- 0,5.6);
         \draw[act] (c1) -- node[lbl, pos=0.5]{D1-C1} (d1);
         \draw[act] (c1) -- node[lbl, pos=0.5]{D2-C1} (d2);
         \draw[stb] (c2) -- node[lbl, pos=0.5]{D1-C2} (d1);
@@ -194,13 +192,12 @@ Hình~\ref{fig:topology_site100} là sơ đồ đấu nối chi tiết Campus ch
         \draw[stb] (d1) -- node[lbl]{D1-D2} (d2);
         \foreach \a in {a1,a2,a3,a4} {\draw[act] (d1) -- (\a); \draw[stb] (d2) -- (\a);}
 
-        \node[align=center, font=\small] at (0,-2.7) {\rule[0.5ex]{1cm}{1.1pt}~đường đang dùng (cây dữ liệu của Controller, tường lửa Active) \qquad - - -~đường dự phòng / cạnh bị Controller chặn};
+        \node[align=center, font=\small] at (0,-4.3) {\rule[0.5ex]{1cm}{1.1pt}~đường đang dùng (cây dữ liệu của Controller, tường lửa Active)\\- - -~đường dự phòng / cạnh bị Controller chặn};
     \end{tikzpicture}%
-    }}
+    }
     \caption{Sơ đồ đấu nối chi tiết Campus chính (Site 100)}
     \label{fig:topology_site100}
 \end{figure}
-\end{landscape}}
 
 
 Tầng Access và Distribution là sáu OVS. Mỗi Access phục vụ một khoa/khối, nối kép lên cả hai Distribution (\texttt{ens4} lên Dist-SW1, \texttt{ens5} lên Dist-SW2) và có hai cổng người dùng. Mỗi Distribution có bốn cổng xuống Access, một liên kết chéo inter-dist và hai đường lên hai Core. Topology lớp 2 vì vậy có nhiều vòng; OVS không chạy STP, Controller tính cây chuyển tiếp và chặn cạnh dư (Mục~\ref{sec:thiet_ke_sdn}).
@@ -225,12 +222,12 @@ Nội bộ Campus chính: máy trạm $\rightarrow$ Access $\rightarrow$ Dist-SW
 
 Toàn bộ mạng nội bộ dùng \texttt{10.0.0.0/8}: octet thứ hai là mã site (1 Campus chính, 2 Cần Thơ, 3 Đà Nẵng, 4 Nha Trang, 5 Site 500, 9 Site 900); mạng người dùng là \texttt{10.<site>.<VLAN>.0/24}; \texttt{.1} là gateway (VIP VRRP hoặc sub-interface Brand-FW), \texttt{.10/.11} cho máy chủ, \texttt{.100--.199} cho DHCP; liên kết điểm--điểm dùng \texttt{/30}, phía gần WAN giữ địa chỉ nhỏ hơn. Bảng~\ref{tab:vlan_campus_chinh} là phân hoạch tại Campus chính.
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \small
     \caption{Phân hoạch VLAN và mạng hạ tầng tại Campus chính}
     \label{tab:vlan_campus_chinh}
-    \begin{tabularx}{\textwidth}{|c|L{2.9cm}|L{2.3cm}|L{2.0cm}|Y|}
+    \begin{tabularx}{\textwidth}{|c|L{2.6cm}|L{2.2cm}|L{1.8cm}|Y|}
         \hline
         \textbf{VLAN} & \textbf{Khu vực} & \textbf{Subnet} & \textbf{Gateway} & \textbf{Địa chỉ đáng chú ý} \\
         \hline
@@ -267,7 +264,7 @@ Toàn bộ mạng nội bộ dùng \texttt{10.0.0.0/8}: octet thứ hai là mã 
 
 Tại VLAN 10--40 và 90, Core-SW1 dùng SVI \texttt{.2}, VRRP priority 150 (Master); Core-SW2 dùng \texttt{.3}, priority 100 (Backup). VLAN 99 không chạy VRRP và không đưa vào OSPF; tường lửa có tuyến tĩnh \texttt{10.1.99.0/24} qua Core-SW1 và phân phối lại riêng tuyến này vào OSPF để chi nhánh tới được vùng quản trị. Bảng~\ref{tab:vlan_chi_nhanh} là phân hoạch tại các cơ sở phụ: gateway \texttt{.1} là sub-interface của Brand-FW, VLAN người dùng cấp DHCP dải \texttt{.100--.199}, VLAN 99 dùng địa chỉ tĩnh. VLAN ID có thể trùng giữa các site vì chỉ có ý nghĩa cục bộ, còn subnet luôn khác nhau nhờ octet mã site.
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \small
     \caption{Phân hoạch VLAN tại các cơ sở phụ}
@@ -301,7 +298,7 @@ Tại VLAN 10--40 và 90, Core-SW1 dùng SVI \texttt{.2}, VRRP priority 150 (Mas
 
 System-IP của Edge có dạng \texttt{10.200.<site>.<n>/32}; Site 300, 400, 500 được rút gọn thành 30, 40, 50 vì octet không vượt quá 255 (Bảng~\ref{tab:system_ip_tloc}). Mỗi vEdge Site 100 có cả hai TLOC (vEdge1: \texttt{ge0/3} Internet, \texttt{ge0/2} MPLS; vEdge2 ngược lại); ở chi nhánh, vEdge1 chỉ nối MPLS và vEdge2 chỉ nối Internet.
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \small
     \caption{Quy hoạch System-IP, TLOC và BGP của các vEdge}
@@ -341,7 +338,7 @@ Underlay. Mỗi vEdge chạy eBGP trong VPN 0 với nhà cung cấp; nhà cung c
 
 Chi nhánh. Brand-FW tách hai loại lưu lượng, mỗi loại theo dõi bằng một IP SLA (Bảng~\ref{tab:tuyen_brandfw}). Beacon \texttt{10.1.255.1} là \texttt{loopback0} trong VPN 1 của hai vEdge Site 100, quảng bá qua OMP, nên chỉ trả lời khi đường overlay về Campus chính còn thông; nhờ vậy chi nhánh phát hiện cả lỗi đường MPLS phía xa. Tuyến \texttt{/32} ghim gói thăm dò vào đúng cổng; đích thăm dò Internet chọn \texttt{9.9.9.9} thay vì \texttt{8.8.8.8} để không kéo lưu lượng DNS của người dùng theo. Trong VPN 1, mỗi vEdge chi nhánh có tuyến \texttt{10.x.0.0/16} trỏ thẳng về cổng Brand-FW nối với nó, nên khi MPLS đứt, chiều về qua vEdge2 đi vào đúng \texttt{outside2} mà Brand-FW đang dùng cho chiều đi.
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \small
     \caption{Tuyến và cơ chế theo dõi trên Brand-FW}
@@ -370,7 +367,7 @@ Phạm vi và kênh điều khiển. SDN Controller là máy ảo Ubuntu tại \
     \item Northbound API: REST của ứng dụng và \texttt{ofctl\_rest} tại TCP 8080 phục vụ Campus SDN Console và công cụ kiểm thử tự động.
 \end{enumerate}
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \small
     \caption{Tổ chức bảng flow trên các OVS}
@@ -412,7 +409,7 @@ Chính sách tập trung trên vSmart áp theo hai danh sách site \texttt{ALL\_
     \item Control policy \texttt{PREFER-VE1}: tuyến OMP do vEdge1 của mỗi site khởi tạo được đặt \textit{preference} 200, nên mọi site gửi vào site khác qua vEdge1 của site đích, khớp với tuyến chính của tường lửa và tránh lưu lượng bất đối xứng.
 \end{itemize}
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \small
     \caption{Chính sách Application-Aware Routing AAR\_LAN}
@@ -438,7 +435,7 @@ Giám sát và cảnh báo. vManage tự gửi email (SMTP 587, STARTTLS) khi c�
 
 \subsection{Thiết kế dịch vụ}
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \small
     \caption{Các dịch vụ trong hệ thống}
@@ -468,7 +465,7 @@ Tên miền \texttt{campus.internal} được chọn thay \texttt{campus.local} 
 
 Hệ thống chia thành các vùng: người dùng Campus chính (VLAN 10--40), máy chủ (VLAN 90), DMZ, quản trị (VLAN 99 mỗi site, Site 900), người dùng chi nhánh và WAN. Tường lửa biên gán security-level 100 cho inside, 50 cho DMZ, 0 cho outside. Ba ACL theo hướng được tóm tắt trong Bảng~\ref{tab:acl_fw}; các dòng từ chối ghi nhật ký về Syslog, thời gian chờ phiên DNS giảm còn 10 giây để bảo vệ bảng kết nối, ASDM chỉ được phép từ \texttt{10.1.99.0/24}.
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \small
     \caption{Danh sách truy cập trên tường lửa biên Campus chính}
@@ -487,3 +484,31 @@ Hệ thống chia thành các vùng: người dùng Campus chính (VLAN 10--40),
 \end{table}
 
 Tại chi nhánh, Brand-FW áp \texttt{SDWAN\_IN} trên hai cổng outside (chỉ cho \texttt{10.0.0.0/8} tới subnet của chính chi nhánh) và \texttt{VLAN99\_IN} giới hạn vùng quản trị trong \texttt{10.0.0.0/8}. Tại Site 900, ACL \texttt{SITE900\_EGRESS} chỉ cho controller ra Internet bằng DNS, NTP, HTTPS, ICMP và SMTP 587 từ riêng vManage. Trên overlay, \texttt{DP\_BRANCH} chặn Telnet từ chi nhánh tới Server Farm và chặn SSH/Telnet từ chi nhánh tới DMZ, nên một luồng từ chi nhánh vào DMZ phải thỏa đồng thời chính sách overlay và ACL tường lửa biên. Mặt phẳng điều khiển được bảo vệ bằng: kênh OpenFlow nằm riêng trong VLAN 99 không ra Internet, REST API chỉ cho máy quản trị truy cập (iptables), SNMP v2c chỉ đọc giới hạn bằng ACL; SD-WAN xác thực hai chiều bằng chứng thư và whitelist, điều khiển qua DTLS, dữ liệu qua IPsec. Các biện pháp 802.1X, DHCP Snooping, Dynamic ARP Inspection, SSH thay Telnet, SNMPv3 và AAA tập trung thuộc thiết kế định hướng.
+
+Bảng~\ref{tab:bao_mat_theo_lop} tóm tắt các lớp kiểm soát theo vị trí. Theo nguyên tắc phòng thủ nhiều lớp, luồng giữa hai vùng phải qua ít nhất hai điểm kiểm soát độc lập (chính sách overlay và ACL tường lửa), nên sai sót ở một điểm không mở toàn bộ đường đi.
+
+\begin{table}[h!]
+    \centering
+    \small
+    \caption{Tóm tắt biện pháp bảo mật theo vị trí trong hệ thống}
+    \label{tab:bao_mat_theo_lop}
+    \begin{tabularx}{\textwidth}{|L{3.9cm}|Y|}
+        \hline
+        \textbf{Vị trí} & \textbf{Biện pháp và mục tiêu} \\
+        \hline
+        Biên Campus chính & Ba ACL theo hướng, nhật ký về Syslog, ASDM chỉ từ \texttt{10.1.99.0/24}; bảo vệ nội bộ và DMZ \\
+        \hline
+        Biên chi nhánh & \texttt{SDWAN\_IN}, \texttt{VLAN99\_IN}; chỉ lưu lượng nội bộ vào được subnet chi nhánh \\
+        \hline
+        Site 900 & \texttt{SITE900\_EGRESS}; controller ra Internet chỉ bằng các dịch vụ cần thiết \\
+        \hline
+        Overlay SD-WAN & \texttt{DP\_BRANCH} chặn Telnet, SSH vào Server Farm và DMZ; dữ liệu mã hóa IPsec \\
+        \hline
+        Điều khiển SDN & OpenFlow riêng trong VLAN 99, REST API giới hạn bằng iptables, SNMP v2c chỉ đọc \\
+        \hline
+        Điều khiển SD-WAN & Xác thực hai chiều bằng chứng thư và whitelist, kênh DTLS \\
+        \hline
+        Định hướng (chưa áp) & 802.1X, DHCP Snooping, DAI, SSH thay Telnet, SNMPv3, AAA tập trung \\
+        \hline
+    \end{tabularx}
+\end{table}
