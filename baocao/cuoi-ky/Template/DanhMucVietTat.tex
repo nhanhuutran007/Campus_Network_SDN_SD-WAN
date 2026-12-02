@@ -2,54 +2,101 @@
 \section*{DANH MỤC CÁC CHỮ VIẾT TẮT}
 \phantomsection\addcontentsline{toc}{section}{DANH MỤC CÁC CHỮ VIẾT TẮT}
 
-% Theo template: bảng hai cột không kẻ khung, không dòng tiêu đề, chữ 13pt.
+% Theo mẫu: bảng hai cột không kẻ khung, không dòng tiêu đề, chữ 13pt;
+% cột 2 ghi tên đầy đủ tiếng Anh và nghĩa tiếng Việt trong ngoặc.
 % Các mục sắp theo thứ tự chữ cái (bỏ qua dấu gạch nối).
 {
 \renewcommand{\tabletextsize}{\linespread{1.0}\normalsize}
+\linespread{1.0}\selectfont
 \setlength{\LTleft}{0pt}
-\renewcommand{\arraystretch}{0.9}
-\begin{longtable}{ @{}p{3cm} p{12cm}@{} }
-    AAR & Application-Aware Routing \\
-    ACL & Access Control List \\
-    API & Application Programming Interface \\
-    AS & Autonomous System \\
-    ASAv & Adaptive Security Virtual Appliance \\
-    ASDM & Adaptive Security Device Manager \\
-    ASN & Autonomous System Number \\
-    BFD & Bidirectional Forwarding Detection \\
-    BGP & Border Gateway Protocol \\
-    DHCP & Dynamic Host Configuration Protocol \\
-    DIA & Direct Internet Access \\
-    DMZ & Demilitarized Zone \\
-    DNS & Domain Name System \\
-    DTLS & Datagram Transport Layer Security \\
-    ECMP & Equal-Cost Multi-Path \\
-    EVE-NG & Emulated Virtual Environment -- Next Generation \\
-    HA & High Availability \\
-    IOL & IOS on Linux \\
-    IPsec & Internet Protocol Security \\
-    LACP & Link Aggregation Control Protocol \\
-    LAN & Local Area Network \\
-    MPLS & Multiprotocol Label Switching \\
-    NAT & Network Address Translation \\
-    OMP & Overlay Management Protocol \\
-    ONOS & Open Network Operating System \\
-    OSPF & Open Shortest Path First \\
-    OVS & Open vSwitch \\
-    PKI & Public Key Infrastructure \\
-    QoS & Quality of Service \\
-    RSTP & Rapid Spanning Tree Protocol \\
-    RTT & Round-Trip Time \\
-    SDN & Software-Defined Networking \\
-    SD-WAN & Software-Defined Wide Area Network \\
-    SLA & Service Level Agreement \\
-    SNMP & Simple Network Management Protocol \\
-    STP & Spanning Tree Protocol \\
-    SVI & Switched Virtual Interface \\
-    TLOC & Transport Locator \\
-    VLAN & Virtual Local Area Network \\
-    VPN & Virtual Private Network \\
-    VRRP & Virtual Router Redundancy Protocol \\
-    WAN & Wide Area Network \\
+\setlength{\LTpre}{6pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{ @{}p{2.6cm} >{\raggedright\arraybackslash}p{\dimexpr\textwidth-2.6cm-\tabcolsep\relax}@{} }
+    AAA & Authentication, Authorization, Accounting (kiểm soát truy cập) \\
+    AAR & Application-Aware Routing (định tuyến theo ứng dụng) \\
+    ACL & Access Control List (danh sách kiểm soát truy cập) \\
+    AF41 & Assured Forwarding 41 (lớp DSCP cho video) \\
+    API & Application Programming Interface (giao diện lập trình) \\
+    ARP & Address Resolution Protocol (phân giải địa chỉ MAC) \\
+    AS & Autonomous System (hệ tự trị định tuyến) \\
+    ASAv & Adaptive Security Virtual Appliance (tường lửa ảo của Cisco) \\
+    ASDM & Adaptive Security Device Manager (giao diện quản trị ASA) \\
+    ASN & Autonomous System Number (số hiệu hệ tự trị) \\
+    BFD & Bidirectional Forwarding Detection (phát hiện mất kết nối) \\
+    BGP & Border Gateway Protocol (giao thức định tuyến liên miền) \\
+    BPDU & Bridge Protocol Data Unit (gói điều khiển của STP) \\
+    CA & Certificate Authority (cơ quan cấp chứng chỉ) \\
+    CE & Customer Edge (router biên phía khách hàng) \\
+    CLI & Command-Line Interface (giao diện dòng lệnh) \\
+    CPU & Central Processing Unit (bộ xử lý trung tâm) \\
+    CS0 & Class Selector 0 (lớp DSCP cho lưu lượng mặc định) \\
+    CSR & Certificate Signing Request (yêu cầu ký chứng chỉ) \\
+    DAI & Dynamic ARP Inspection (kiểm tra ARP động) \\
+    DHCP & Dynamic Host Configuration Protocol (cấp địa chỉ IP động) \\
+    DIA & Direct Internet Access (ra Internet trực tiếp tại site) \\
+    DMZ & Demilitarized Zone (vùng đệm) \\
+    DNS & Domain Name System (hệ phân giải tên miền) \\
+    DPID & Datapath Identifier (định danh switch OpenFlow) \\
+    DSCP & Differentiated Services Code Point (mã phân lớp dịch vụ) \\
+    DTLS & Datagram Transport Layer Security (TLS cho UDP) \\
+    ECMP & Equal-Cost Multi-Path (nhiều đường cùng chi phí) \\
+    EF & Expedited Forwarding (lớp DSCP ưu tiên cho thoại) \\
+    EVE-NG & Emulated Virtual Environment -- Next Generation (giả lập mạng) \\
+    EVPN & Ethernet Virtual Private Network (mạng riêng ảo Ethernet) \\
+    HA & High Availability (sẵn sàng cao) \\
+    HTTP & Hypertext Transfer Protocol (giao thức truyền siêu văn bản) \\
+    HTTPS & HTTP Secure (HTTP có mã hoá TLS) \\
+    ICMP & Internet Control Message Protocol (giao thức thông điệp điều khiển) \\
+    IEEE & Institute of Electrical and Electronics Engineers (viện IEEE) \\
+    IMAP & Internet Message Access Protocol (giao thức truy cập hộp thư) \\
+    IOL & IOS on Linux (Cisco IOS chạy trên Linux) \\
+    IOS & Internetwork Operating System (hệ điều hành thiết bị Cisco) \\
+    IP & Internet Protocol (giao thức Internet) \\
+    IPsec & Internet Protocol Security (bảo mật ở lớp IP) \\
+    ITU-T & ITU -- Telecommunication Standardization Sector (chuẩn viễn thông) \\
+    LACP & Link Aggregation Control Protocol (giao thức gộp liên kết) \\
+    LAN & Local Area Network (mạng cục bộ) \\
+    LLQ & Low Latency Queuing (hàng đợi độ trễ thấp) \\
+    MAC & Media Access Control (địa chỉ vật lý lớp 2) \\
+    MOS & Mean Opinion Score (điểm chất lượng thoại) \\
+    MPLS & Multiprotocol Label Switching (chuyển mạch nhãn đa giao thức) \\
+    MX & Mail Exchanger (bản ghi DNS chỉ máy chủ thư) \\
+    NAT & Network Address Translation (chuyển đổi địa chỉ mạng) \\
+    NTP & Network Time Protocol (giao thức đồng bộ thời gian) \\
+    OMP & Overlay Management Protocol (giao thức quản lý overlay) \\
+    ONOS & Open Network Operating System (Controller SDN mã nguồn mở) \\
+    OSPF & Open Shortest Path First (định tuyến trạng thái liên kết) \\
+    OVS & Open vSwitch (switch ảo mã nguồn mở) \\
+    PE & Provider Edge (router biên phía nhà cung cấp) \\
+    PKI & Public Key Infrastructure (hạ tầng khoá công khai) \\
+    PVST+ & Per-VLAN Spanning Tree Plus (STP riêng cho từng VLAN) \\
+    QoS & Quality of Service (chất lượng dịch vụ) \\
+    RAM & Random Access Memory (bộ nhớ truy cập ngẫu nhiên) \\
+    REST & Representational State Transfer (kiểu giao diện API qua HTTP) \\
+    RFC & Request for Comments (tài liệu chuẩn của IETF) \\
+    RPC & Remote Procedure Call (gọi thủ tục từ xa) \\
+    RSTP & Rapid Spanning Tree Protocol (STP hội tụ nhanh) \\
+    RTT & Round-Trip Time (thời gian khứ hồi) \\
+    SDN & Software-Defined Networking (mạng điều khiển bằng phần mềm) \\
+    SD-WAN & Software-Defined Wide Area Network (WAN do phần mềm quản lý) \\
+    SLA & Service Level Agreement (cam kết mức chất lượng dịch vụ) \\
+    SMB & Server Message Block (giao thức chia sẻ tệp) \\
+    SMTP & Simple Mail Transfer Protocol (giao thức gửi thư) \\
+    SNMP & Simple Network Management Protocol (giao thức quản lý mạng) \\
+    SSH & Secure Shell (truy cập dòng lệnh từ xa có mã hoá) \\
+    STP & Spanning Tree Protocol (giao thức chống vòng lặp lớp 2) \\
+    SVI & Switched Virtual Interface (cổng ảo lớp 3 của VLAN) \\
+    TCP & Transmission Control Protocol (giao thức truyền tin cậy) \\
+    TLOC & Transport Locator (định danh đầu cuối transport) \\
+    UDP & User Datagram Protocol (giao thức truyền không kết nối) \\
+    vCPU & Virtual CPU (bộ xử lý ảo) \\
+    VLAN & Virtual Local Area Network (mạng LAN ảo) \\
+    VNI & VXLAN Network Identifier (định danh mạng VXLAN) \\
+    VPCS & Virtual PC Simulator (máy trạm giả lập) \\
+    VPN & Virtual Private Network (mạng riêng ảo) \\
+    VRF & Virtual Routing and Forwarding (bảng định tuyến ảo) \\
+    VRRP & Virtual Router Redundancy Protocol (dự phòng gateway) \\
+    VXLAN & Virtual Extensible LAN (mạng LAN ảo mở rộng) \\
+    WAN & Wide Area Network (mạng diện rộng) \\
 \end{longtable}
 }
