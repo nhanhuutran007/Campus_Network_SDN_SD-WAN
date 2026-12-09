@@ -1,0 +1,18 @@
+server: load 10.4/48, RAM dung 44/188 GB, lockup 15 phut: 0, uptime tu 2026-11-08 12:21:37
+tap down: khong
+Ryu: 6 switch ket noi, 13/13 link
+ s500  -> 10.5.10.1     nhan 5/5
+ s500  -> 10.2.60.241   nhan 5/5
+ s500  -> 10.3.90.241   nhan 5/5
+ s500  -> 10.4.50.241   nhan 5/5
+ s500  -> 10.1.90.10    nhan 5/5
+ s500  -> 8.8.8.8       nhan 5/5
+ s200  -> 10.3.90.241   nhan 5/5
+ s200  -> 10.4.50.241   nhan 5/5
+ s300  -> 10.4.50.241   nhan 5/5
+ a1    -> 10.1.40.241   nhan 5/5
+ a1    -> 10.1.90.241   nhan 5/5
+ a1    -> 10.1.1.13     nhan 5/5
+ a1    -> 8.8.8.8       nhan 5/5
+ farm  -> 10.2.60.241   nhan 5/5
+KET LUAN: OK

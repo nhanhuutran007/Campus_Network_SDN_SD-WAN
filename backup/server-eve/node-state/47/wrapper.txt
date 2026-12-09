@@ -1,0 +1,4 @@
+7/10 9:5:4.276 INF	Tennant_id = 0
+7/10 9:5:4.276 INF	Device_id = 47
+7/10 16:59:14.960 INF	Caught SIGTERM, killing child.
+7/10 16:59:14.961 ERR	Child is no more running.

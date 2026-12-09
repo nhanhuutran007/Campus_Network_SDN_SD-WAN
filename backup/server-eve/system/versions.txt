@@ -1,0 +1,10 @@
+eve-ng 6.2.0-4
+6.7.5-eveng-6-ksm+
+Ubuntu 22.04.4 LTS
+tailscale 1.104.7
+48
+               total        used        free      shared  buff/cache   available
+Mem:             188           4         159           0          25         183
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv 1006G  162G  803G  17% /
+/dev/mapper/ubuntu--vg-ubuntu--lv 1006G  162G  803G  17% /

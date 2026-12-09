@@ -1,0 +1,73 @@
+policy
+ app-route-policy AAR_LAN
+  vpn-list VPN_LAN
+   sequence 10
+    match
+     protocol 1
+    !
+    action
+     count AAR_ICMP
+     sla-class SLA_REALTIME fallback-to-best-path
+    !
+   !
+   sequence 20
+    match
+     dscp 46
+    !
+    action
+     count AAR_VOICE
+     sla-class SLA_REALTIME fallback-to-best-path
+    !
+   !
+   sequence 30
+    match
+     destination-data-prefix-list SERVER_FARM
+    !
+    action
+     count AAR_FARM
+     sla-class SLA_BUSINESS fallback-to-best-path
+    !
+   !
+   sequence 40
+    match
+     destination-data-prefix-list DMZ
+     destination-port             443 80
+    !
+    action
+     count AAR_WEB
+     sla-class SLA_BUSINESS fallback-to-best-path
+    !
+   !
+   sequence 41
+    match
+     source-data-prefix-list DMZ
+     source-port             443 80
+    !
+    action
+     count AAR_WEB_RET
+     sla-class SLA_BUSINESS fallback-to-best-path
+    !
+   !
+   sequence 50
+    match
+     destination-data-prefix-list DMZ
+     destination-port             143 25 587 993
+    !
+    action
+     count AAR_MAIL
+     sla-class SLA_BUSINESS fallback-to-best-path
+    !
+   !
+   sequence 51
+    match
+     source-data-prefix-list DMZ
+     source-port             143 25 587 993
+    !
+    action
+     count AAR_MAIL_RET
+     sla-class SLA_BUSINESS fallback-to-best-path
+    !
+   !
+  !
+ !
+!

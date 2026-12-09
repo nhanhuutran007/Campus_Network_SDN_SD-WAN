@@ -1,0 +1,36 @@
+28/10 8:0:18.126 INF	Tennant_id = 0
+28/10 8:0:18.126 INF	Device_id = 24
+28/10 8:0:18.126 INF	NETMAP file created.
+28/10 8:0:18.126 INF	TS configured.
+28/10 8:0:18.126 INF	TAP interface configured (s=9, n=vunl0_24_0).
+28/10 8:0:18.126 INF	TAP interface configured (s=11, n=vunl0_24_16).
+28/10 8:0:18.126 INF	TAP interface configured (s=13, n=vunl0_24_32).
+28/10 8:0:18.126 INF	TAP interface configured (s=15, n=vunl0_24_48).
+28/10 8:0:18.126 INF	TAP interface configured (s=17, n=vunl0_24_1).
+28/10 8:0:18.126 INF	TAP interface configured (s=19, n=vunl0_24_17).
+28/10 8:0:18.126 INF	TAP interface configured (s=21, n=vunl0_24_33).
+28/10 8:0:18.126 INF	TAP interface configured (s=23, n=vunl0_24_49).
+28/10 8:0:18.126 INF	TAP interface configured (s=25, n=vunl0_24_2).
+28/10 8:0:18.127 INF	TAP interface configured (s=27, n=vunl0_24_18).
+28/10 8:0:18.127 INF	TAP interface configured (s=29, n=vunl0_24_34).
+28/10 8:0:18.127 INF	TAP interface configured (s=31, n=vunl0_24_50).
+28/10 8:0:18.127 INF	Adding subprocess stdout descriptor (6).
+28/10 8:0:18.127 INF	Adding telnet socket descriptor (8).
+28/10 8:0:18.127 INF	Adding TAP interface descriptor (9).
+28/10 8:0:18.127 INF	Adding TAP interface descriptor (17).
+28/10 8:0:18.127 INF	Adding TAP interface descriptor (25).
+28/10 8:0:18.127 INF	Adding TAP interface descriptor (11).
+28/10 8:0:18.127 INF	Adding TAP interface descriptor (19).
+28/10 8:0:18.127 INF	Adding TAP interface descriptor (27).
+28/10 8:0:18.127 INF	Adding TAP interface descriptor (13).
+28/10 8:0:18.127 INF	Adding TAP interface descriptor (21).
+28/10 8:0:18.127 INF	Adding TAP interface descriptor (29).
+28/10 8:0:18.127 INF	Adding TAP interface descriptor (15).
+28/10 8:0:18.127 INF	Adding TAP interface descriptor (23).
+28/10 8:0:18.127 INF	Adding TAP interface descriptor (31).
+28/10 8:0:21.127 INF	Local (7) and remote (4) AF_UNIX are configured.
+28/10 8:0:21.127 INF	Adding wrapper socket descriptor (7).
+28/10 12:30:51.768 INF	Caught SIGTERM, killing child.
+28/10 12:30:51.768 ERR	Failed to select().Error: Interrupted system call
+28/10 12:30:51.768 INF	Caught SIGTERM, killing child.
+28/10 12:30:51.768 INF	Child is no more running.

@@ -1,0 +1,6 @@
+vunl0_28_1 request=0 reply=0
+vunl0_6_2 request=0 reply=0
+vunl0_29_1 request=0 reply=0
+vunl0_42_2 request=0 reply=0
+450 packets transmitted, 118 received, 73.7778% packet loss, time 91234ms
+rtt min/avg/max/mdev = 4.228/12.395/41.249/9.214 ms

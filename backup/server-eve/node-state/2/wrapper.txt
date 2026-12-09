@@ -1,0 +1,6 @@
+28/10 8:2:48.903 INF	Tennant_id = 0
+28/10 8:2:48.903 INF	Device_id = 2
+28/10 8:2:48.903 INF	TS configured.
+28/10 12:30:50.864 INF	Caught SIGTERM, killing child.
+28/10 12:30:50.864 ERR	Failed to select().
+28/10 12:30:50.864 INF	Caught SIGTERM, killing child.

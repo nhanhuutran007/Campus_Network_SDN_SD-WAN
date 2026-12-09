@@ -1,0 +1,76 @@
+1/11 12:51:49.544 INF	Tennant_id = 0
+1/11 12:51:49.544 INF	Device_id = 32
+1/11 12:51:49.544 INF	NETMAP file created.
+1/11 12:51:49.544 INF	TS configured.
+1/11 12:51:49.544 INF	TAP interface configured (s=9, n=vunl0_32_0).
+1/11 12:51:49.544 INF	TAP interface configured (s=11, n=vunl0_32_16).
+1/11 12:51:49.544 INF	TAP interface configured (s=13, n=vunl0_32_32).
+1/11 12:51:49.544 INF	TAP interface configured (s=15, n=vunl0_32_48).
+1/11 12:51:49.544 INF	TAP interface configured (s=17, n=vunl0_32_1).
+1/11 12:51:49.544 INF	TAP interface configured (s=19, n=vunl0_32_17).
+1/11 12:51:49.544 INF	TAP interface configured (s=21, n=vunl0_32_33).
+1/11 12:51:49.544 INF	TAP interface configured (s=23, n=vunl0_32_49).
+1/11 12:51:49.544 INF	TAP interface configured (s=25, n=vunl0_32_2).
+1/11 12:51:49.544 INF	TAP interface configured (s=27, n=vunl0_32_18).
+1/11 12:51:49.544 INF	TAP interface configured (s=29, n=vunl0_32_34).
+1/11 12:51:49.544 INF	TAP interface configured (s=31, n=vunl0_32_50).
+1/11 12:51:49.545 INF	TAP interface configured (s=33, n=vunl0_32_3).
+1/11 12:51:49.545 INF	TAP interface configured (s=35, n=vunl0_32_19).
+1/11 12:51:49.545 INF	TAP interface configured (s=37, n=vunl0_32_35).
+1/11 12:51:49.545 INF	TAP interface configured (s=39, n=vunl0_32_51).
+1/11 12:51:49.545 INF	TAP interface configured (s=41, n=vunl0_32_4).
+1/11 12:51:49.545 INF	TAP interface configured (s=43, n=vunl0_32_20).
+1/11 12:51:49.545 INF	TAP interface configured (s=45, n=vunl0_32_36).
+1/11 12:51:49.545 INF	TAP interface configured (s=47, n=vunl0_32_52).
+1/11 12:51:49.545 INF	TAP interface configured (s=49, n=vunl0_32_5).
+1/11 12:51:49.545 INF	TAP interface configured (s=51, n=vunl0_32_21).
+1/11 12:51:49.545 INF	TAP interface configured (s=53, n=vunl0_32_37).
+1/11 12:51:49.545 INF	TAP interface configured (s=55, n=vunl0_32_53).
+1/11 12:51:49.545 INF	TAP interface configured (s=57, n=vunl0_32_6).
+1/11 12:51:49.545 INF	TAP interface configured (s=59, n=vunl0_32_22).
+1/11 12:51:49.545 INF	TAP interface configured (s=61, n=vunl0_32_38).
+1/11 12:51:49.545 INF	TAP interface configured (s=63, n=vunl0_32_54).
+1/11 12:51:49.545 INF	TAP interface configured (s=65, n=vunl0_32_7).
+1/11 12:51:49.545 INF	TAP interface configured (s=67, n=vunl0_32_23).
+1/11 12:51:49.545 INF	TAP interface configured (s=69, n=vunl0_32_39).
+1/11 12:51:49.545 INF	TAP interface configured (s=71, n=vunl0_32_55).
+1/11 12:51:49.545 INF	Adding subprocess stdout descriptor (6).
+1/11 12:51:49.545 INF	Adding telnet socket descriptor (8).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (9).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (17).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (25).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (33).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (41).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (49).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (57).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (65).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (11).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (19).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (27).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (35).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (43).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (51).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (59).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (67).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (13).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (21).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (29).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (37).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (45).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (53).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (61).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (69).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (15).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (23).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (31).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (39).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (47).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (55).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (63).
+1/11 12:51:49.545 INF	Adding TAP interface descriptor (71).
+1/11 12:51:52.546 INF	Local (7) and remote (4) AF_UNIX are configured.
+1/11 12:51:52.546 INF	Adding wrapper socket descriptor (7).
+1/11 17:2:55.97 INF	Caught SIGTERM, killing child.
+1/11 17:2:55.97 ERR	Failed to select().Error: Interrupted system call
+1/11 17:2:55.97 INF	Caught SIGTERM, killing child.
+1/11 17:2:55.97 INF	Child is no more running.

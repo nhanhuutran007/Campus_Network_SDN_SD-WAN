@@ -1,0 +1,9 @@
+28/10 8:10:9.664 INF	Tennant_id = 0
+28/10 8:10:9.664 INF	Device_id = 31
+28/10 8:10:9.664 INF	TS configured.
+28/10 8:10:9.705 INF	Adding client socket descriptor (5).
+28/10 8:10:9.705 INF	New client connected (5), total is 1.
+28/10 8:12:59.542 ERR	Failed to receive data from client, closing it (5).
+28/10 12:30:27.121 INF	Caught SIGTERM, killing child.
+28/10 12:30:27.121 ERR	Failed to select().
+28/10 12:30:27.121 INF	Caught SIGTERM, killing child.

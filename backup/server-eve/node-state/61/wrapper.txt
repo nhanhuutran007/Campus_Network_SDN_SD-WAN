@@ -1,0 +1,39 @@
+1/11 12:51:45.164 INF	Tennant_id = 0
+1/11 12:51:45.164 INF	Device_id = 61
+1/11 12:51:45.164 INF	NETMAP file created.
+1/11 12:51:45.164 INF	TS configured.
+1/11 12:51:45.165 INF	TAP interface configured (s=9, n=vunl0_61_0).
+1/11 12:51:45.165 INF	TAP interface configured (s=11, n=vunl0_61_16).
+1/11 12:51:45.165 INF	TAP interface configured (s=13, n=vunl0_61_32).
+1/11 12:51:45.165 INF	TAP interface configured (s=15, n=vunl0_61_48).
+1/11 12:51:45.165 INF	TAP interface configured (s=17, n=vunl0_61_1).
+1/11 12:51:45.165 INF	TAP interface configured (s=19, n=vunl0_61_17).
+1/11 12:51:45.165 INF	TAP interface configured (s=21, n=vunl0_61_33).
+1/11 12:51:45.165 INF	TAP interface configured (s=23, n=vunl0_61_49).
+1/11 12:51:45.165 INF	TAP interface configured (s=25, n=vunl0_61_2).
+1/11 12:51:45.165 INF	TAP interface configured (s=27, n=vunl0_61_18).
+1/11 12:51:45.165 INF	TAP interface configured (s=29, n=vunl0_61_34).
+1/11 12:51:45.165 INF	TAP interface configured (s=31, n=vunl0_61_50).
+1/11 12:51:45.165 INF	Adding subprocess stdout descriptor (6).
+1/11 12:51:45.165 INF	Adding telnet socket descriptor (8).
+1/11 12:51:45.165 INF	Adding TAP interface descriptor (9).
+1/11 12:51:45.165 INF	Adding TAP interface descriptor (17).
+1/11 12:51:45.165 INF	Adding TAP interface descriptor (25).
+1/11 12:51:45.165 INF	Adding TAP interface descriptor (11).
+1/11 12:51:45.165 INF	Adding TAP interface descriptor (19).
+1/11 12:51:45.165 INF	Adding TAP interface descriptor (27).
+1/11 12:51:45.165 INF	Adding TAP interface descriptor (13).
+1/11 12:51:45.165 INF	Adding TAP interface descriptor (21).
+1/11 12:51:45.165 INF	Adding TAP interface descriptor (29).
+1/11 12:51:45.165 INF	Adding TAP interface descriptor (15).
+1/11 12:51:45.165 INF	Adding TAP interface descriptor (23).
+1/11 12:51:45.165 INF	Adding TAP interface descriptor (31).
+1/11 12:51:48.165 INF	Local (7) and remote (4) AF_UNIX are configured.
+1/11 12:51:48.165 INF	Adding wrapper socket descriptor (7).
+1/11 12:57:38.716 INF	Adding client socket descriptor (33).
+1/11 12:57:38.716 INF	New client connected (33), total is 1.
+1/11 12:57:49.135 ERR	Failed to receive data from client, closing it (33).
+1/11 17:2:55.273 INF	Caught SIGTERM, killing child.
+1/11 17:2:55.273 ERR	Failed to select().Error: Interrupted system call
+1/11 17:2:55.273 INF	Caught SIGTERM, killing child.
+1/11 17:2:55.273 INF	Child is no more running.

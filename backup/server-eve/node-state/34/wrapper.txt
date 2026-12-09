@@ -1,0 +1,36 @@
+1/11 12:51:54.351 INF	Tennant_id = 0
+1/11 12:51:54.351 INF	Device_id = 34
+1/11 12:51:54.351 INF	TS configured.
+1/11 12:56:52.217 INF	Adding client socket descriptor (5).
+1/11 12:56:52.218 INF	New client connected (5), total is 1.
+1/11 12:56:53.867 ERR	Failed to receive data from client, closing it (5).
+1/11 12:56:53.895 INF	Adding client socket descriptor (5).
+1/11 12:56:53.895 INF	New client connected (5), total is 1.
+1/11 12:56:58.736 ERR	Failed to receive data from client, closing it (5).
+1/11 12:56:58.764 INF	Adding client socket descriptor (5).
+1/11 12:56:58.764 INF	New client connected (5), total is 1.
+1/11 12:57:2.221 ERR	Failed to receive data from client, closing it (5).
+1/11 12:57:2.251 INF	Adding client socket descriptor (5).
+1/11 12:57:2.251 INF	New client connected (5), total is 1.
+1/11 12:57:3.661 ERR	Failed to receive data from client, closing it (5).
+1/11 12:57:24.361 INF	Adding client socket descriptor (5).
+1/11 12:57:24.361 INF	New client connected (5), total is 1.
+1/11 12:57:29.18 ERR	Failed to receive data from client, closing it (5).
+1/11 12:57:29.46 INF	Adding client socket descriptor (5).
+1/11 12:57:29.46 INF	New client connected (5), total is 1.
+1/11 12:57:30.443 ERR	Failed to receive data from client, closing it (5).
+1/11 13:12:10.454 INF	Adding client socket descriptor (5).
+1/11 13:12:10.454 INF	New client connected (5), total is 1.
+1/11 13:12:11.971 ERR	Failed to receive data from client, closing it (5).
+1/11 13:12:58.297 INF	Adding client socket descriptor (5).
+1/11 13:12:58.297 INF	New client connected (5), total is 1.
+1/11 13:13:3.169 ERR	Failed to receive data from client, closing it (5).
+1/11 13:18:49.172 INF	Adding client socket descriptor (5).
+1/11 13:18:49.172 INF	New client connected (5), total is 1.
+1/11 13:18:53.895 ERR	Failed to receive data from client, closing it (5).
+1/11 13:19:56.21 INF	Adding client socket descriptor (5).
+1/11 13:19:56.21 INF	New client connected (5), total is 1.
+1/11 13:19:57.433 ERR	Failed to receive data from client, closing it (5).
+1/11 17:2:53.235 INF	Caught SIGTERM, killing child.
+1/11 17:2:53.235 ERR	Failed to select().
+1/11 17:2:53.235 INF	Caught SIGTERM, killing child.

@@ -1,0 +1,100 @@
+28/10 8:0:22.685 INF	Tennant_id = 0
+28/10 8:0:22.685 INF	Device_id = 4
+28/10 8:0:22.685 INF	NETMAP file created.
+28/10 8:0:22.685 INF	TS configured.
+28/10 8:0:22.686 INF	TAP interface configured (s=9, n=vunl0_4_0).
+28/10 8:0:22.686 INF	TAP interface configured (s=11, n=vunl0_4_16).
+28/10 8:0:22.686 INF	TAP interface configured (s=13, n=vunl0_4_32).
+28/10 8:0:22.686 INF	TAP interface configured (s=15, n=vunl0_4_48).
+28/10 8:0:22.686 INF	TAP interface configured (s=17, n=vunl0_4_1).
+28/10 8:0:22.686 INF	TAP interface configured (s=19, n=vunl0_4_17).
+28/10 8:0:22.686 INF	TAP interface configured (s=21, n=vunl0_4_33).
+28/10 8:0:22.686 INF	TAP interface configured (s=23, n=vunl0_4_49).
+28/10 8:0:22.686 INF	Adding subprocess stdout descriptor (6).
+28/10 8:0:22.686 INF	Adding telnet socket descriptor (8).
+28/10 8:0:22.686 INF	Adding TAP interface descriptor (9).
+28/10 8:0:22.686 INF	Adding TAP interface descriptor (17).
+28/10 8:0:22.686 INF	Adding TAP interface descriptor (11).
+28/10 8:0:22.686 INF	Adding TAP interface descriptor (19).
+28/10 8:0:22.686 INF	Adding TAP interface descriptor (13).
+28/10 8:0:22.686 INF	Adding TAP interface descriptor (21).
+28/10 8:0:22.686 INF	Adding TAP interface descriptor (15).
+28/10 8:0:22.686 INF	Adding TAP interface descriptor (23).
+28/10 8:0:25.686 INF	Local (7) and remote (4) AF_UNIX are configured.
+28/10 8:0:25.686 INF	Adding wrapper socket descriptor (7).
+28/10 9:6:2.181 INF	Adding client socket descriptor (25).
+28/10 9:6:2.181 INF	New client connected (25), total is 1.
+28/10 9:6:41.882 ERR	Failed to receive data from client, closing it (25).
+28/10 9:12:36.724 INF	Adding client socket descriptor (25).
+28/10 9:12:36.724 INF	New client connected (25), total is 1.
+28/10 9:12:44.99 ERR	Failed to receive data from client, closing it (25).
+28/10 9:15:0.524 INF	Adding client socket descriptor (25).
+28/10 9:15:0.524 INF	New client connected (25), total is 1.
+28/10 9:15:7.775 ERR	Failed to receive data from client, closing it (25).
+28/10 9:34:56.376 INF	Adding client socket descriptor (25).
+28/10 9:34:56.376 INF	New client connected (25), total is 1.
+28/10 9:35:7.322 ERR	Failed to receive data from client, closing it (25).
+28/10 9:36:39.574 INF	Adding client socket descriptor (25).
+28/10 9:36:39.574 INF	New client connected (25), total is 1.
+28/10 9:36:40.574 ERR	Failed to receive data from client, closing it (25).
+28/10 9:36:57.651 INF	Adding client socket descriptor (25).
+28/10 9:36:57.651 INF	New client connected (25), total is 1.
+28/10 9:37:23.674 ERR	Failed to receive data from client, closing it (25).
+28/10 9:37:54.196 INF	Adding client socket descriptor (25).
+28/10 9:37:54.196 INF	New client connected (25), total is 1.
+28/10 9:38:20.220 ERR	Failed to receive data from client, closing it (25).
+28/10 9:38:50.744 INF	Adding client socket descriptor (25).
+28/10 9:38:50.744 INF	New client connected (25), total is 1.
+28/10 9:39:16.769 ERR	Failed to receive data from client, closing it (25).
+28/10 9:39:47.291 INF	Adding client socket descriptor (25).
+28/10 9:39:47.291 INF	New client connected (25), total is 1.
+28/10 9:40:13.311 ERR	Failed to receive data from client, closing it (25).
+28/10 9:40:42.338 INF	Adding client socket descriptor (25).
+28/10 9:40:42.338 INF	New client connected (25), total is 1.
+28/10 9:41:8.360 ERR	Failed to receive data from client, closing it (25).
+28/10 9:41:38.889 INF	Adding client socket descriptor (25).
+28/10 9:41:38.889 INF	New client connected (25), total is 1.
+28/10 9:42:4.909 ERR	Failed to receive data from client, closing it (25).
+28/10 9:42:35.433 INF	Adding client socket descriptor (25).
+28/10 9:42:35.433 INF	New client connected (25), total is 1.
+28/10 9:43:1.455 ERR	Failed to receive data from client, closing it (25).
+28/10 9:43:31.999 INF	Adding client socket descriptor (25).
+28/10 9:43:31.999 INF	New client connected (25), total is 1.
+28/10 9:43:58.21 ERR	Failed to receive data from client, closing it (25).
+28/10 9:44:28.545 INF	Adding client socket descriptor (25).
+28/10 9:44:28.545 INF	New client connected (25), total is 1.
+28/10 9:44:54.569 ERR	Failed to receive data from client, closing it (25).
+28/10 9:45:25.114 INF	Adding client socket descriptor (25).
+28/10 9:45:25.114 INF	New client connected (25), total is 1.
+28/10 9:45:51.135 ERR	Failed to receive data from client, closing it (25).
+28/10 9:46:21.713 INF	Adding client socket descriptor (25).
+28/10 9:46:21.713 INF	New client connected (25), total is 1.
+28/10 9:46:47.733 ERR	Failed to receive data from client, closing it (25).
+28/10 9:47:18.261 INF	Adding client socket descriptor (25).
+28/10 9:47:18.261 INF	New client connected (25), total is 1.
+28/10 9:47:44.281 ERR	Failed to receive data from client, closing it (25).
+28/10 9:48:14.806 INF	Adding client socket descriptor (25).
+28/10 9:48:14.806 INF	New client connected (25), total is 1.
+28/10 9:48:40.831 ERR	Failed to receive data from client, closing it (25).
+28/10 9:49:11.357 INF	Adding client socket descriptor (25).
+28/10 9:49:11.357 INF	New client connected (25), total is 1.
+28/10 9:49:37.376 ERR	Failed to receive data from client, closing it (25).
+28/10 9:50:7.904 INF	Adding client socket descriptor (25).
+28/10 9:50:7.904 INF	New client connected (25), total is 1.
+28/10 9:50:33.925 ERR	Failed to receive data from client, closing it (25).
+28/10 9:51:4.452 INF	Adding client socket descriptor (25).
+28/10 9:51:4.452 INF	New client connected (25), total is 1.
+28/10 9:51:30.470 ERR	Failed to receive data from client, closing it (25).
+28/10 9:52:1.5 INF	Adding client socket descriptor (25).
+28/10 9:52:1.5 INF	New client connected (25), total is 1.
+28/10 9:52:27.27 ERR	Failed to receive data from client, closing it (25).
+28/10 9:52:57.548 INF	Adding client socket descriptor (25).
+28/10 9:52:57.548 INF	New client connected (25), total is 1.
+28/10 9:53:23.567 ERR	Failed to receive data from client, closing it (25).
+28/10 10:5:45.732 INF	Adding client socket descriptor (25).
+28/10 10:5:45.732 INF	New client connected (25), total is 1.
+28/10 10:6:29.708 ERR	Failed to receive data from client, closing it (25).
+28/10 12:30:52.434 INF	Caught SIGTERM, killing child.
+28/10 12:30:52.434 ERR	Failed to select().Error: Interrupted system call
+28/10 12:30:52.434 INF	Caught SIGTERM, killing child.
+28/10 12:30:52.434 INF	Child is no more running.

@@ -1,0 +1,7 @@
+
+show bfd sessions | nomore
+ping vpn 1 source ge0/0 10.1.10.100 count 20
+#wait 22
+ping vpn 1 source ge0/0 10.1.1.10 count 20
+#wait 22
+show system status | include "CPU|Load"

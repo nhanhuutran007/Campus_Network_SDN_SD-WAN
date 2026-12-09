@@ -1,0 +1,97 @@
+! QoS cho vEdge1-S200 (node 29) dung trong phep thu Q2b - nghen WAN co QoS.
+! Dan tay khi script qos_vedge.py loi: dang nhap console vEdge1-S200, go "config", dan khoi BAT, roi "commit and-quit".
+!
+! Phan lop o cong LAN ge0/0 (vpn 1, phia Brand-FW / namespace lt_q200):
+!   DSCP 46 (EF, thoai)   -> class VOICE -> queue 0, LLQ (uu tien tuyet doi)
+!   DSCP 34 (AF41, video) -> class VIDEO -> queue 1, 50 % bang thong
+!   con lai               -> queue 2 (hang doi mac dinh cua du lieu tren vEdge), 30 %
+! Lap lich o cong MPLS ge0/2 (vpn 0), shaping 1500 kbit/s de hang doi hinh thanh tai vEdge
+! (tran thong luong cua vEdge khong giay phep khoang 2 Mbit/s).
+! vEdge Cloud (may ao) chi thuc thi QoS khi bat 'policy cloud-qos' (phia WAN) va 'cloud-qos-service-side' (phia LAN).
+!
+! ===== BAT =====
+policy
+ cloud-qos
+ cloud-qos-service-side
+ class-map
+  class VOICE queue 0
+  class VIDEO queue 1
+  class BULK queue 2
+ !
+ access-list QOS-CLASSIFY
+  sequence 10
+   match
+    dscp 46
+   !
+   action accept
+    count VOICE_PKT
+    class VOICE
+   !
+  !
+  sequence 20
+   match
+    dscp 34
+   !
+   action accept
+    count VIDEO_PKT
+    class VIDEO
+   !
+  !
+  default-action accept
+ !
+ qos-scheduler SCH-VOICE
+  class             VOICE
+  bandwidth-percent 20
+  buffer-percent    20
+  scheduling        llq
+ !
+ qos-scheduler SCH-VIDEO
+  class             VIDEO
+  bandwidth-percent 50
+  buffer-percent    50
+ !
+ qos-scheduler SCH-BULK
+  class             BULK
+  bandwidth-percent 30
+  buffer-percent    30
+ !
+ qos-map QOS-MAP
+  qos-scheduler SCH-VOICE
+  qos-scheduler SCH-VIDEO
+  qos-scheduler SCH-BULK
+ !
+!
+vpn 0
+ interface ge0/2
+  qos-map      QOS-MAP
+  shaping-rate 1500
+ !
+!
+vpn 1
+ interface ge0/0
+  access-list QOS-CLASSIFY in
+ !
+!
+!
+! ===== KIEM TRA (sau commit) =====
+! show running-config policy
+! show policy qos-map-info
+! show policy qos-scheduler-info
+! show interface queue          (bo dem tung queue tren ge0/2 khi dang nghen)
+! show policy access-list-counters   (VOICE_PKT, VIDEO_PKT: so goi thoai/video da phan lop)
+!
+! ===== GO (tra ve cau hinh goc: truoc phep thu vEdge1-S200 khong co policy nao) =====
+! config
+! no vpn 1 interface ge0/0 access-list QOS-CLASSIFY in
+! no vpn 0 interface ge0/2 qos-map
+! no vpn 0 interface ge0/2 shaping-rate
+! no policy qos-map QOS-MAP
+! no policy qos-scheduler SCH-VOICE
+! no policy qos-scheduler SCH-VIDEO
+! no policy qos-scheduler SCH-BULK
+! no policy access-list QOS-CLASSIFY
+! no policy class-map
+! no policy cloud-qos-service-side
+! no policy cloud-qos
+! commit and-quit
+! show running-config policy     -> phai la "% No entries found."

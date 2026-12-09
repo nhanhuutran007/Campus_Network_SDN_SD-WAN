@@ -1,0 +1,20 @@
+28/10 8:11:41.219 INF	Tennant_id = 0
+28/10 8:11:41.219 INF	Device_id = 60
+28/10 8:11:41.219 INF	NETMAP file created.
+28/10 8:11:41.219 INF	TS configured.
+28/10 8:11:41.219 INF	TAP interface configured (s=9, n=vunl0_60_0).
+28/10 8:11:41.219 INF	TAP interface configured (s=11, n=vunl0_60_16).
+28/10 8:11:41.219 INF	TAP interface configured (s=13, n=vunl0_60_32).
+28/10 8:11:41.219 INF	TAP interface configured (s=15, n=vunl0_60_48).
+28/10 8:11:41.219 INF	Adding subprocess stdout descriptor (6).
+28/10 8:11:41.219 INF	Adding telnet socket descriptor (8).
+28/10 8:11:41.219 INF	Adding TAP interface descriptor (9).
+28/10 8:11:41.219 INF	Adding TAP interface descriptor (11).
+28/10 8:11:41.219 INF	Adding TAP interface descriptor (13).
+28/10 8:11:41.219 INF	Adding TAP interface descriptor (15).
+28/10 8:11:44.219 INF	Local (7) and remote (4) AF_UNIX are configured.
+28/10 8:11:44.219 INF	Adding wrapper socket descriptor (7).
+28/10 12:30:21.519 INF	Caught SIGTERM, killing child.
+28/10 12:30:21.519 ERR	Failed to select().Error: Interrupted system call
+28/10 12:30:21.520 INF	Caught SIGTERM, killing child.
+28/10 12:30:21.520 INF	Child is no more running.

@@ -1,0 +1,1 @@
+for P in $(pgrep qemu-system-x86); do if tr "\0" " " < /proc/$P/cmdline | grep -q "ifname=vunl0_9_0,"; then echo pid=$P; tr "\0" "\n" < /proc/$P/cmdline | grep -A1 -E "^-(serial|vnc)$"; ss -tlnp | grep "pid=$P," | awk '{print $4}'; fi; done
