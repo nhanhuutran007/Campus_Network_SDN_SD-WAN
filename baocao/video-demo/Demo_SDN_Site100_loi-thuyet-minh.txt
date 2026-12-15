@@ -1,0 +1,97 @@
+﻿[00:00] Kính chào thầy cô. Đây là phần demo SDN tại cơ sở chính của trường.
+[00:07] Video gồm 12 phần, từ kiến trúc, tự phục hồi, VLAN, chính sách, đến giám sát. Mọi thao tác đều chạy trực tiếp trên mạng mô phỏng.
+[00:19] Sáu Open vSwitch ở tầng phân phối và tầng truy cập do Controller Ryu điều khiển bằng OpenFlow.
+[00:28] Kênh điều khiển đi trên VLAN 99, ngay trong hạ tầng mạng.
+[00:34] Controller tính cây chuyển tiếp để chống vòng. Đường xanh đang dùng, đường xám dự phòng.
+[00:42] Bốn switch truy cập phục vụ bốn đơn vị: Công nghệ thông tin, Toán Thống kê, Luật và Hành chính.
+[00:52] Trang Tổng quan cho thấy đủ 6 switch kết nối và 13 liên kết đang sống.
+[00:59] Kiểm chứng bằng API, danh sách có đúng sáu switch.
+[01:05] Lệnh tiếp theo in tên, vai trò và trạng thái kết nối của từng switch.
+[01:14] Bảng sự kiện ghi lại mỗi lần switch kết nối và thời gian hội tụ tương ứng.
+[01:22] Phần ba. Máy trạm ở VLAN 10 và VLAN 40 xin địa chỉ từ máy chủ DHCP. Các gói này đi qua những switch do Controller điều khiển.
+[01:39] Mỗi máy nhận đúng dải địa chỉ của VLAN mình.
+[01:45] Máy trạm ping được gateway ảo của VLAN 10.
+[01:50] Ping sang VLAN 40, gói được định tuyến tại switch lõi số 1 và có phản hồi đầy đủ.
+[01:59] Đây là bảng flow của switch truy cập số 1. Bảng 0 giữ khung thăm dò và kênh quản trị.
+[02:07] Bảng 1 chứa các địa chỉ MAC đã học. Gói chưa có flow sẽ được gửi lên Controller xử lý.
+[02:16] Phần bốn, cắt liên kết. Switch truy cập số 4 đang đi qua switch phân phối số 1. Cho máy trạm ping liên tục rồi cắt đường này.
+[02:31] Chế độ này chặn cả hai đầu, giống lỗi đứt ngầm, cổng vẫn báo hoạt động.
+[02:38] Controller không còn nhận được khung thăm dò, nên chuyển sang switch phân phối số 2.
+[02:46] Phát hiện sau 2 giây, hội tụ trong 8 mi li giây, ping trở lại bình thường.
+[02:55] Khi khôi phục liên kết, cây chuyển tiếp tự trở về đường ưu tiên ban đầu.
+[03:04] Đủ 13 liên kết. Máy trạm không phải làm gì.
+[03:10] Phần năm, đo thời gian khôi phục. Controller ping liên tục tới máy trạm để đếm số gói mất và độ dài gián đoạn.
+[03:24] Ở đây đo cùng lúc hai máy, mỗi 0,1 giây gửi một gói.
+[03:32] Cắt đường lên chính của switch phân phối số 1. Cả bốn VLAN đều đang dùng đường này.
+[03:43] Cả bốn switch truy cập đã đổi sang nhánh còn lại.
+[03:50] Vùng màu đỏ trên biểu đồ là lúc mất gói. Mỗi máy mất 29 gói, khoảng 2,9 giây.
+[04:00] Sau đó nhóm khôi phục liên kết, mạng trở về trạng thái đầy đủ.
+[04:10] Để so sánh, nhóm cắt theo cách tắt cổng. Lần này cổng báo mất kết nối ngay, nên Controller chuyển đường mà không phải chờ hết hạn thăm dò.
+[04:30] Bảng sự kiện tách riêng thời gian phát hiện, hội tụ và tổng cộng, có thể xuất ra tệp để làm báo cáo.
+[04:39] Như vậy, gián đoạn chủ yếu nằm ở khâu phát hiện. Phần hội tụ chỉ mất vài mi li giây.
+[04:48] Tiếp theo là cắt thật. Nhóm hạ giao diện mạng ngay trên máy chủ, tương đương rút cáp, mà không báo trước cho Controller.
+[05:05] Controller tự phát hiện liên kết đã chết, đánh dấu màu đỏ, và chuyển lưu lượng qua switch phân phối số 2. Sau vài gói quá hạn, ping đã thông trở lại.
+[05:22] Nối lại dây, cây trở về đường cũ, hoàn toàn tự động.
+[05:31] Tổng cộng có 3 gói quá hạn, 107 gói nhận được phản hồi.
+[05:37] Tình huống nặng hơn: cô lập hoàn toàn switch phân phối số 1, bằng cách hạ cả bảy cổng của nó trong lúc đang tải bốn VLAN.
+[05:50] Switch này báo mất kết nối. Bốn switch truy cập chuyển sang switch còn lại, và vẫn giữ liên lạc với Controller qua VLAN 99.
+[06:03] Mất cả một switch, máy trạm chỉ có 1 gói quá hạn.
+[06:10] Khi nối lại, switch tự kết nối với Controller, không cần thao tác thêm.
+[06:22] Mạng trở lại đủ 6 switch và 13 liên kết.
+[06:28] Phần sáu, thêm VLAN. Yêu cầu là mở VLAN 50, phòng Lab, cho một cổng của switch truy cập số 1.
+[06:40] Chọn cổng ens7, đang thuộc VLAN 10, rồi bấm thêm VLAN.
+[06:47] Switch xác nhận sau 2,7 mi li giây, chỉ với một lệnh API.
+[06:54] Giao diện web lưu lịch sử triển khai, kèm ước tính số thiết bị và số lệnh nếu cấu hình bằng tay.
+[07:06] Hai switch lõi là Cisco, không chạy OpenFlow. Vì vậy nhóm dán đoạn cấu hình do Controller sinh sẵn, gồm VLAN, gateway ảo, DHCP relay và OSPF.
+[07:22] Riêng đường nối giữa hai switch lõi, cần mở VLAN 50 bằng tay.
+[07:29] Sau bước này, hai switch lõi nhìn thấy nhau và thống nhất vai trò.
+[07:37] Switch lõi số 1 là Master, switch lõi số 2 là Backup.
+[07:44] Máy trạm được đặt địa chỉ tĩnh trong mạng mới.
+[07:50] Ping thử gateway của VLAN 50.
+[07:54] Gateway trả lời. Ping tiếp tới máy chủ DHCP và VLAN 40.
+[08:02] VLAN mới đã thông tới các mạng khác.
+[08:08] Gỡ VLAN cũng chỉ cần một lần bấm, cổng tự trở về VLAN 10.
+[08:15] Switch xác nhận sau 2,6 mi li giây. Controller cũng sinh sẵn đoạn lệnh gỡ cho hai switch lõi, nhóm dán lần lượt vào từng thiết bị để xóa sạch cấu hình của VLAN 50.
+[08:43] Máy trạm xin lại DHCP, nhận địa chỉ VLAN 10 như ban đầu và ping được gateway.
+[08:58] Phần bảy, chính sách truy cập. Ban đầu, VLAN 10 ping được cả VLAN 40 và VLAN 20.
+[09:09] Chọn mẫu cách ly VLAN 10 và VLAN 40, rồi bấm áp dụng.
+[09:16] Luật có mặt trên cả bốn switch sau 8 mi li giây.
+[09:22] Ping lại VLAN 40, cả năm gói đều bị chặn ngay tại switch truy cập.
+[09:33] VLAN 20 vẫn thông, vì luật chỉ tác động đúng cặp VLAN đã chọn.
+[09:42] Bộ đếm cho thấy luật đã chặn đúng 5 gói.
+[09:49] Có thể tạm tắt luật mà không cần xóa.
+[09:56] Khi bật lại, luật có hiệu lực ngay trên toàn mạng.
+[10:06] Luật còn chi tiết tới từng cổng dịch vụ. Lúc này cổng 445 và 53 đều mở.
+[10:15] Nhóm tạo luật chặn cổng TCP 445, là dịch vụ chia sẻ tệp, từ VLAN 10 tới toàn bộ khu máy chủ.
+[10:31] Kết quả, cổng 445 bị chặn, còn cổng 53 của DNS vẫn dùng được.
+[10:43] Tiếp theo, thêm một luật cho phép, với độ ưu tiên cao hơn, để mở ngoại lệ cho riêng máy quản trị.
+[10:57] Máy này truy cập lại được cổng 445, đúng như mong muốn.
+[11:04] Trên switch, các luật nằm ở bảng 0, được xét trước khi gói sang bảng chuyển tiếp.
+[11:12] Nhóm xóa các luật demo để trả mạng về ban đầu.
+[11:20] Lịch sử vẫn lưu thời gian áp và gỡ của từng luật.
+[11:28] Phần tám, giám sát. Trang Lưu lượng hiển thị băng thông từng switch, từng cổng, cập nhật mỗi 5 giây. Nhóm phát luồng UDP 50 mê ga bít trên giây để tạo tải.
+[11:49] Băng thông tăng đúng ở các switch nằm trên đường đi của cây chuyển tiếp.
+[12:00] Bảng cổng cho biết tốc độ, số gói, số gói rơi và phần trăm sử dụng. Cổng có tải cao được đánh dấu cảnh báo.
+[12:17] Bên nhận đạt 49,9 mê ga bít, mất gói 0,028 phần trăm.
+[12:24] Trang Tải thiết bị theo dõi Controller. Tải vừa rồi không làm tăng số gói gửi lên Controller.
+[12:35] Để thử riêng mặt phẳng điều khiển, nhóm giả lập 500 địa chỉ MAC mới mỗi giây. Mỗi địa chỉ mới sẽ tạo một gói gửi lên Controller.
+[12:55] Controller nhận 581 gói mỗi giây, chỉ dùng 19,2 phần trăm CPU, và vẫn giữ đủ 6 switch.
+[13:06] Bảng chi tiết cho biết số flow và số gói gửi lên Controller của từng switch.
+[13:17] Phần chín, hiệu năng. Bảy máy trạm ở bốn VLAN ping chéo lẫn nhau, tổng cộng 49 cặp. Đoạn này được tua nhanh. Khi đo xong, kết quả được tự động đẩy lên trang Hiệu năng.
+[13:57] Độ trễ trong cùng VLAN là 0,85 mi li giây, khác VLAN là 1,46, không mất gói.
+[14:06] Đường chéo của ma trận là cùng VLAN, các ô còn lại phải định tuyến qua switch lõi.
+[14:15] Bên dưới là chi tiết từng cặp máy và lịch sử đo.
+[14:22] Phần mười. Trang Sức khỏe theo dõi kênh điều khiển, Controller và các cảnh báo hiện có.
+[14:33] Mỗi switch truy cập có bốn đường quản trị tới Controller, không phụ thuộc vào giao thức STP.
+[14:42] Biểu đồ giúp phân biệt lỗi Controller với lỗi liên kết.
+[14:49] Bây giờ nhóm ngắt hẳn Controller khỏi mạng, trong lúc máy trạm đang ping.
+[15:00] Giao diện web đứng yên, nhưng ping không gián đoạn, vì các flow đã cài vẫn nằm trong switch.
+[15:10] Nối lại Controller, sáu switch tự động kết nối lại, không cần thao tác nào thêm.
+[15:24] Lần này nhận đủ 60 gói. Ở một lần thử trước, có 5 gói quá hạn lúc switch nối lại.
+[15:34] Phần mười một, sáu kịch bản tự phục hồi. Hệ thống tự chạy cả chuỗi: cắt, giữ 15 giây, khôi phục, rồi kết luận.
+[15:49] Tiêu chí đạt là gián đoạn không quá 5 giây khi cắt, và không quá 3 giây khi khôi phục.
+[16:01] Các kịch bản chạy lần lượt, gồm mất đường lên chính, mất liên kết truy cập, mất liên kết giữa hai switch phân phối, và cả trường hợp hỏng hai liên kết cùng lúc. Đoạn này cũng được tua nhanh.
+[16:35] Cả sáu kịch bản đều đạt, gián đoạn dài nhất là 3,1 giây.
+[16:44] Bảng kết quả lưu đầy đủ số đo của từng kịch bản để đối chiếu.
+[16:54] Cuối cùng là bảng đối chiếu với báo cáo. Phần lớn số đo tương đương. Riêng hội tụ có lúc lên 18,8 mi li giây, cao hơn mức 16 trong báo cáo, khi cô lập cả một switch phân phối.
+[17:15] Trên đây là toàn bộ phần demo SDN tại cơ sở chính. Cảm ơn thầy cô và các bạn đã theo dõi.

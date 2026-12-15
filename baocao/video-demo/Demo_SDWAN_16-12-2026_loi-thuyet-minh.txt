@@ -1,0 +1,103 @@
+00:00  Kính chào thầy cô. Đây là phần demo SD-WAN kết nối năm cơ sở của trường.
+00:08  Video gồm 16 phần, đi từ kiến trúc, vManage, chính sách, dự phòng, đến SLA, AAR và QoS. Mọi thao tác đều chạy trực tiếp trên mạng mô phỏng.
+00:22  Mạng có năm cơ sở, mỗi nơi đặt hai vEdge, dùng song song hai đường truyền là Internet và MPLS.
+00:31  Ở chi nhánh, vEdge1 nối MPLS, vEdge2 nối Internet. Ở cơ sở chính, mỗi vEdge nối cả hai.
+00:39  Khu điều khiển có vBond xác thực thiết bị, vSmart phân phối tuyến và chính sách, còn vManage là giao diện quản trị.
+00:49  Dữ liệu người dùng đi thẳng trong đường hầm IPsec giữa các vEdge, không qua controller.
+00:59  Trang Overview cho thấy ba controller và đủ mười vEdge đang kết nối.
+01:07  Cả năm cơ sở đều ở mức tốt, mười thiết bị đều khỏe và tải CPU thấp.
+01:22  Trang Devices liệt kê từng thiết bị. Cột BFD cho biết số đường hầm đang hoạt động.
+01:32  Cơ sở chính có 16 đường hầm trên mỗi vEdge, chi nhánh có 10. Tất cả đều đủ.
+01:43  Phần ba. Mỗi vEdge muốn vào mạng phải có chứng thư do nhóm tự ký và cấp.
+01:53  Trên vEdge1 cơ sở chính, kênh điều khiển được mã hóa, đi qua cả hai đường truyền.
+02:03  Chứng thư hợp lệ là điều kiện bắt buộc. Thiết bị lạ sẽ không thể tham gia.
+02:15  Từ vManage, nhóm mở Real Time để đọc trạng thái trực tiếp của vEdge.
+02:25  Giao thức OMP đang hoạt động. Qua đó vEdge nhận tuyến và hai chính sách từ vSmart.
+02:40  Phần bốn. BFD theo dõi 16 đường hầm, tất cả đều đang hoạt động.
+02:48  Đối chiếu bằng dòng lệnh ngay trên thiết bị, kết quả cũng là 16 trên 16.
+03:07  Khóa mã hóa do vSmart phân phối, nên không cần bắt tay IKE.
+03:15  BFD còn đo mất gói, trễ và jitter liên tục. AAR dựa vào số liệu này để chọn đường.
+03:25  Toàn mạng có 112 đường hầm, mỗi đường đều có điểm chất lượng riêng.
+03:36  Phần năm. Máy trạm ở hai chi nhánh nhận địa chỉ từ DHCP tại chỗ.
+03:49  Từ cơ sở 200, máy trạm liên lạc được với cả ba chi nhánh còn lại.
+04:00  Và tới máy chủ ở cơ sở chính.
+04:04  Gói đi từ vEdge chi nhánh thẳng tới vEdge cơ sở chính, qua tường lửa rồi vào máy chủ.
+04:13  Bên trái là bảng tuyến mà vEdge học được qua OMP.
+04:20  Truy cập Internet thì ra ngay tại chi nhánh, không vòng về cơ sở chính.
+04:27  Chặng đầu tiên chính là vEdge2, nơi có đường Internet.
+04:34  Phần sáu. Nhóm bắt gói ở hai phía của vEdge để xem dữ liệu có được mã hóa không.
+04:44  Phía mạng nội bộ, địa chỉ máy trạm, máy chủ và nội dung gói đều đọc được.
+04:59  Phía MPLS chỉ còn gói UDP giữa hai vEdge. Nội dung bên trong đã được mã hóa.
+05:10  Phần bảy. Mọi chính sách được khai báo một lần trên vSmart, rồi phân phối cho các cơ sở.
+05:23  Có hai lớp SLA. Lớp cho thoại yêu cầu trễ dưới 150 mili giây và mất gói dưới 2%.
+05:32  Data policy chặn Telnet vào máy chủ, chặn SSH và Telnet vào vùng DMZ.
+05:41  Chính sách AAR xếp thoại vào lớp SLA thời gian thực, còn web và mail vào lớp SLA dữ liệu.
+05:51  Control policy ưu tiên tuyến đi qua vEdge1 của mỗi cơ sở.
+05:59  Chính sách áp theo dải cơ sở, nên cơ sở mới nằm trong dải sẽ tự nhận.
+06:10  Kiểm tra trên vEdge1 cơ sở 200, hai lớp SLA đã được nhận đầy đủ và đúng ngưỡng.
+06:28  Mỗi luật đều có bộ đếm riêng để kiểm chứng.
+06:36  Phần tám. Xem bộ đếm trước khi thử.
+06:40  Từ máy trạm chi nhánh, thử Telnet vào máy chủ. Kết nối hết thời gian chờ, tức là đã bị chặn.
+06:54  Thử SSH vào máy chủ web trong vùng DMZ, cũng bị chặn ngay tại vEdge chi nhánh.
+07:09  Nhưng truy cập web tới cùng máy chủ đó vẫn bình thường.
+07:21  Đọc lại bộ đếm, mỗi luật chặn tăng đúng 9 gói, khớp với các lần thử vừa rồi.
+07:40  Lưu lượng web tăng 17 gói, đúng luật AAR dành cho web.
+07:48  Với control policy, có bốn đường tới máy chủ, nhưng chỉ hai đường qua vEdge1 được chọn vì có độ ưu tiên 200.
+08:02  Phần chín. Trong lúc máy trạm đang ping, nhóm thêm một luật chặn ICMP trên vSmart.
+08:14  Chỉ cần một lệnh commit, không phải đụng tới vEdge nào.
+08:23  Sau 5,5 giây, ping bị chặn. Chính sách mới đã tới chi nhánh.
+08:33  Trên vManage, bộ đếm mới đang tăng.
+08:39  Bây giờ gỡ luật và commit lần nữa.
+08:47  Cũng sau 5,5 giây, ping thông trở lại. Kết quả này sát với số đo trong báo cáo.
+08:57  Phần mười. Cơ sở 200 đang ping cơ sở 300 qua MPLS.
+09:03  Rút đường MPLS của vEdge1.
+09:07  Gói bắt đầu mất, trong khi hệ thống xác nhận đường đã đứt.
+09:16  Sau 8,7 giây, kết nối thông lại nhờ chuyển sang vEdge2 và đường Internet. Báo cáo đo từ 7,8 đến 10 giây.
+09:27  Trên vManage, phiên BFD tới vEdge1 cơ sở 200 đã báo mất.
+09:35  Nối lại MPLS, lưu lượng tự quay về đường chính, không cần thao tác gì.
+09:47  Phiên BFD đã hoạt động trở lại.
+09:52  Tiếp theo, máy trạm ping ra Internet qua vEdge2.
+10:03  Rút đường Internet của vEdge2, gói bắt đầu mất.
+10:16  Sau 12,9 giây, lưu lượng thoát qua vEdge1 và MPLS. Lần này lâu hơn báo cáo gần 2 giây.
+10:24  Nối lại, chi nhánh trở về trạng thái ban đầu.
+10:31  Phần mười một. Nếu vSmart ngừng hoạt động, các cơ sở có còn liên lạc được không?
+10:43  Nhóm ngắt hẳn vSmart khỏi mạng. Ping giữa hai cơ sở vẫn chạy đều.
+11:00  Phiên OMP đã mất, nhưng vEdge vẫn giữ bảng tuyến và tiếp tục chuyển gói.
+11:11  vManage báo vSmart mất kết nối, còn mười đường hầm trên vEdge vẫn hoạt động.
+11:19  Nối lại vSmart, vEdge tự kết nối lại.
+11:26  Trong 92 giây vắng vSmart, không mất gói nào trong 301 gói. Lúc nối lại chỉ mất 1 gói.
+11:36  Phần mười hai, SLA và AAR. Công cụ Simulate Flows cho biết vEdge sẽ gửi một luồng theo đường nào.
+11:46  Ban đầu có hai đường cùng đạt SLA, một qua MPLS, một qua Internet.
+11:54  Để quan sát được trong video, nhóm tạm rút chu kỳ đo từ 120 giây xuống 10 giây.
+12:03  Nhóm làm đường Internet chậm thêm 200 mili giây. Đường này chưa đứt, nhưng đã vượt ngưỡng của lớp SLA thời gian thực.
+12:25  Ping tăng lên trong khoảng 17,6 giây, rồi trở lại bình thường vì AAR đã chuyển luồng sang MPLS.
+12:37  Chạy lại công cụ, chỉ còn một đường qua MPLS. Đường Internet đã bị loại.
+12:46  Gỡ độ trễ và chờ vài chu kỳ đo.
+12:59  Đường Internet đạt SLA trở lại, luồng lại có hai đường. Cả quá trình không mất gói nào.
+13:08  Phần mười ba. Nhóm tạo một luồng thoại và một luồng thường.
+13:14  Biểu đồ bên trái là lưu lượng đường Internet tại vEdge1 của cơ sở chính.
+13:23  Luồng thoại đang đi đường Internet. Nhóm tăng trễ trên chính đường này.
+13:39  Sau 21 giây, thoại đã sang MPLS, và lưu lượng trên biểu đồ giảm hẳn.
+13:48  Gỡ trễ, chờ đường ổn định rồi thử lại.
+13:56  Lần hai, tiếp tục tăng trễ trên đường Internet.
+14:08  Thoại chuyển sang MPLS sau 16 giây. Nhanh hay chậm tùy thời điểm đo.
+14:15  Phép thử cuối là cắt hẳn đường đang dùng.
+14:21  Đường Internet mất hoàn toàn, không gói nào đi qua được.
+14:34  Lần này thoại chuyển chỉ sau 6 giây, vì BFD phát hiện đường đã chết.
+14:42  Nối lại đường và chờ kết quả đo.
+14:50  Qua ba lần sự cố, thoại chỉ mất 1,3% gói, điểm chất lượng cuộc gọi vẫn đạt 4,27.
+15:00  Phần mười bốn là QoS, với ba luồng thoại, video và luồng thường.
+15:07  Lần một, đường truyền không nghẽn. Biểu đồ bên trái là lưu lượng cổng MPLS của cơ sở 200.
+15:28  Không nghẽn thì thoại không mất gói, điểm chất lượng đạt 4,4.
+15:36  Lần hai, nhóm đổ thêm bốn luồng TCP để làm nghẽn đường MPLS, và chưa bật QoS.
+15:53  Thoại mất gần 22% gói, điểm chất lượng chỉ còn 2,35. Cuộc gọi gần như không nghe được.
+16:03  Bây giờ bật QoS. Thoại được vào hàng đợi ưu tiên, video được dành một nửa băng thông.
+16:14  Trên vManage đã thấy đủ ba bộ lập lịch cho ba loại luồng.
+16:22  Lần ba, làm nghẽn y như cũ.
+16:25  Hàng đợi của thoại và video không bị bỏ gói nào. Phần bị bỏ nằm hết ở luồng thường.
+16:37  Thoại và video không còn mất gói, điểm chất lượng trở lại 4,36. Luồng thường chịu mất gần 26%.
+16:47  Cùng một đường nghẽn, QoS quyết định luồng nào được bảo vệ.
+16:56  Phần mười lăm. vManage ghi lại mọi sự kiện. Các cột cao là lúc nhóm ngắt đường truyền hoặc ngắt controller.
+17:11  Lọc theo BFD, có thể truy lại đường nào đứt, vào lúc nào và đã phục hồi chưa.
+17:22  Cuối cùng là bảng so sánh với báo cáo. Phần lớn số đo khớp hoặc gần với báo cáo. Riêng AAR chuyển đường chậm hơn, từ 16 đến 21 giây.
+17:43  Cảm ơn thầy cô và các bạn đã theo dõi.
