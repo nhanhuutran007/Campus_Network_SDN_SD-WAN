@@ -1,0 +1,14 @@
+1796130743 START - chinh sach goc: chi yeu cau dat SLA, khong ghim nhan
+1796130777 Ban dau: thoai di nhan mpls
+1796130778 B1. Day chinh sach len vSmart: thoai -> mpls, web 443 -> biz-internet
+1796130783 vSmart commit xong - chinh sach tu phan phoi toi cac vEdge
+1796130847 Sau B1: thoai di nhan mpls
+1796130873 B2. CAT HAN nhan mpls (mat 100 % ca hai chieu)
+1796130907 Sau 30 s: thoai di nhan biz-internet
+1796130933 Noi lai nhan mpls
+1796130982 Sau 45 s: thoai di nhan mpls
+1796130993 B3. Nhan mpls mat goi 10 % (vuot nguong SLA_REALTIME 2 %)
+1796131037 Sau 40 s: thoai di nhan biz-internet
+1796131063 Het loi tren mpls
+1796131117 Sau 50 s: thoai di nhan mpls
+1796131129 END

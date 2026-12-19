@@ -1,0 +1,54 @@
+
+==== KIEM TRA TRUOC KHI CHAY (do 380 s) ====
+  vSmart: AAR_LAN goc da luu (abr_vsmart_truoc.txt), chua co preferred-color.
+vEdge1-S100: bfd app-route poll-interval 120000
+  Lien ket mpls cua vEdge1-S100: vunl0_27_3 vunl0_28_3 
+
+==== B0. Dung hai dau do ====
+  Site 100: may gui 10.1.3.6 sau vEdge1-S100 (ge0/2 = mpls, ge0/3 = biz-internet).
+  Site 200: namespace mang IP cong cua Brand-FW, may nhan 10.2.200.10.
+vEdge1-S100: bfd app-route multiplier 2 bfd app-route poll-interval 10000
+  Chu ky do SLA tren vEdge1-S100: 10 s x 2 (cau hinh goc 120 s) de thay buoc 3 trong vai chuc giay.
+  Cho overlay thong S100 -> S200 .
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+rtt min/avg/max/mdev = 1.643/2.132/2.652/0.412 ms
+  Dong ho an toan: netem tu go sau 500 s du script bi ngat.
+
+==== LUONG DO LIEN TUC 380 s: thoai EF (UDP, 50 goi/s) + web (TCP 443, 300 kbit/s) ====
+  [t=  0s] START - chinh sach goc: chi yeu cau dat SLA, khong ghim nhan
+  [t= 34s] Ban dau: thoai di nhan mpls
+  [t= 35s] B1. Day chinh sach len vSmart: thoai -> mpls, web 443 -> biz-internet
+         sequence 10
+         sequence 15
+           destination-port 443
+           count AAR_WEB_DEMO
+           sla-class SLA_BUSINESS preferred-color biz-internet fallback-to-best-path
+         sequence 20
+           count AAR_VOICE
+           sla-class SLA_REALTIME preferred-color mpls fallback-to-best-path
+  [t= 40s] vSmart commit xong - chinh sach tu phan phoi toi cac vEdge
+  [t=104s] Sau B1: thoai di nhan mpls
+  [t=130s] B2. CAT HAN nhan mpls (mat 100 % ca hai chieu)
+  [t=164s] Sau 30 s: thoai di nhan biz-internet
+  [t=190s] Noi lai nhan mpls
+  [t=239s] Sau 45 s: thoai di nhan mpls
+  [t=250s] B3. Nhan mpls mat goi 10 % (vuot nguong SLA_REALTIME 2 %)
+  [t=294s] Sau 40 s: thoai di nhan biz-internet
+  [t=320s] Het loi tren mpls
+  [t=374s] Sau 50 s: thoai di nhan mpls
+  [t=386s] END
+
+==== KET QUA DO ====
+== abr-1201-1312 (380 s, TCP nen 0 luong, None Mbit/s)
+  voice tre TB    1.0 ms  p95    1.6 ms  jitter   0.2 ms  mat  0.46 %  MOS 4.36
+  video tre TB    0.8 ms  p95    1.4 ms  jitter   0.4 ms  mat  3.47 %  
+  be    tre TB    1.4 ms  p95    2.0 ms  jitter   0.5 ms  mat  0.00 %  
+  DSCP nhan duoc (TOS): {"voice": {"184": 18913}, "video": {"136": 2446}, "be": {"0": 19001}}
+
+==== TRA LAB VE NHU CU ====
+  netem da go tren lien ket mpls
+   sequence 10
+   sequence 20
+     count AAR_VOICE
+vEdge1-S100: bfd app-route poll-interval 120000
+  Ket qua: qos.jsonl (nhan abr-1201-1312), /root/loadtest/abr_taps.csv, /root/loadtest/abr_events.log
