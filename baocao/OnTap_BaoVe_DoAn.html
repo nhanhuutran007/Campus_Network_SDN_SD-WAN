@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ôn tập bảo vệ đồ án: Campus Network SDN + SD-WAN</title>
+<style>
+@page { size: A4; margin: 20mm 20mm 18mm 25mm;
+  @bottom-center { content: "Trang " counter(page) " / " counter(pages); font-family: "Times New Roman", serif; font-size: 10pt; color: #555; }
+  @top-right { content: "Ôn tập bảo vệ – Campus Network SDN + SD-WAN"; font-family: "Times New Roman", serif; font-size: 9.5pt; color: #777; }
+}
+@page :first { @top-right { content: none; } }
+* { box-sizing: border-box; }
+body { font-family: "Times New Roman", Times, serif; font-size: 13pt; line-height: 1.4; color: #111; margin: 0; }
+h1 { font-size: 21pt; text-align: center; color: #1F3A68; margin: 0 0 4pt; line-height: 1.25; }
+.sub { text-align: center; font-size: 12.5pt; color: #444; margin-bottom: 14pt; }
+h2 { font-size: 16pt; color: #1F3A68; border-bottom: 1.5pt solid #1F3A68; padding-bottom: 2pt; margin: 18pt 0 8pt; break-after: avoid; }
+h3 { font-size: 14pt; color: #1F3A68; margin: 12pt 0 5pt; break-after: avoid; }
+p { margin: 0 0 6pt; text-align: justify; }
+ul, ol { margin: 0 0 6pt; padding-left: 20pt; }
+li { margin-bottom: 3pt; text-align: justify; }
+code { font-family: "Times New Roman", Times, serif; font-weight: bold; background: #EEF1F6; padding: 0 2pt; border-radius: 2pt; }
+table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 11.5pt; line-height: 1.3; break-inside: auto; }
+th, td { border: 0.75pt solid #8A94A6; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #DCE4F0; font-weight: bold; }
+tr { break-inside: avoid; }
+caption { caption-side: top; text-align: left; font-weight: bold; font-size: 11.5pt; margin-bottom: 3pt; color: #333; }
+.note { border-left: 3pt solid #1F3A68; background: #F2F5FA; padding: 5pt 8pt; margin: 6pt 0 10pt; }
+.warn { border-left: 3pt solid #B03030; background: #FBF1F1; padding: 5pt 8pt; margin: 6pt 0 10pt; }
+.new { color: #2E7D32; font-weight: bold; font-size: 10.5pt; }
+.qa { margin: 0 0 8pt; break-inside: avoid; }
+.qa .q { font-weight: bold; }
+.qa .q::before { content: "Hỏi: "; color: #1F3A68; }
+.qa .a::before { content: "Đáp: "; font-weight: bold; color: #2E7D32; }
+.qa .a { margin-left: 12pt; text-align: justify; }
+.toc { columns: 2; column-gap: 20pt; font-size: 12.5pt; }
+.toc div { margin-bottom: 2pt; }
+figure { margin: 6pt 0 10pt; text-align: center; break-inside: avoid; }
+figcaption { font-style: italic; font-size: 11.5pt; color: #444; margin-top: 3pt; }
+svg text { font-family: "Times New Roman", Times, serif; }
+.pb { break-before: page; }
+.check li { list-style: square; }
+</style>
+</head>
+<body>
+
+<h1>Ôn tập bảo vệ đồ án<br>Campus Network SDN + SD-WAN</h1>
+<div class="sub">Đề tài: Xây dựng Campus Network sử dụng SDN và SD-WAN<br>
+Nhóm: Trần Hữu Nhân (52300235) – Nguyễn Nhật Hào (52300198) · GVHD: ThS. Lê Viết Thanh<br>
+Cập nhật: 20/12/2026</div>
+
+<div class="note"><b>Cách dùng tài liệu:</b> đây là tài liệu ôn kiến thức và hỏi đáp; lời thoại từng slide nằm trong
+<code>baocao/slide_final/KichBan_ThuyetTrinh_Canva.docx</code>. Phần đánh dấu <span class="new">[mới]</span> là nội dung bổ sung
+ngày 20/12/2026 (QoS, ABR, video demo, phân công thuyết trình, câu hỏi bổ sung, số liệu lệch giữa báo cáo và video).</div>
+
+<h3 style="margin-top:6pt">Mục lục</h3>
+<div class="toc">
+<div>1. Tóm tắt đồ án trong 1 phút</div>
+<div>2. Kiến trúc và topology</div>
+<div>3. Phần SDN tại Campus chính</div>
+<div>4. Phần SD-WAN giữa các cơ sở</div>
+<div>5. QoS, AAR và ABR <span class="new">[mới]</span></div>
+<div>6. Bảo mật và dịch vụ</div>
+<div>7. Vận hành: Console, NetOps Bot <span class="new">[mới]</span></div>
+<div>8. Số liệu cần thuộc lòng</div>
+<div>9. Số liệu lệch giữa báo cáo và video <span class="new">[mới]</span></div>
+<div>10. Hạn chế và hướng phát triển</div>
+<div>11. Câu hỏi hội đồng hay hỏi</div>
+<div>12. Thuyết trình, demo và checklist</div>
+<div>13. Thuật ngữ viết tắt <span class="new">[mới]</span></div>
+</div>
+
+<!-- ============================================================ -->
+<h2>1. Tóm tắt đồ án trong 1 phút</h2>
+<p>Đồ án xây dựng mạng Campus đa cơ sở trên EVE-NG (74 node, 107 mạng): SDN điều khiển lớp 2 ở Campus chính,
+SD-WAN nối các cơ sở, và cả 30/30 kịch bản kiểm thử đều đạt.</p>
+<p><b>Câu mở đầu nên thuộc:</b> "Khi trường mở thêm cơ sở, mạng truyền thống cấu hình từng thiết bị, phụ thuộc một đường WAN
+và không tự chọn đường theo chất lượng. Nhóm kết hợp mô hình phân cấp truyền thống với SDN cho mạng nội bộ và SD-WAN cho
+kết nối giữa các cơ sở."</p>
+<p><b>Ba câu hỏi đề tài trả lời:</b></p>
+<ol>
+<li>SDN có thay được chống vòng và cấu hình thủ công ở lớp 2 mà vẫn tự phục hồi nhanh không? → <b>Có:</b> gián đoạn ≤ 3,6 s;
+RSTP truyền thống không tự phục hồi trong 20 s.</li>
+<li>SD-WAN có giữ kết nối khi mất một đường truyền, một vEdge hoặc một controller không? → <b>Có:</b> 46 lần cắt thật, phục hồi
+3,2–13,4 s; mất controller không mất gói.</li>
+<li>Ba lớp SDN, SD-WAN và truyền thống (VRRP, OSPF, ASA HA) có chạy thống nhất, giám sát tập trung không? → <b>Có:</b>
+Campus SDN Console, vManage, Syslog, NetOps Bot (Telegram).</li>
+</ol>
+<p><b>Năm nội dung đề cương đã làm:</b> mạng ba tầng; VLAN theo khoa; SDN Controller điều khiển toàn bộ switch lớp 2 Campus
+chính; SD-WAN nối các cơ sở; tích hợp RSTP, OSPF, DHCP, ACL và dự phòng ở mọi tầng.</p>
+<p><b>Phương pháp:</b> nghiên cứu tài liệu → thiết kế → cấu hình từ dưới lên (underlay, controller, hạ tầng, dịch vụ, chính sách)
+→ kiểm thử theo lớp; mọi kết luận dựa trên output lệnh, bộ đếm hoặc bắt gói; phép đo tự động bằng script; cấu hình quản lý
+bằng Git.</p>
+<p><b>Ba phần nhóm tự xây dựng</b> (trả lời câu "đóng góp riêng là gì"): ứng dụng Ryu <code>campus_switch_13.py</code> cùng
+Campus SDN Console 10 trang; bộ công cụ đo và kiểm thử tự động (bộ đếm chính sách, failover, SLA, QoS); Campus NetOps Bot.</p>
+
+<!-- ============================================================ -->
+<h2>2. Kiến trúc và topology</h2>
+<p>Hệ thống có 6 site và 2 nhà cung cấp, với hai miền điều khiển độc lập: Ryu điều khiển lớp 2 Campus chính, vSmart điều khiển
+overlay WAN; lớp 3 Campus chính vẫn dùng OSPF, VRRP. <b>Hãy tập vẽ lại sơ đồ này trên bảng trong 1 phút.</b></p>
+
+<figure>
+<svg viewBox="0 0 680 430" width="100%" xmlns="http://www.w3.org/2000/svg">
+ <defs><style>
+  .b{fill:#fff;stroke:#7A8699;stroke-width:1}
+  .g{fill:#F4F6F9;stroke:#9AA5B5;stroke-width:1}
+  .o{fill:#E3EDFB;stroke:#2F6DB5;stroke-width:1.4}
+  .t{font-size:13px;fill:#111;text-anchor:middle}
+  .s{font-size:11px;fill:#444;text-anchor:middle}
+  .h{font-size:12.5px;font-weight:bold;fill:#1F3A68}
+  .l{stroke:#9AA5B5;stroke-width:1;fill:none}
+ </style></defs>
+ <!-- Site 900 -->
+ <rect class="b" x="235" y="6" width="210" height="44" rx="5"/>
+ <text class="t" x="340" y="24" font-weight="bold">Site 900 · Điều khiển SD-WAN</text>
+ <text class="s" x="340" y="41">vManage · vSmart · vBond (10.9.0.0/24)</text>
+ <!-- ISPs -->
+ <rect class="b" x="70" y="72" width="170" height="40" rx="5"/>
+ <text class="t" x="155" y="89" font-weight="bold">Internet · AS 64511</text>
+ <text class="s" x="155" y="104">color biz-internet</text>
+ <rect class="b" x="440" y="72" width="170" height="40" rx="5"/>
+ <text class="t" x="525" y="89" font-weight="bold">MPLS · AS 64512</text>
+ <text class="s" x="525" y="104">color mpls</text>
+ <path class="l" d="M300 50 L155 72 M380 50 L525 72"/>
+ <path class="l" d="M155 112 L120 140 M155 112 L520 140 M525 112 L240 140 M525 112 L600 140"/>
+ <!-- Site 100 -->
+ <rect class="g" x="10" y="140" width="400" height="282" rx="6"/>
+ <text class="h" x="20" y="157">Site 100 · Campus chính (AS 65000)</text>
+ <rect class="b" x="25" y="165" width="180" height="26" rx="4"/><text class="t" x="115" y="183">vEdge1 · hai TLOC</text>
+ <rect class="b" x="215" y="165" width="180" height="26" rx="4"/><text class="t" x="305" y="183">vEdge2 · hai TLOC</text>
+ <rect class="b" x="25" y="199" width="370" height="26" rx="4"/><text class="t" x="210" y="217">ASAv HA Active/Standby · DMZ Web, Mail</text>
+ <rect class="b" x="25" y="233" width="180" height="26" rx="4"/><text class="t" x="115" y="251">Core-SW1 · Master</text>
+ <rect class="b" x="215" y="233" width="180" height="26" rx="4"/><text class="t" x="305" y="251">Core-SW2 · Backup</text>
+ <rect fill="#FAFBFD" stroke="#B9C2CF" stroke-dasharray="3 2" x="25" y="266" width="370" height="114" rx="4"/>
+ <text class="s" x="210" y="278">Khối SDN (OVS)</text>
+ <rect class="o" x="40" y="284" width="160" height="26" rx="4"/><text class="t" x="120" y="302">Dist-SW1 (OVS)</text>
+ <rect class="o" x="220" y="284" width="160" height="26" rx="4"/><text class="t" x="300" y="302">Dist-SW2 (OVS)</text>
+ <path class="l" d="M120 310 L72 342 M120 310 L162 342 M120 310 L252 342 M120 310 L342 342 M300 310 L72 342 M300 310 L162 342 M300 310 L252 342 M300 310 L342 342"/>
+ <rect class="o" x="32" y="342" width="80" height="26" rx="4"/><text class="t" x="72" y="360">Access1</text>
+ <rect class="o" x="122" y="342" width="80" height="26" rx="4"/><text class="t" x="162" y="360">Access2</text>
+ <rect class="o" x="212" y="342" width="80" height="26" rx="4"/><text class="t" x="252" y="360">Access3</text>
+ <rect class="o" x="302" y="342" width="80" height="26" rx="4"/><text class="t" x="342" y="360">Access4</text>
+ <rect class="b" x="25" y="386" width="370" height="30" rx="4"/>
+ <text class="t" x="210" y="399" font-weight="bold">Ryu Controller (10.1.99.10)</text>
+ <text class="s" x="210" y="412">OpenFlow 1.3 qua VLAN 99, tính cây tập trung</text>
+ <!-- Branch -->
+ <rect class="g" x="425" y="140" width="245" height="200" rx="6"/>
+ <text class="h" x="435" y="157">Chi nhánh · Firewall-as-Core</text>
+ <text class="s" x="547" y="172">Site 200 Cần Thơ, 300 Đà Nẵng, 400 Nha Trang,</text>
+ <text class="s" x="547" y="185">500 mở rộng (cùng khuôn)</text>
+ <rect class="b" x="440" y="195" width="105" height="26" rx="4"/><text class="t" x="492" y="213">vEdge1 · MPLS</text>
+ <rect class="b" x="553" y="195" width="105" height="26" rx="4"/><text class="t" x="605" y="213">vEdge2 · Internet</text>
+ <rect class="b" x="440" y="231" width="218" height="40" rx="4"/>
+ <text class="t" x="549" y="248" font-weight="bold">Brand-FW (ASAv)</text>
+ <text class="s" x="549" y="263">Gateway, DHCP, IP SLA chọn vEdge</text>
+ <rect class="b" x="440" y="281" width="218" height="40" rx="4"/>
+ <text class="t" x="549" y="298" font-weight="bold">SwitchBrand (IOL lớp 2)</text>
+ <text class="s" x="549" y="313">2 switch khối, mỗi khối 2 máy trạm</text>
+ <!-- legend -->
+ <rect class="o" x="430" y="356" width="14" height="12" rx="2"/>
+ <text x="450" y="366" style="font-size:11.5px;fill:#333">Switch OVS do Ryu điều khiển, không chạy STP</text>
+ <line class="l" x1="430" y1="384" x2="444" y2="384"/>
+ <text x="450" y="388" style="font-size:11.5px;fill:#333">Mỗi Access nối kép lên hai Dist</text>
+</svg>
+<figcaption>Hình 1. Kiến trúc tổng thể: 6 site, 2 nhà cung cấp; Ryu điều khiển LAN Campus chính, vSmart điều khiển WAN</figcaption>
+</figure>
+
+<p><b>Từ trên xuống:</b> controller SD-WAN ở Site 900 nối tới cả hai transport; mỗi site có hai vEdge; Campus chính đi qua ASA HA,
+hai Core rồi vào khối SDN.</p>
+<p><b>Nguyên tắc phân vai:</b> Core chỉ định tuyến liên VLAN và làm gateway; OVS chỉ chuyển mạch lớp 2 theo flow của Controller;
+tường lửa kiểm soát biên và DMZ; vEdge làm router WAN và đầu cuối overlay; Brand-FW chi nhánh kiêm gateway và DHCP.</p>
+
+<table>
+<caption>Bảng 1. Các site</caption>
+<tr><th style="width:8%">Site</th><th style="width:15%">Tên</th><th style="width:9%">ASN</th><th>Thành phần chính</th><th style="width:28%">VLAN người dùng</th></tr>
+<tr><td>100</td><td>Campus chính</td><td>65000</td><td>ASAv HA, Core-SW1/2, Dist-SW1/2 + Access-SW1–4 (OVS), Ryu, Server Farm, DMZ, 2 vEdge</td><td>10 CNTT, 20 Toán–TK, 30 Luật, 40 Hành chính, 90 Server Farm, 99 Quản trị</td></tr>
+<tr><td>200</td><td>Cần Thơ</td><td>65010</td><td>Brand-FW, SwitchBrand, 2 switch khối, 2 vEdge</td><td>60 Nông nghiệp, 70 Y tế</td></tr>
+<tr><td>300</td><td>Đà Nẵng</td><td>65020</td><td>Như Site 200</td><td>80 Du lịch, 90 Tài chính</td></tr>
+<tr><td>400</td><td>Nha Trang</td><td>65030</td><td>Như Site 200</td><td>50 Thủy sản, 60 Lữ hành</td></tr>
+<tr><td>500</td><td>Cơ sở mở rộng</td><td>65040</td><td>2 vEdge, Brand-FW-S500, SW-S500</td><td>10 Người dùng</td></tr>
+<tr><td>900</td><td>Điều khiển SD-WAN</td><td>—</td><td>vManage, vSmart, vBond</td><td>Quản trị 10.9.0.0/24, 10.9.1.0/24</td></tr>
+</table>
+
+<h3>Quy tắc địa chỉ (hỏi là phải trả lời ngay)</h3>
+<ul>
+<li>Toàn bộ nội bộ <code>10.0.0.0/8</code>; octet 2 = mã site (1, 2, 3, 4, 5, 9); mạng người dùng <code>10.&lt;site&gt;.&lt;VLAN&gt;.0/24</code>.</li>
+<li><code>.1</code> gateway (VIP VRRP hoặc sub-interface Brand-FW); <code>.10/.11</code> máy chủ; <code>.100–.199</code> DHCP; link điểm–điểm <code>/30</code>.</li>
+<li>Campus chính: Core-SW1 <code>.2</code> priority 150 (Master), Core-SW2 <code>.3</code> priority 100 (Backup).</li>
+<li>System-IP vEdge <code>10.200.&lt;site&gt;.&lt;n&gt;</code> (300/400/500 rút thành 30/40/50 vì octet ≤ 255). Controller: vManage 10.9.3.10,
+vSmart 10.9.0.13, vBond 10.9.3.12 (System-IP khác địa chỉ giao diện vì Viptela không cho trùng VPN 0).</li>
+<li>TLOC: Internet <code>203.0.113.x/30</code>, MPLS <code>100.64.x.x/30</code>. Site 100 mỗi vEdge có cả hai TLOC; chi nhánh vEdge1 chỉ MPLS, vEdge2 chỉ Internet.</li>
+<li>VLAN ID có thể trùng giữa các site vì chỉ có ý nghĩa cục bộ; subnet luôn khác nhờ octet mã site.</li>
+</ul>
+
+<h3>Luồng lưu lượng mẫu</h3>
+<ol>
+<li><b>Nội bộ Campus chính:</b> máy trạm → Access → Dist-SW1 (theo cây Controller) → Core-SW1 (Master VRRP) → SVI đích hoặc Server Farm; DHCP được Core relay tới 10.1.90.10.</li>
+<li><b>Campus chính ra WAN:</b> Core học default qua OSPF từ ASA → vEdge1 (chính) hoặc vEdge2 → đóng gói IPsec theo AAR; lưu lượng Internet được NAT ra <code>biz-internet</code>.</li>
+<li><b>Chi nhánh về Campus chính:</b> Brand-FW chọn vEdge1 (MPLS) khi beacon còn trả lời, ngược lại vEdge2 → overlay → vEdge1-S100 → ASA → Core.</li>
+<li><b>Chi nhánh ra Internet:</b> đi thẳng DIA tại vEdge2, không vòng về Campus chính. <b>Chi nhánh với chi nhánh:</b> đường hầm trực tiếp full-mesh.</li>
+</ol>
+
+<!-- ============================================================ -->
+<h2>3. Phần SDN tại Campus chính</h2>
+<p>Ryu (OpenFlow 1.3) điều khiển 6 OVS ở tầng Distribution và Access; Core và tường lửa giữ cơ chế truyền thống — đây là mô hình
+<b>Hybrid SDN</b>.</p>
+<p>Ứng dụng <code>campus_switch_13.py</code> (nhóm tự viết) làm 5 việc:</p>
+<ol>
+<li><b>Học MAC theo VLAN:</b> bảng MAC khóa theo (VLAN, MAC); flood chỉ trong đúng VLAN, trên các cổng thuộc cây; flow unicast timeout 300 s.</li>
+<li><b>Cây chuyển tiếp tập trung:</b> đồ thị 13 liên kết, Dijkstra từ gốc Core-SW1. Bình thường cây gồm D1-C1, D2-C1 và 4 Access treo dưới Dist-SW1; cạnh dư bị cài flow DROP cho VLAN dữ liệu. OVS không chạy STP.</li>
+<li><b>Thăm dò liên kết chủ động:</b> khung EtherType <code>0x88B5</code> giữa các OVS mỗi 0,5 s, ARP tới SVI Core mỗi 1 s; liên kết chết khi mất thăm dò &gt; 2 s (OVS–OVS) hoặc &gt; 3,5 s (OVS–Core). Nhờ vậy phát hiện cả "đứt ngầm". Sau mỗi lần đổi cây, Controller gửi RARP thay máy trạm để Core học lại MAC ngay.</li>
+<li><b>VLAN động và chính sách:</b> thêm/xóa VLAN, gán cổng bằng một lệnh API, sinh sẵn cấu hình IOS cho 2 Core; luật cho phép/chặn theo VLAN, IP, giao thức, cổng, có bộ đếm.</li>
+<li><b>Northbound REST API</b> (TCP 8080) cho Campus SDN Console và script kiểm thử.</li>
+</ol>
+
+<table>
+<caption>Bảng 2. Pipeline flow (2 bảng)</caption>
+<tr><th style="width:10%">Bảng</th><th style="width:24%">Ưu tiên</th><th>Nội dung</th></tr>
+<tr><td>0</td><td>65500 / 65000</td><td>Mô phỏng cắt link; khung thăm dò, ARP thăm dò gửi lên Controller</td></tr>
+<tr><td>0</td><td>60500 / 60000 / 45000</td><td>Chống phản xạ khung quản trị; kênh VLAN 99 tĩnh có hướng</td></tr>
+<tr><td>0</td><td>40000</td><td>Chặn cạnh ngoài cây cho VLAN dữ liệu</td></tr>
+<tr><td>0</td><td>20001–20999</td><td>Chính sách: chặn → DROP, cho phép → bảng 1</td></tr>
+<tr><td>0 / 1</td><td>0</td><td>Bảng 0 sang bảng 1; bảng 1 table-miss lên Controller</td></tr>
+<tr><td>1</td><td>1</td><td>Unicast đã học</td></tr>
+</table>
+
+<p><b>Kênh quản trị VLAN 99 (in-band, không phụ thuộc STP):</b> kênh OpenFlow đi qua chính các switch nó điều khiển, nên Controller
+cài quy tắc tĩnh có hướng trên Distribution thay vì flood. Mỗi OVS có dịch vụ khởi động tự cài flow bootstrap VLAN 99
+(<code>fail_mode=secure</code>) trước khi tới được Controller. Core-SW2 không tham gia VLAN 99 để tránh hai router định tuyến ngược
+gói của nhau gây bão. Mỗi Access có 4 đường, mỗi Distribution có 2 đường tới Controller cùng lúc.</p>
+
+<table>
+<caption>Bảng 3. Đối chứng với RSTP (28/11/2026, cùng topology, ping 0,1 s, cắt 20 s, 3 lần/kịch bản), đơn vị giây</caption>
+<tr><th>Kịch bản</th><th>SDN (Ryu)</th><th>RSTP, giả lập xóa MAC đúng</th><th>RSTP + PVST+ ở Core</th></tr>
+<tr><td>S1: D1-C1</td><td>2,9</td><td>4,4 (4,2–5,9)</td><td>≥ 20, không tự phục hồi</td></tr>
+<tr><td>S2: A4-D1</td><td>1,9</td><td>0,3</td><td>≥ 20, không tự phục hồi</td></tr>
+<tr><td>S3: D1-D2</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>S4: D2-C1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>S5: A4-D1 + D2-C1</td><td>3,0</td><td>4,8</td><td>≥ 20, không tự phục hồi</td></tr>
+<tr><td>S6: D1-C1 + D1-C2</td><td>3,2</td><td>5,3</td><td>≥ 20, thêm 22,1 khi nối lại</td></tr>
+<tr><td>Khi nối lại link</td><td>0–1,1</td><td>0,4–1,8</td><td>0 đến &gt; 20</td></tr>
+</table>
+<p><b>Giải thích phải nói được:</b></p>
+<ul>
+<li>RSTP không tự phục hồi vì thông báo thay đổi topology chỉ được Rapid-PVST+ của Core xử lý ở VLAN 1, nên bảng MAC VLAN 10–40 trên Core-SW1 không được xóa; gói vẫn đi vào link đã chết tới khi MAC hết hạn (300 s).</li>
+<li>Bật RSTP còn gây bão 21.000–53.000 gói/s vì trunk Core–Dist không mang VLAN 1 nên OVS không thấy BPDU của Core. Bài học: chống vòng truyền thống phụ thuộc cấu hình STP nhất quán; SDN tự tính cây nên không có rủi ro này.</li>
+<li>SDN nhanh hơn 1,5–2 s vì thăm dò mỗi 0,5 s, kết luận sau 2 s; RSTP chờ mất 3 BPDU (chu kỳ 2 s).</li>
+</ul>
+
+<h3>Lớp 3 Campus chính và tường lửa <span class="new">[mới]</span></h3>
+<ul>
+<li>VRRP cho 5 VLAN: Core-SW1 Master, Core-SW2 Backup; Port-channel 10 giữa hai Core (LACP, 2/2 cổng) mang cả VLAN 10–40 để hai Core luôn nghe VRRP của nhau, tránh split-brain khi cây của Controller chặn đường lên Core-SW2.</li>
+<li>OSPF Area 0 giữa Core, ASA và vEdge: 6 láng giềng FULL; ASA phát default; vEdge đưa tuyến OMP vào OSPF với metric 10 (vEdge1) và 100 (vEdge2).</li>
+<li>ASA HA dùng chung transit <code>/29</code> VLAN 101–104; chuyển vai trò chủ động &lt; 1 s, rút cáp inside 11 s, hỏng SW-WAN-Edge1 19 s, tắt hẳn Active 21 s (chủ yếu dựng lại OSPF).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2>4. Phần SD-WAN giữa các cơ sở</h2>
+<p>Cisco SD-WAN (Viptela 20.10.1) nối 5 site bằng 10 vEdge trên hai transport (<code>mpls</code>, <code>biz-internet</code>), overlay IPsec
+full-mesh 112 đường hầm, điều khiển tập trung từ Site 900.</p>
+
+<table>
+<caption>Bảng 4. Vai trò 4 thành phần (câu hỏi gần như chắc chắn bị hỏi)</caption>
+<tr><th style="width:12%">Thành phần</th><th style="width:46%">Vai trò</th><th>Ví dụ trong lab</th></tr>
+<tr><td>vBond</td><td>Orchestrator: xác thực đầu tiên, giới thiệu Edge với vSmart/vManage, hỗ trợ NAT traversal</td><td>10.9.0.12; mọi Edge trỏ về đây</td></tr>
+<tr><td>vSmart</td><td>Control plane: phân phối tuyến, TLOC, khóa IPsec qua OMP; áp chính sách tập trung</td><td>Giữ SLA, AAR, data policy, control policy</td></tr>
+<tr><td>vManage</td><td>Management plane: GUI, giám sát, alarm, API</td><td>Gửi email cảnh báo; NetOps Bot lấy dữ liệu qua API</td></tr>
+<tr><td>vEdge</td><td>Data plane: router WAN, đầu cuối đường hầm IPsec</td><td>2 vEdge mỗi site, System-IP <code>10.200.&lt;site&gt;.&lt;n&gt;</code></td></tr>
+</table>
+
+<p><b>Các khái niệm cốt lõi:</b></p>
+<ul>
+<li><b>TLOC</b> (Transport Locator) = System-IP + color + encapsulation; là "địa chỉ" đầu đường hầm. Site 100 có 4 TLOC, mỗi chi nhánh 2 TLOC khác màu.</li>
+<li><b>OMP</b> chạy giữa vEdge và vSmart (trong DTLS/TLS), giống BGP nhưng cho overlay: quảng bá tuyến OMP, TLOC, service.</li>
+<li><b>BFD</b> chạy trên từng đường hầm để đo mất gói, trễ, jitter và phát hiện đường chết (mặc định 1 gói/s, chết sau 7 gói); mỗi vEdge Site 100 có 16 phiên, mỗi vEdge chi nhánh 10 phiên.</li>
+<li><b>VPN 0</b> = transport (BGP với nhà cung cấp), <b>VPN 1</b> = LAN/dịch vụ, <b>VPN 512</b> = quản trị.</li>
+<li><b>PKI:</b> Root CA riêng ký chứng thư cho từng Edge; chassis/serial đăng ký trên cả 3 controller; <code>organization-name site-900</code>.</li>
+<li><b>Underlay:</b> eBGP giữa vEdge và router nhà cung cấp (Internet AS 64511, MPLS AS 64512, đều là vIOS).</li>
+</ul>
+
+<p><b>Chính sách tập trung trên vSmart</b> (áp theo danh sách <code>ALL_EDGES</code> 100–500 và <code>BRANCHES</code> 200–500, khai theo dải
+để site mới tự nhận):</p>
+<ul>
+<li><b>SLA class:</b> <code>SLA_REALTIME</code> (mất gói ≤ 2%, trễ ≤ 150 ms, jitter ≤ 50 ms) và <code>SLA_BUSINESS</code> (5%, 300 ms, 100 ms), có <code>fallback-best-tunnel</code>.</li>
+<li><b>AAR:</b> ICMP và thoại DSCP 46 → REALTIME; Server Farm, Web 80/443, Mail 25/143/587/993 → BUSINESS.</li>
+<li><b>Data policy <code>DP_BRANCH</code>:</b> chặn Telnet vào Server Farm, chặn SSH/Telnet vào DMZ, đếm ICMP, mặc định accept.</li>
+<li><b>Control policy <code>PREFER-VE1</code>:</b> tuyến do vEdge1 khởi tạo có preference 200, nên mọi site vào site khác qua vEdge1, tránh định tuyến bất đối xứng qua tường lửa trạng thái.</li>
+<li>Chính sách mới có hiệu lực tại chi nhánh sau 4,4–5 s kể từ khi commit trên vSmart, không phải đụng vào vEdge nào.</li>
+</ul>
+
+<p><b>Định tuyến và failover tại chi nhánh (Firewall-as-Core):</b> Brand-FW theo dõi hai IP SLA.</p>
+<table>
+<caption>Bảng 5. Tuyến tĩnh và IP SLA trên Brand-FW</caption>
+<tr><th style="width:15%">Đích</th><th style="width:20%">Tuyến chính</th><th style="width:22%">Dự phòng</th><th>Theo dõi</th></tr>
+<tr><td>Nội bộ 10.0.0.0/8</td><td>vEdge1 (MPLS), track 1</td><td>vEdge2, AD 2</td><td>ICMP mỗi 2 s tới beacon 10.1.255.1</td></tr>
+<tr><td>Internet 0.0.0.0/0</td><td>vEdge2 (DIA), track 2</td><td>vEdge1 (DIA qua MPLS), AD 2</td><td>ICMP mỗi 10 s tới 9.9.9.9</td></tr>
+</table>
+<ul>
+<li>Beacon <code>10.1.255.1</code> là loopback0 của 2 vEdge Site 100, quảng bá qua OMP: chỉ trả lời khi overlay về Campus chính còn thông, nên phát hiện cả lỗi MPLS phía xa.</li>
+<li>Chọn 9.9.9.9 thay 8.8.8.8 vì tuyến /32 ghim gói thăm dò sẽ kéo luôn DNS người dùng tới 8.8.8.8.</li>
+<li>Campus chính: ASA quảng bá default qua OSPF; default qua vEdge1 (AD 1, track ping 1.1.1.1 mỗi 3 s), qua vEdge2 (AD 2).</li>
+<li><b>DIA:</b> TLOC <code>biz-internet</code> bật NAT; vEdge1 chi nhánh cũng NAT trên MPLS làm đường dự phòng. Router Internet PAT lần hai ra mạng thật (giống CGNAT). vEdge lọc default nhận từ nhà cung cấp bằng prefix-list <code>NO_DEFAULT_IN</code>.</li>
+<li><b>Giám sát:</b> vManage gửi email (SMTP 587, STARTTLS) khi BFD/Control/OMP/Site Down và khi phục hồi (BFD ≈ 20 s, Control ≈ 35 s, OMP ≈ 70 s); NetOps Bot trên Telegram là kênh độc lập vì email phụ thuộc chính vManage.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2>5. QoS, AAR và ABR <span class="new">[mới]</span></h2>
+<p>Ba cơ chế này hay bị hỏi lẫn với nhau. Phân biệt ngắn: <b>AAR</b> chọn <i>đường</i> theo chất lượng; <b>ABR</b> là AAR có thêm đường
+ưa thích cho từng ứng dụng; <b>QoS</b> quyết định <i>gói nào được ưu tiên</i> khi một đường đã nghẽn.</p>
+
+<h3>AAR – App-Aware Routing</h3>
+<ul>
+<li>Dựa trên số đo BFD (mất gói, trễ, jitter) của từng đường hầm, chọn đường thỏa SLA cho từng lớp ứng dụng; đường không thỏa bị loại, đường thỏa trở lại thì được dùng lại.</li>
+<li>Với cấu hình gốc (chu kỳ tính SLA 120 s), tăng trễ MPLS lên 400 ms thì lưu lượng chuyển sang biz-internet sau 5,5–7 phút, chỉ mất 0,05% gói — AAR chuyển êm nhưng chậm, nên đứt hẳn vẫn dựa vào BFD và track.</li>
+<li>Khi rút chu kỳ đo xuống để demo, AAR tách thoại khỏi đường suy giảm sau 3–8 s (đo 28/11–01/12) và 16–21 s (video 16/12).</li>
+</ul>
+
+<h3>ABR – định tuyến theo ứng dụng (demo 01/12/2026, video <code>demo_abr_sdwan.mp4</code>)</h3>
+<p>Luồng từ Site 100 (sau vEdge1-S100) sang Site 200: thoại DSCP 46 (UDP 50 gói/s) và web TCP 443 chạy liên tục 380 s. Chính sách
+khai trên vSmart trong <code>AAR_LAN</code>: thoại <code>preferred-color mpls</code>, web 443 <code>preferred-color biz-internet</code>, đều có
+<code>fallback-to-best-path</code>. Chu kỳ đo SLA trên vEdge1-S100 tạm rút xuống 10 s × 2 (gốc 120 s); script tự trả cấu hình gốc khi kết thúc.</p>
+<table>
+<caption>Bảng 6. Ba bước của demo ABR</caption>
+<tr><th style="width:24%">Bước</th><th>Thao tác</th><th style="width:30%">Kết quả</th></tr>
+<tr><td>1. Theo ứng dụng</td><td>Đẩy chính sách lên vSmart, commit</td><td>Sau ≈ 5 s chính sách tới các vEdge; thoại đi mpls</td></tr>
+<tr><td>2. Dự phòng tự động</td><td>Cắt hẳn mpls (mất 100% hai chiều), rồi nối lại</td><td>Thoại sang biz-internet; nối lại thì về mpls</td></tr>
+<tr><td>3. Theo chất lượng</td><td>mpls mất 10% gói (vượt ngưỡng 2% của SLA_REALTIME), rồi hết lỗi</td><td>Thoại sang biz-internet; hết lỗi thì về mpls</td></tr>
+</table>
+<p>Cả 380 s: thoại trễ trung bình 1,0 ms, p95 1,6 ms, jitter 0,2 ms, mất 0,46%, MOS ước lượng 4,36; nhãn DSCP 46 giữ nguyên tới đầu nhận
+(overlay không xóa DSCP).</p>
+
+<h3>QoS khi WAN nghẽn (vEdge1 Site 200)</h3>
+<table>
+<caption>Bảng 7. Cấu hình QoS dùng trong phép thử</caption>
+<tr><th style="width:22%">Lớp</th><th style="width:20%">Phân loại</th><th style="width:14%">Hàng đợi</th><th>Lập lịch</th></tr>
+<tr><td>VOICE (thoại)</td><td>DSCP 46 (EF)</td><td>queue 0</td><td>LLQ – ưu tiên tuyệt đối, giới hạn 20% băng thông</td></tr>
+<tr><td>VIDEO</td><td>DSCP 34 (AF41)</td><td>queue 1</td><td>50% băng thông, 50% bộ đệm</td></tr>
+<tr><td>BULK (còn lại)</td><td>mặc định</td><td>queue 2</td><td>30% băng thông</td></tr>
+</table>
+<ul>
+<li>Phân lớp bằng access-list ở cổng LAN <code>ge0/0</code> (VPN 1); lập lịch ở cổng MPLS <code>ge0/2</code> với <code>shaping-rate 1500</code> kbit/s để hàng đợi hình thành ngay tại vEdge (trần thông lượng vEdge không giấy phép ≈ 2 Mbit/s).</li>
+<li>vEdge Cloud (máy ảo) chỉ thực thi QoS khi bật <code>policy cloud-qos</code> (phía WAN) và <code>cloud-qos-service-side</code> (phía LAN).</li>
+<li>QoS là chính sách cục bộ, mới bật thử trên vEdge1 Site 200 rồi gỡ; chưa áp toàn mạng.</li>
+</ul>
+<table>
+<caption>Bảng 8. Kết quả ba lần đo (video SD-WAN 16/12, đoạn 15:00–16:47)</caption>
+<tr><th style="width:36%">Tình huống</th><th>Thoại</th><th>Luồng thường</th></tr>
+<tr><td>Không nghẽn</td><td>0% mất, MOS 4,4</td><td>—</td></tr>
+<tr><td>Nghẽn (4 luồng TCP), chưa bật QoS</td><td>mất ≈ 22%, MOS 2,35</td><td>—</td></tr>
+<tr><td>Nghẽn y như cũ, có QoS</td><td>thoại và video 0% mất, MOS 4,36</td><td>mất ≈ 26% (phần bị bỏ dồn vào đây)</td></tr>
+</table>
+<p>Đợt đo trong báo cáo (28/11–01/12) cho kết quả tương đương: MOS thoại khi nghẽn từ 2,46 lên 4,37 khi bật LLQ; thoại, video không mất gói.</p>
+
+<!-- ============================================================ -->
+<h2>6. Bảo mật và dịch vụ</h2>
+<p>Cặp ASAv Active/Standby bảo vệ biên và DMZ bằng 3 ACL theo hướng; kiểm thử tấn công (28/11) xác nhận dữ liệu liên site được mã hóa
+và DMZ chỉ mở đúng dịch vụ.</p>
+<p><b>Tường lửa HA (Campus chính):</b> security-level inside 100, DMZ 50, outside 0; ASDM chỉ từ 10.1.99.0/24. Mọi cổng của hai đơn vị
+nằm trên phân đoạn chung (transit /29 VLAN 101–104), Active giữ địa chỉ chính, Standby giữ địa chỉ <code>standby</code> → khi chuyển vai
+trò, thiết bị xung quanh không phải đổi gì. Failover link Gi0/5.</p>
+<p><b>Lỗi đã gặp:</b> ban đầu Standby nối vào các /30 khác Active nên failover chưa từng hoạt động; khi Controller chặn đường lên Core-SW2,
+hai Core cùng Master VRRP (split-brain) → đưa VLAN 10–40 vào Po10; ASAv khởi động lại lặp do track → đổi đích thăm dò.</p>
+
+<table>
+<caption>Bảng 9. Ba ACL biên</caption>
+<tr><th style="width:15%">ACL</th><th style="width:22%">Áp vào</th><th>Nội dung</th></tr>
+<tr><td>SDWAN_IN</td><td>outside, outside2 (vào)</td><td>Từ các site chỉ vào Web 80/443, Mail 25/587/143/993, ICMP trong DMZ; DNS tới 10.1.90.10</td></tr>
+<tr><td>DMZ_IN</td><td>dmz (vào)</td><td>Vào nội bộ chỉ Syslog, DNS, ICMP; ra Internet chỉ HTTP, HTTPS, NTP</td></tr>
+<tr><td>INSIDE_OUT</td><td>inside, inside2 (vào)</td><td>Chỉ máy chủ DNS được hỏi tên ra ngoài; VLAN 99 chỉ đi trong 10.0.0.0/8; Server Farm ra ngoài chỉ HTTP, HTTPS, NTP</td></tr>
+</table>
+<p><b>Phân lớp bảo mật còn lại:</b> biên chi nhánh <code>SDWAN_IN</code>, <code>VLAN99_IN</code>; Site 900 <code>SITE900_EGRESS</code>; overlay
+<code>DP_BRANCH</code> + IPsec; SDN: OpenFlow riêng trong VLAN 99, REST API giới hạn bằng iptables; SD-WAN: xác thực hai chiều bằng chứng
+thư + whitelist, kênh DTLS.</p>
+<p><b>Kiểm thử bảo mật</b> (máy tấn công là namespace tại VLAN 60 Site 200 và trong DMZ):</p>
+<ul>
+<li>Bắt gói: 20 ping có chuỗi <code>campus</code>. Cổng LAN thấy 39 gói chứa chuỗi; cổng MPLS và Internet bắt 400 gói mỗi bên, 0 gói chứa chuỗi, chỉ thấy UDP 12346 giữa các TLOC.</li>
+<li>Quét cổng chi nhánh → DMZ: chỉ mở 80, 443, 25, 143, 587. DMZ → trong: chỉ tới được DNS. Bộ đếm luật chặn tăng 0 → 36 (<code>SDWAN_IN</code>) và 0 → 82 (<code>DMZ_IN</code>).</li>
+</ul>
+
+<table>
+<caption>Bảng 10. Dịch vụ dùng chung</caption>
+<tr><th style="width:13%">Dịch vụ</th><th style="width:14%">Máy chủ</th><th style="width:22%">Nền tảng</th><th>Điểm chính</th></tr>
+<tr><td>DHCP Campus</td><td>10.1.90.10</td><td>Windows Server 2012 R2</td><td>4 scope VLAN 10–40, dải .100–.199; qua relay của 2 Core</td></tr>
+<tr><td>DHCP chi nhánh</td><td>Brand-FW</td><td>ASAv dhcpd</td><td>Mỗi VLAN một pool; DNS 10.1.90.10; 12/12 máy nhận đúng</td></tr>
+<tr><td>DNS</td><td>10.1.90.10</td><td>Windows DNS</td><td>Zone <code>campus.internal</code>, MX; chuyển tiếp tên ngoài</td></tr>
+<tr><td>Web</td><td>10.1.1.10</td><td>Ubuntu 18.04, Nginx</td><td>HTTPS, HTTP chuyển hướng HTTPS; trang /whoami</td></tr>
+<tr><td>Mail</td><td>10.1.1.11</td><td>hMailServer 5.6.8</td><td>SMTP 25, Submission 587 có xác thực, IMAP 143</td></tr>
+<tr><td>Syslog</td><td>10.1.90.11</td><td>Kiwi Syslog</td><td>UDP 514 từ Core, tường lửa, Web</td></tr>
+</table>
+<ul>
+<li><b>Vì sao <code>campus.internal</code> mà không phải <code>campus.local</code>:</b> Ubuntu không gửi truy vấn <code>*.local</code> tới DNS (dành cho mDNS), và mDNS không đi qua overlay.</li>
+<li><b>ASAv không giấy phép chỉ cho 100 kết nối:</b> truy vấn DNS ra ngoài từng chiếm đầy bảng làm IMAP bị từ chối dù ping vẫn thông → chỉ cho máy chủ DNS hỏi ra ngoài, giảm timeout DNS còn 10 s.</li>
+<li>Từ chi nhánh Cần Thơ, <code>/whoami</code> trả về địa chỉ thật của máy trạm (10.2.70.103): gói đi thẳng qua overlay, không bị NAT.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2>7. Vận hành: Campus SDN Console và NetOps Bot <span class="new">[mới]</span></h2>
+<p><b>Campus SDN Console</b> (<code>http://10.1.99.10:8080/</code>) chạy ngay trong tiến trình Ryu, không dùng thư viện ngoài; số liệu mỗi
+5 s qua PortStats/TableStats/FlowStats. Mười trang: Tổng quan, Topology (cắt/khôi phục link), Khôi phục (đo phát hiện và hội tụ),
+Lưu lượng, Tải thiết bị, Hiệu năng, VLAN, Chính sách (có bộ đếm), Sức khỏe kênh điều khiển, Kịch bản S1–S6. Mọi thao tác gọi REST
+API nên tự động hóa được. ONOS từng chạy song song nhưng bị tắt vì chiếm CPU làm Ryu khựng.</p>
+<p><b>Campus NetOps Bot</b> — trợ lý vận hành qua Telegram, dùng LangGraph và mô hình ngôn ngữ, chạy trong Server Farm Site 100:</p>
+<ul>
+<li>Nguồn dữ liệu: REST API của vManage và Ryu; SSH in-band vào thiết bị Site 100, SSH qua SD-WAN tới chi nhánh.</li>
+<li>Bốn nhóm chức năng: hỏi đáp và lệnh chỉ đọc (<code>/health</code>, <code>/show</code>, <code>/ping</code>); chẩn đoán theo lớp <code>/diag</code>, dừng ở lớp lỗi đầu tiên kèm bằng chứng; cảnh báo chủ động, kể cả khi vManage hỏng; thay đổi có duyệt <code>/change</code>, tự hoàn tác nếu trạng thái xấu đi.</li>
+<li>An toàn: chỉ chat được phép; tài khoản <code>netops</code> riêng; SSH chỉ từ 2 IP quản trị; bộ lọc chỉ cho lệnh show, ping, traceroute; mật khẩu không gửi tới mô hình; tự kiểm tra 23/23 mục.</li>
+<li>Bốn sự cố gây chủ đích (mỗi loại 3 lần): bot chỉ đúng lớp lỗi trong 0,1–7 s; mạng phục hồi 3–17 s sau khi sửa. Sự cố 01/11, cảnh báo của bot giúp tìm ra cặp tường lửa khởi động lại lặp.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2>8. Số liệu cần thuộc lòng</h2>
+<p>30/30 kịch bản đạt và đạt cả 8 mục tiêu kỹ thuật (mở rộng, khả dụng, hiệu suất, bảo mật, quản lý, sử dụng, thích ứng, kinh tế) — dưới
+đây là các con số hội đồng hay hỏi lại.</p>
+<table>
+<caption>Bảng 11. Số liệu chính</caption>
+<tr><th style="width:15%">Nhóm</th><th style="width:33%">Chỉ số</th><th>Giá trị</th></tr>
+<tr><td>Quy mô</td><td>Node / mạng trong EVE-NG</td><td>74 node, 107 mạng</td></tr>
+<tr><td>Quy mô</td><td>Site / vEdge / OVS</td><td>6 site + 2 nhà cung cấp / 10 vEdge / 6 OVS, 13 link</td></tr>
+<tr><td>SDN</td><td>Thêm VLAN qua API</td><td>3,8 ms phần SDN; đầu cuối 5,3 s; máy trạm dùng được sau ≈ 40 s (truyền thống: 18 lệnh mỗi Core)</td></tr>
+<tr><td>SDN</td><td>Áp chính sách toàn campus</td><td>8,0–12,6 ms (12 flow-mod trên 4 Access)</td></tr>
+<tr><td>SDN</td><td>Tự phục hồi S1–S6</td><td>gián đoạn ≤ 3,6 s (1,6–3,6 s); hội tụ trong Controller &lt; 16 ms; khôi phục ≤ 0,1 s</td></tr>
+<tr><td>SDN</td><td>Khởi động lại Controller</td><td>6 switch nối lại sau ≈ 15 s; flow cũ giữ nguyên</td></tr>
+<tr><td>SDN</td><td>Chống vòng khi khởi động lại switch</td><td>tối đa 365 gói/s (trước khi sửa: 200.000)</td></tr>
+<tr><td>SDN</td><td>Hiệu năng</td><td>OVS ≈ 1,2 Gbit/s; liên VLAN ≈ 170 Mbit/s; 1000 MAC mới/s không ảnh hưởng luồng đang chạy</td></tr>
+<tr><td>SDN</td><td>Trễ LAN</td><td>0,43 / 1,57 ms (cùng / khác VLAN), 0% mất (490/490)</td></tr>
+<tr><td>SDN</td><td>Tải Controller <span class="new">[mới]</span></td><td>rảnh ≈ 85 packet-in/s, 4–9% CPU, 944 MB RAM; 500 MAC mới/s ≈ 19% CPU; 1000 MAC mới/s ≈ 41% CPU</td></tr>
+<tr><td>RSTP đối chứng</td><td>Phục hồi</td><td>không tự phục hồi trong 20 s; giả lập xóa MAC đúng: 4,2–5,9 s</td></tr>
+<tr><td>ASA HA</td><td>Chuyển vai trò</td><td>chủ động &lt; 1 s; rút cáp 11 s; tắt Active 21 s</td></tr>
+<tr><td>SD-WAN</td><td>Đường hầm, khả dụng</td><td>112 đường hầm, 99,957% trong 111,8 giờ (346.059 bản ghi)</td></tr>
+<tr><td>SD-WAN</td><td>Chính sách tập trung</td><td>10/10 phép thử tại 4 chi nhánh; có hiệu lực sau 4,4–5 s</td></tr>
+<tr><td>SD-WAN</td><td>Failover (46 lần cắt thật)</td><td>luồng mới 3,2–13,4 s; luồng đang chạy 18,6–38,1 s</td></tr>
+<tr><td>SD-WAN</td><td>Failover Site 100</td><td>7,6–14,4 s; Internet 3,6–7,6 s</td></tr>
+<tr><td>SD-WAN</td><td>Failover transport chi nhánh</td><td>25 lần cắt: 7,4–11,2 s (trước khi sửa: mất 100%, không tự phục hồi)</td></tr>
+<tr><td>SD-WAN</td><td>Dự phòng Internet chi nhánh</td><td>21 lần cắt: 3,2–13,4 s</td></tr>
+<tr><td>SD-WAN</td><td>Mất một controller</td><td>0 gói mất; controller kết nối lại sau 182–203 s</td></tr>
+<tr><td>SD-WAN</td><td>Site 500 / thêm site</td><td>0% mất, RTT 4–7 ms; failover 6,0–11,2 s; thông đầu–cuối sau 194–204 s kể từ bật nguồn</td></tr>
+<tr><td>SD-WAN</td><td>Chất lượng đường truyền</td><td>0% mất, 37 ms, jitter 6 ms, MOS ≈ 4,4</td></tr>
+<tr><td>QoS</td><td>Thỏa SLA <span class="new">[mới]</span></td><td>trong 208,8 giờ: 96,3% đạt SLA_REALTIME, 98,2% đạt SLA_BUSINESS; mọi cặp site luôn có đường đạt SLA</td></tr>
+<tr><td>QoS</td><td>AAR tách thoại/video khỏi đường xấu</td><td>3–8 s (chu kỳ đo rút ngắn); 5,5–7 phút với chu kỳ gốc 120 s</td></tr>
+<tr><td>QoS</td><td>MOS thoại khi nghẽn</td><td>2,46 → 4,37 khi bật LLQ (video 16/12: 2,35 → 4,36)</td></tr>
+<tr><td>QoS</td><td>ABR 3 bước <span class="new">[mới]</span></td><td>thoại mất 0,46%, jitter 0,2 ms, MOS 4,36 trong 380 s</td></tr>
+<tr><td>Bảo mật</td><td>Bắt gói trên transport</td><td>0/800 gói lộ nội dung</td></tr>
+<tr><td>Vận hành</td><td>NetOps Bot</td><td>chỉ đúng lớp lỗi trong 0,1–7 s; tự kiểm tra 23/23</td></tr>
+<tr><td>Chi phí</td><td>Thiết kế hiện tại (MPLS + Internet)</td><td>đắt hơn chỉ MPLS 12,5 triệu đồng/tháng cho 5 site</td></tr>
+</table>
+
+<p><b>Về chi phí (hay bị hỏi xoáy):</b> với I = 2,5 triệu/tháng (Internet 1 Gbit/s) và L = giá kênh thuê riêng:</p>
+<ul>
+<li><b>A.</b> Chỉ kênh thuê riêng: 5L.</li>
+<li><b>B.</b> Thiết kế đề tài (MPLS + Internet mỗi site): 5L + 12,5 — luôn đắt hơn A, đổi lại là khả dụng.</li>
+<li><b>C.</b> Hai đường Internet mỗi site: 10I = 25 triệu — rẻ hơn A khi L &gt; 5 triệu/tháng. Lợi ích kinh tế của SD-WAN nằm ở phương án này.</li>
+<li>SDN dùng mã nguồn mở (OVS, Ryu) nên không tốn giấy phép.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2>9. Số liệu lệch giữa báo cáo, slide và video <span class="new">[mới]</span></h2>
+<p>Các chỗ dưới đây không sai nhưng dễ bị hỏi vì hai nơi ghi khác nhau. Câu trả lời chung: <i>"Báo cáo lấy theo đợt đo chính, lặp nhiều
+lần; video là một lần quay riêng nên số có thể lệch, nhóm em giữ nguyên số thật chứ không chỉnh."</i></p>
+<table>
+<caption>Bảng 12. Đối chiếu số liệu</caption>
+<tr><th style="width:19%">Nội dung</th><th style="width:20%">Báo cáo / slide</th><th style="width:19%">Video / nơi khác</th><th>Giải thích</th></tr>
+<tr><td>Failover Site 100</td><td>Slide 42, báo cáo: 7,6–14,4 s</td><td>Slide 34: 8,4–14,4 s</td><td>7,6 s là trường hợp cắt MPLS của cả hai vEdge; 8,4 s là cận dưới của hai trường hợp đã sửa thiết kế (mất vEdge1, cắt cả hai transport của vEdge1).</td></tr>
+<tr><td>AAR chuyển đường</td><td>3–8 s; slide 34: 5,5–7 phút</td><td>Video SD-WAN: 16–21 s</td><td>Phụ thuộc chu kỳ tính SLA: gốc 120 s cho 5,5–7 phút; khi rút chu kỳ để quan sát thì còn vài giây đến vài chục giây tùy thời điểm đo.</td></tr>
+<tr><td>Đứt Internet Site 200</td><td>7,2–11,1 s</td><td>Video SD-WAN: 12,9 s</td><td>Một lần quay riêng, chậm hơn khoảng 2 s; video đã nói rõ.</td></tr>
+<tr><td>Áp/gỡ chính sách SD-WAN</td><td>4,4–5 s</td><td>Video SD-WAN: 5,5 s</td><td>Sai khác dưới 1 s giữa các lần đo.</td></tr>
+<tr><td>Hội tụ SDN</td><td>&lt; 16 ms</td><td>Video SDN: có lúc 18,8 ms</td><td>18,8 ms là khi cô lập cả một switch phân phối (hạ 7 cổng cùng lúc).</td></tr>
+<tr><td>RTT LAN</td><td>0,43 / 1,57 ms</td><td>Video SDN: 0,85 / 1,46 ms</td><td>Đo ở thời điểm và tải máy chủ khác nhau; cùng dưới 2 ms, không mất gói.</td></tr>
+<tr><td>MOS khi nghẽn</td><td>2,46 → 4,37</td><td>Video SD-WAN: 2,35 → 4,36</td><td>Hai đợt đo khác nhau, cùng kết luận.</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2>10. Hạn chế và hướng phát triển</h2>
+<div class="warn">Hạn chế lớn nhất là chưa có controller dự phòng; nói thẳng điều này trước khi hội đồng hỏi sẽ ghi điểm hơn là bị hỏi ra.</div>
+<table>
+<caption>Bảng 13. Hạn chế, ảnh hưởng và hướng khắc phục</caption>
+<tr><th style="width:27%">Hạn chế</th><th style="width:40%">Ảnh hưởng</th><th>Hướng khắc phục</th></tr>
+<tr><td>Một SDN Controller</td><td>Controller dừng: flow cũ vẫn chạy, nhưng máy mới, ARP, DHCP mới không được xử lý; có lúc khựng tới 4 s khi máy chủ quá tải</td><td>Controller dự phòng nóng; tách khỏi dịch vụ nặng</td></tr>
+<tr><td>Một bộ vManage/vSmart/vBond</td><td>Không đổi chính sách, không thêm thiết bị khi mất controller; kết nối lại ≈ 3 phút</td><td>Thêm controller SD-WAN dự phòng</td></tr>
+<tr><td>Luồng đang chạy khôi phục chậm (19–38 s)</td><td>Chờ <code>floating-conn</code> của ASA; BFD dùng timer mặc định</td><td>BFD timer ngắn khi đủ vCPU; giảm chu kỳ SLA; OSPF graceful restart</td></tr>
+<tr><td>QoS mới bật thử trên vEdge1 Site 200</td><td>Các vEdge khác khi nghẽn coi thoại như lưu lượng thường</td><td>Bật LLQ cho thoại, hàng đợi riêng cho video trên mọi vEdge</td></tr>
+<tr><td>PREFER-VE1</td><td>AAR không có đường thay thế giữa các chi nhánh</td><td>Cho vEdge2 cùng được cài đường</td></tr>
+<tr><td>Môi trường ảo</td><td>WAN ≈ 2 Mbit/s; ASAv không license 100 kết nối, ≈ 0,1 Mbit/s; Core IOL chuyển mạch phần mềm</td><td>Đo trên cụm thiết bị thật nhỏ</td></tr>
+<tr><td>Bảo mật mới ở mức thiết kế</td><td>802.1X, DHCP Snooping, DAI, SNMPv3, SSH toàn hệ thống, xác thực REST API, AAA chưa áp</td><td>Chống DHCP/ARP giả bằng flow trên Controller; AAA tập trung</td></tr>
+<tr><td>Chính sách SD-WAN cấu hình CLI trên vSmart</td><td>Chưa dùng template vManage</td><td>Chuẩn hóa bằng template, tự động hóa qua API</td></tr>
+<tr><td>Alarm vManage <span class="new">[mới]</span></td><td>Từ 30/11/2026 trang Alarms không sinh alarm mới (nghi lỗi NATS cũ tái diễn); trang Events vẫn đầy đủ</td><td>Sửa NATS trước buổi bảo vệ; bot Telegram là kênh cảnh báo độc lập</td></tr>
+</table>
+<p><b>Giới hạn của phép đo</b> (phải nói được khi bị hỏi "số này có tin được không"):</p>
+<ul>
+<li>Cắt bằng cách hạ giao diện ảo trên máy chủ, giống đứt cáp giữa đường; trên phần cứng thật cổng báo down ngay nên phát hiện có thể nhanh hơn.</li>
+<li>Số lần lặp ít (3 lần mỗi kịch bản đối chứng, 46 lần cắt cho 4 chi nhánh) nên báo cáo khoảng min–max, không phải khoảng tin cậy.</li>
+<li>99,957% tính trên 111,8 giờ lab, không phải nhiều tháng vận hành; tỷ lệ thỏa SLA là cận dưới.</li>
+<li>MOS tính theo E-model rút gọn (ITU-T G.107) trên luồng giả lập; phép thử QoS dùng namespace thay Brand-FW.</li>
+<li>Số đo NetOps Bot là phần việc của công cụ, chưa tính phản ứng của người vận hành; thêm site chưa gồm bước ký chứng chỉ.</li>
+<li>Flat, Two-Tier, VXLAN EVPN chỉ so sánh định tính; quy mô nhỏ (6 OVS, 10 vEdge, 5 site).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2>11. Câu hỏi hội đồng hay hỏi</h2>
+<p>Đọc câu hỏi, tự trả lời thành tiếng, rồi mới đọc phần đáp để so. Hai bạn hỏi chéo nhau toàn bộ mục này.</p>
+
+<h3>11.1. Tổng quan và lựa chọn thiết kế</h3>
+<div class="qa"><div class="q">SDN và SD-WAN khác nhau thế nào?</div><div class="a">SDN tách mặt phẳng điều khiển khỏi switch trong mạng nội bộ: Controller (Ryu) quyết định, switch (OVS) chỉ chạy flow. SD-WAN áp ý tưởng đó cho WAN: tạo overlay IPsec trên nhiều transport, controller tập trung phân phối tuyến và chính sách, chọn đường theo SLA. Trong đồ án, hai miền điều khiển độc lập: Ryu qua OpenFlow trên VLAN 99, vSmart qua OMP.</div></div>
+<div class="qa"><div class="q">Vì sao không SDN hóa cả Core và tường lửa (vì sao Hybrid SDN)?</div><div class="a">Core và tường lửa cần độ ổn định cao và đã có cơ chế dự phòng chín muồi (VRRP, OSPF, ASA HA). Nếu Controller là điểm lỗi duy nhất thì lớp 3 và biên vẫn chạy độc lập. Hybrid SDN cũng là cách triển khai thực tế: chuyển dần từng lớp, không thay toàn bộ.</div></div>
+<div class="qa"><div class="q">Vì sao chi nhánh dùng Firewall-as-Core thay vì ba tầng?</div><div class="a">Chi nhánh chỉ có hai VLAN, một thiết bị lớp 3 là đủ. Brand-FW vừa làm gateway, cấp DHCP, vừa kiểm soát lưu lượng từ overlay; vEdge đã đảm nhận WAN. Tiết kiệm thiết bị mà vẫn có hai đường WAN dự phòng.</div></div>
+<div class="qa"><div class="q">Quy hoạch IP có quy tắc gì? Thêm một cơ sở mới cần làm gì?</div><div class="a"><code>10.&lt;site&gt;.&lt;VLAN&gt;.0/24</code>; octet 2 là mã site; <code>.1</code> gateway, <code>.10/.11</code> máy chủ, <code>.100–.199</code> DHCP; System-IP <code>10.200.&lt;site&gt;.&lt;n&gt;</code>. Site mới chỉ cần cấp Site-ID, System-IP, subnet, ASN; ký chứng thư và đưa serial vào 3 controller; dùng lại khuôn cấu hình. Chính sách vSmart khai theo dải site 200–500 nên site mới tự nhận. Site 500 là bằng chứng: vào fabric, 0% mất gói, failover 6,0–11,2 s, thông đầu–cuối sau ≈ 200 s.</div></div>
+<div class="qa"><div class="q">STP/RSTP còn dùng ở đâu khi đã có SDN? <span class="new">[mới]</span></div><div class="a">Hai Core và các switch Cisco vẫn chạy Rapid-PVST+. Sáu OVS do Ryu điều khiển thì tắt STP, vì Controller tự tính cây và chặn cạnh dư để chống vòng.</div></div>
+<div class="qa"><div class="q">Vì sao Po10 giữa hai Core phải mang cả VLAN người dùng? <span class="new">[mới]</span></div><div class="a">Khi cây của Controller chặn đường lên Core-SW2 thì Core-SW2 không nghe được VRRP của Core-SW1 và tự lên Master, gây split-brain. Đưa VLAN 10–40 lên Po10 thì hai Core luôn nghe thấy nhau.</div></div>
+
+<h3>11.2. Lựa chọn công cụ <span class="new">[mới]</span></h3>
+<div class="qa"><div class="q">Vì sao chọn Cisco Viptela?</div><div class="a">Viptela là nền tảng SD-WAN phổ biến trong doanh nghiệp, có đủ ba controller tách vai trò, chạy được dưới dạng máy ảo trên EVE-NG và tài liệu đầy đủ. Hạn chế là bản không giấy phép giới hạn thông lượng khoảng 2 Mbit/s, nhóm đã ghi rõ trong phần hạn chế.</div></div>
+<div class="qa"><div class="q">Vì sao mô phỏng trên EVE-NG mà không dùng Mininet hay GNS3?</div><div class="a">Mininet chỉ có OVS và máy Linux, không chạy được ASAv, vEdge, IOL. EVE-NG chạy chung được tất cả các image này trên một máy chủ, quản lý hơn 70 node trong một lab và có console web cho cả hai thành viên.</div></div>
+<div class="qa"><div class="q">Vì sao chọn Ryu mà không phải ONOS/OpenDaylight?</div><div class="a">Ryu nhẹ, viết bằng Python, dễ tự lập trình logic riêng (cây chuyển tiếp, kênh VLAN 99, chính sách). ONOS từng chạy song song để quan sát topology nhưng chiếm CPU làm Ryu khựng nên đã tắt. Đổi lại, Ryu không có sẵn clustering — đó là lý do chưa có Controller dự phòng.</div></div>
+<div class="qa"><div class="q">Vì sao không triển khai VXLAN EVPN?</div><div class="a">VXLAN EVPN phù hợp fabric trung tâm dữ liệu leaf–spine và cần switch hỗ trợ, nằm ngoài phạm vi Campus của đề tài; nhóm chỉ so sánh định tính và không đưa số liệu cho mô hình không triển khai.</div></div>
+<div class="qa"><div class="q">Vì sao chính sách SD-WAN cấu hình CLI trên vSmart mà không dùng template vManage?</div><div class="a">Để kiểm soát chi tiết khi thử nghiệm và đọc được từng dòng cấu hình. Chuẩn hóa bằng template là hướng phát triển.</div></div>
+
+<h3>11.3. SDN</h3>
+<div class="qa"><div class="q">Nếu SDN Controller chết thì chuyện gì xảy ra?</div><div class="a">Flow đã cài được giữ, luồng đang chạy không mất (video SDN: ngắt hẳn Controller, ping không gián đoạn). Nhưng máy trạm mới, ARP mới, DHCP mới không được xử lý vì table-miss gửi lên Controller. Controller lên lại thì 6 switch nối lại sau ≈ 15 s. Hướng khắc phục là Controller dự phòng nóng.</div></div>
+<div class="qa"><div class="q">Vì sao OVS đặt <code>fail_mode=secure</code>? <span class="new">[mới]</span></div><div class="a">Để khi mất Controller switch không tự học MAC như switch thường, tránh vòng lặp trên topology nhiều đường dư. Flow đã cài vẫn giữ nên luồng đang chạy không mất.</div></div>
+<div class="qa"><div class="q">OVS không chạy STP thì chống vòng lặp bằng cách nào?</div><div class="a">Controller biết toàn bộ đồ thị 13 link, tính cây bằng Dijkstra từ gốc Core-SW1, rồi cài flow DROP (ưu tiên 40000) cho các cạnh ngoài cây; flood chỉ đi trên cổng thuộc cây. Khi cắt link, cây được tính lại và chỉ switch bị ảnh hưởng nhận flow mới. Kết quả: khởi động lại switch tối đa 365 gói/s, so với 200.000 gói/s trước khi sửa.</div></div>
+<div class="qa"><div class="q">Controller phát hiện đứt link thế nào? Vì sao không dùng sự kiện port-down?</div><div class="a">Thăm dò chủ động: khung EtherType 0x88B5 giữa OVS mỗi 0,5 s, ARP tới SVI Core mỗi 1 s; mất quá 2 s (hoặc 3,5 s với Core) thì coi là chết. Port-down không đủ vì "đứt ngầm" (cáp hỏng giữa đường, giao diện vẫn up) không sinh sự kiện. Controller còn phân biệt mất kênh điều khiển với link chết: nhiều switch cùng im lặng hơn 1 s là sự cố kênh điều khiển.</div></div>
+<div class="qa"><div class="q">Kênh OpenFlow đi in-band qua chính các switch, vậy có bị "con gà quả trứng" không?</div><div class="a">Có, đó là phụ thuộc vòng đã gặp. Giải pháp: mỗi OVS có dịch vụ khởi động tự cài flow bootstrap VLAN 99 (cookie riêng) trước khi nối Controller, tắt in-band ẩn của OVS (từng gây bão broadcast). Trên Distribution, VLAN 99 dùng quy tắc tĩnh có hướng thay vì flood, nên không vòng và vẫn còn đường khi mất một link hoặc một Distribution.</div></div>
+<div class="qa"><div class="q">Vì sao RSTP trong phép đối chứng không tự phục hồi? Phép so sánh có công bằng không?</div><div class="a">RSTP vẫn tính lại cây, nhưng thông báo thay đổi topology chỉ được Rapid-PVST+ của Core xử lý ở VLAN 1, nên MAC ở VLAN 10–40 trên Core không bị xóa; nhóm đã kiểm bằng <code>show mac address-table</code>. Để công bằng, nhóm đo thêm biến thể xóa MAC mỗi 2 s (giả lập STP đồng nhất): RSTP phục hồi 4,2–5,9 s, vẫn chậm hơn SDN 1,5–2 s và còn gián đoạn thêm khi nối lại. Cùng topology, cùng đầu đo, cùng cách cắt.</div></div>
+<div class="qa"><div class="q">Thêm VLAN 3,8 ms nhưng máy trạm 40 s mới dùng được, khác nhau thế nào? <span class="new">[mới]</span></div><div class="a">3,8 ms là phần SDN từ lúc gọi API đến khi switch xác nhận; 5,3 s gồm cấu hình hai Core; khoảng 40 s là đến khi máy trạm ping được gateway, phần lớn là thời gian chờ ở Core và máy trạm chứ không phải SDN.</div></div>
+<div class="qa"><div class="q">Ryu chịu được bao nhiêu thiết bị, thắt cổ chai ở đâu? <span class="new">[mới]</span></div><div class="a">Giả lập 500 MAC mới mỗi giây thì Ryu dùng ≈ 19% CPU, 1000 MAC mới mỗi giây ≈ 41%, vẫn giữ đủ 6 switch. Thắt cổ chai là Packet-In lên Controller, không phải lưu lượng người dùng (tải dữ liệu không làm tăng Packet-In). Nhóm chưa đo vượt mức đó nên không khẳng định giới hạn tối đa.</div></div>
+
+<h3>11.4. SD-WAN</h3>
+<div class="qa"><div class="q">Một vEdge mới vào fabric theo trình tự nào?</div><div class="a">vEdge liên hệ vBond (10.9.0.12) qua DTLS, hai bên xác thực bằng chứng thư (Root CA của hệ thống) và whitelist chassis/serial; vBond cho biết địa chỉ vSmart, vManage; vEdge lập phiên với vManage (quản lý) và vSmart (OMP); vSmart phát TLOC, tuyến và khóa; vEdge dựng đường hầm IPsec tới các TLOC khác, BFD chạy trên từng đường hầm. Lỗi đã gặp: sai trường Organization trong chứng thư; chưa đăng ký serial trên vSmart thì lên vBond nhưng không có OMP.</div></div>
+<div class="qa"><div class="q">vSmart chết thì dữ liệu có mất không?</div><div class="a">Không: đã đo, tắt từng controller 0 gói mất (video: 92 s vắng vSmart, 0/301 gói mất). vEdge giữ tuyến và đường hầm đã học (OMP graceful restart). Nhưng khi mất controller thì không đổi được chính sách, không thêm được thiết bị, và mỗi controller cần ≈ 3 phút để kết nối lại.</div></div>
+<div class="qa"><div class="q">AAR khác gì định tuyến thường? Khác gì data policy?</div><div class="a">Định tuyến thường chỉ biết đường còn sống hay chết. AAR dùng số đo BFD (mất gói, trễ, jitter) để chọn đường hầm đạt SLA cho từng lớp ứng dụng, ví dụ thoại DSCP 46 cần SLA_REALTIME. Data policy thì cho phép/chặn/đếm gói (chặn Telnet vào Server Farm), không chọn đường theo chất lượng.</div></div>
+<div class="qa"><div class="q">Vì sao cần control policy PREFER-VE1?</div><div class="a">Tường lửa là thiết bị trạng thái: gói đi qua vEdge1 mà gói về vào qua vEdge2 sẽ không khớp phiên và bị hủy. PREFER-VE1 đặt preference 200 cho tuyến do vEdge1 khởi tạo, khớp với tuyến chính của tường lửa, nên chiều đi trùng chiều về. Cái giá: AAR không có đường thay thế giữa các chi nhánh.</div></div>
+<div class="qa"><div class="q">Chi nhánh mất MPLS thì điều gì xảy ra, từng bước?</div><div class="a">BFD trên đường hầm MPLS chết; beacon 10.1.255.1 không còn trả lời qua vEdge1; IP SLA 10 trên Brand-FW thất bại, track 1 down, tuyến 10.0.0.0/8 qua vEdge1 bị gỡ; tuyến dự phòng AD 2 qua vEdge2 (Internet) lên; lưu lượng đi overlay qua biz-internet. Đã đo 25 lần: 7,4–11,2 s. Trước khi có beacon: mất 100%, không tự phục hồi.</div></div>
+<div class="qa"><div class="q">Vì sao failover không nhanh hơn được? <span class="new">[mới]</span></div><div class="a">Giới hạn chính là BFD mặc định 1 giây một gói và chờ mất 7 gói. Nhóm đã thử timer ngắn hơn nhưng vEdge 1 vCPU bị rớt phiên nên chưa áp dụng; hướng phát triển là nâng vCPU rồi rút timer. Luồng đang chạy chậm hơn (18,6–38,1 s) vì tường lửa phải chuyển kết nối sang đường mới.</div></div>
+<div class="qa"><div class="q">Lưu lượng trên Internet có an toàn không? Chứng minh?</div><div class="a">Overlay mã hóa IPsec (ESP trong UDP 12346). Bắt gói 28/11: cổng LAN thấy nguyên văn chuỗi đánh dấu <code>campus</code>, còn 800 gói trên MPLS và Internet không gói nào chứa chuỗi. Khóa do vSmart phân phối nên không cần bắt tay IKE. Kênh điều khiển dùng DTLS, xác thực hai chiều bằng chứng thư.</div></div>
+<div class="qa"><div class="q">MOS 4,4 đo thế nào? <span class="new">[mới]</span></div><div class="a">Đây là ước lượng theo E-model rút gọn (ITU-T G.107) từ mất gói, trễ, jitter của luồng giả lập, không phải đo trên cuộc gọi thật; nhóm đã ghi rõ trong phần hạn chế.</div></div>
+
+<h3>11.5. QoS và ABR <span class="new">[mới]</span></h3>
+<div class="qa"><div class="q">QoS cụ thể làm thế nào, có số đo không?</div><div class="a">Trên vEdge1 Site 200, lưu lượng được phân lớp theo DSCP: thoại DSCP 46 vào hàng đợi ưu tiên LLQ, video DSCP 34 được 50% băng thông, còn lại vào hàng đợi thường; cổng MPLS shaping 1,5 Mbit/s. Không nghẽn: MOS 4,4. Nghẽn mà chưa bật QoS: thoại mất gần 22%, MOS 2,35. Bật QoS, nghẽn y như cũ: thoại và video không mất gói, MOS 4,36, phần bị bỏ dồn vào luồng thường.</div></div>
+<div class="qa"><div class="q">Vì sao shaping 1,5 Mbit/s?</div><div class="a">vEdge Cloud không giấy phép chỉ chuyển khoảng 2 Mbit/s. Shaping thấp hơn mức đó để nghẽn xảy ra tại hàng đợi của vEdge, nơi QoS có tác dụng, chứ không phải nghẽn ở chỗ khác không kiểm soát được.</div></div>
+<div class="qa"><div class="q">Vì sao thoại dùng LLQ mà không chia phần trăm như video?</div><div class="a">Thoại cần trễ và jitter thấp chứ không cần nhiều băng thông, nên được phục vụ trước mọi hàng đợi khác; LLQ vẫn bị giới hạn 20% để không chiếm hết đường truyền.</div></div>
+<div class="qa"><div class="q">QoS đã áp cho toàn mạng chưa?</div><div class="a">Chưa. QoS là chính sách cục bộ trên từng vEdge; nhóm áp tạm trên vEdge1 Site 200 cho phép thử rồi gỡ. Áp toàn mạng bằng template trên vManage nằm trong hướng phát triển.</div></div>
+<div class="qa"><div class="q">ABR với AAR khác nhau thế nào?</div><div class="a">AAR chọn đường thỏa SLA cho từng lớp ứng dụng. ABR là AAR có thêm <code>preferred-color</code>, tức ghim ứng dụng vào một đường ưa thích (thoại → mpls, web → biz-internet), chỉ rời đường đó khi nó đứt hoặc vi phạm SLA.</div></div>
+<div class="qa"><div class="q">Vì sao trong video AAR chuyển trong vài chục giây, còn slide ghi 5,5–7 phút?</div><div class="a">Mặc định vEdge tính SLA theo chu kỳ 120 s nên đo đúng cấu hình gốc mất 5,5–7 phút. Khi quay demo, nhóm tạm rút chu kỳ trên vEdge1 Site 100 xuống 10 s để thấy được trong video, rồi trả lại cấu hình gốc ngay sau đó.</div></div>
+
+<h3>11.6. Vận hành và tường lửa <span class="new">[mới]</span></h3>
+<div class="qa"><div class="q">AI trong NetOps Bot làm gì, có rủi ro không?</div><div class="a">Mô hình ngôn ngữ chỉ chọn công cụ và diễn giải kết quả. Bộ lọc chỉ cho lệnh show, ping, traceroute; mật khẩu không gửi tới mô hình; thay đổi cấu hình phải có người bấm duyệt và tự hoàn tác nếu trạng thái xấu đi.</div></div>
+<div class="qa"><div class="q">Vì sao tắt hẳn ASA Active mất tới 21 giây?</div><div class="a">Chủ yếu là thời gian dựng lại láng giềng OSPF trên đơn vị mới. Hướng cải tiến là OSPF graceful restart.</div></div>
+<div class="qa"><div class="q">Cảnh báo email của vManage hiện còn hoạt động không?</div><div class="a">Kiểm tra trước buổi bảo vệ. Nếu đã sửa: "Dạ, có ạ". Nếu chưa: "Dạ, phép đo cảnh báo thực hiện lúc hệ thống ổn định; hiện trang Alarms đang lỗi, nhóm em đã khoanh vùng nguyên nhân và vẫn theo dõi được qua trang Events và bot Telegram."</div></div>
+
+<h3>11.7. Đánh giá và phương pháp</h3>
+<div class="qa"><div class="q">Lab ảo thì số liệu có ý nghĩa gì với thực tế?</div><div class="a">Thông lượng chỉ dùng để so sánh tương đối (WAN ≈ 2 Mbit/s, ASAv không license). Thời gian phục hồi đo bằng "đứt ngầm" là trường hợp xấu; trên phần cứng thật cổng báo down ngay nên phát hiện nhanh hơn. Điều lab chứng minh được là thiết kế đúng và cơ chế hoạt động, không phải năng lực thiết bị.</div></div>
+<div class="qa"><div class="q">SD-WAN thường được nói là rẻ hơn, sao thiết kế của nhóm lại đắt hơn?</div><div class="a">Nhóm giữ cả MPLS và Internet ở mọi site để ưu tiên khả dụng, nên đắt hơn chỉ MPLS 12,5 triệu/tháng. Lợi ích kinh tế xuất hiện khi thay hẳn MPLS bằng hai đường Internet (phương án C, 25 triệu/tháng), rẻ hơn khi kênh thuê riêng &gt; 5 triệu/tháng mỗi site. Thiết kế hỗ trợ sẵn phương án C vì AAR chọn đường theo chất lượng.</div></div>
+<div class="qa"><div class="q">Làm sao biết kết quả không bị "chọn đẹp"?</div><div class="a">Mọi kết luận dựa trên output lệnh, bộ đếm, bắt gói; phép đo tự động bằng script chạy lại được; cắt thật chứ không chỉ mô phỏng; báo cáo khoảng min–max. Báo cáo cũng ghi cả kết quả bất lợi: 4 kịch bản (T10, T12, T22, T29) chỉ đạt sau khi sửa lỗi phát hiện khi đo; luồng đang chạy khôi phục chậm 19–38 s; video giữ nguyên cả các số chậm hơn báo cáo.</div></div>
+<div class="qa"><div class="q">Vấn đề khó nhất nhóm gặp là gì?</div><div class="a">Chọn một câu chuyện có hiện tượng → nguyên nhân gốc → cách sửa. Gợi ý: "Chỉ một color lên được controller" — tuyến 10.9.0.0/24 chỉ có qua MPLS nên longest-prefix match kéo mọi phiên điều khiển về MPLS; sửa bằng khai /24 qua cả hai transport. Hoặc "Router Internet mất Internet sau khi bật NAT" — vEdge quảng bá ngược default, eBGP (AD 20) thắng DHCP (AD 254); sửa bằng prefix-list <code>NO_DEFAULT_IN</code>. Phía SDN: bão ARP 200.000 gói/s do in-band ẩn của OVS; RSTP Dispute làm 6 OVS mất Controller 10 s.</div></div>
+<div class="qa"><div class="q">Nếu làm lại, nhóm sẽ làm khác gì?</div><div class="a">Thiết kế controller dự phòng ngay từ đầu; cấp 2 vCPU cho mọi vEdge (1 vCPU làm trễ ≈ 17 ms mỗi chặng); dùng template vManage thay CLI trên vSmart; bật QoS trên mọi vEdge.</div></div>
+<div class="qa"><div class="q">Mỗi thành viên phụ trách phần nào? <span class="new">[mới]</span></div><div class="a">Theo cách chia thuyết trình: Nhân trình bày mở đầu, Campus chính và SDN (ứng dụng Ryu, Console, phép đo SDN); Hào trình bày SD-WAN (controller, vEdge, chính sách, failover chi nhánh, QoS) và phần đánh giá, kết luận. <b>Hai bạn cần thống nhất câu trả lời đúng với việc thật mỗi người đã làm và khớp bảng phân công trong báo cáo.</b></div></div>
+
+<!-- ============================================================ -->
+<h2>12. Thuyết trình, demo và checklist</h2>
+<p>Lời thoại đầy đủ từng slide nằm trong <code>baocao/slide_final/KichBan_ThuyetTrinh_Canva.docx</code> (Canva "Final_DACNTT_SLIDE", 49 slide).
+Thời lượng ≈ 17 phút: lời nói ≈ 13,5 phút + chuyển slide ≈ 1,5 phút + 2 video demo ≈ 2,5 phút; nếu bị giới hạn 15 phút thì bỏ video.
+<span class="new">[mới]</span></p>
+<table>
+<caption>Bảng 14. Chia người thuyết trình <span class="new">[mới]</span></caption>
+<tr><th style="width:14%">Người</th><th style="width:36%">Nội dung</th><th style="width:28%">Slide</th><th>Thời gian</th></tr>
+<tr><td>Nhân</td><td>Mở đầu, lý thuyết Campus/SDN, mô hình tổng thể, Campus chính, thiết kế và kết quả SDN</td><td>1–8, 10–14, 18–19, 22–30</td><td>≈ 6 phút 50 giây</td></tr>
+<tr><td>Hào</td><td>Lý thuyết SD-WAN, chi nhánh, định tuyến, thiết kế và kết quả SD-WAN, dịch vụ, bot, đánh giá, kết luận</td><td>9, 15–17, 20–21, 31–49</td><td>≈ 6 phút 35 giây</td></tr>
+</table>
+<p>Có 7 lần chuyển lượt (trước slide 9, 10, 15, 18, 20, 22, 31), câu nối ghi sẵn trong kịch bản. Mỗi bạn vẫn phải trả lời được câu hỏi
+phần của bạn kia.</p>
+
+<table>
+<caption>Bảng 15. Video demo (thư mục <code>baocao/video-demo/</code>)</caption>
+<tr><th style="width:33%">Video</th><th style="width:10%">Dài</th><th style="width:30%">Đoạn nên phát / cho thấy</th><th>Dùng khi</th></tr>
+<tr><td>Demo_SDN_Site100_15-12-2026_thuyet-minh.mp4</td><td>17:24</td><td>02:16–03:10: cắt liên kết, phát hiện 2 s, hội tụ 8 ms</td><td>Khuyến nghị – Nhân, sau slide 28</td></tr>
+<tr><td>demo_abr_sdwan.mp4</td><td>1:29</td><td>ABR 3 bước: theo ứng dụng, dự phòng, theo chất lượng</td><td>Khuyến nghị – Hào, sau slide 34</td></tr>
+<tr><td>Demo_SDN_Site100_15-12-2026_thuyet-minh.mp4</td><td>17:24</td><td>06:28–06:54 thêm VLAN 2,7 ms; 08:58–09:42 chính sách; 14:49–15:24 ngắt Controller không mất ping</td><td>Khi hội đồng muốn xem thêm</td></tr>
+<tr><td>Demo_SDWAN_16-12-2026_thuyet-minh.mp4</td><td>17:48</td><td>06:36–07:48 bộ đếm chính sách; 08:57–09:47 rút MPLS 8,7 s; 10:31–11:26 mất vSmart 0 gói; 15:00–16:47 QoS</td><td>Khi hội đồng muốn xem thêm</td></tr>
+<tr><td>aar/demo_aar_sdwan.mp4</td><td>1:22</td><td>Thoại đổi nhãn mpls ↔ biz-internet khi đường suy giảm</td><td>Dự phòng</td></tr>
+<tr><td>aar/demo_qos_sdwan_v2.mp4</td><td>1:26</td><td>WAN nghẽn, bật LLQ: MOS 2,46 → 4,37</td><td>Dự phòng</td></tr>
+</table>
+<p>Ba video lớn (trên 100 MB) chỉ lưu trên máy, không có trong Git: phải chép vào máy trình chiếu và USB dự phòng.</p>
+
+<p><b>Demo trực tiếp nếu lab chạy:</b></p>
+<ol>
+<li>Campus SDN Console → Topology: cắt D1-C1 (S1), chỉ cây đổi và ping phục hồi ≈ 3 s; nối lại không mất gói.</li>
+<li>Console → VLAN: thêm một VLAN bằng một lệnh API, chỉ đoạn cấu hình IOS sinh sẵn cho Core.</li>
+<li>vManage → Dashboard: 10 vEdge, BFD up, 112 đường hầm; Real Time của một vEdge.</li>
+<li>Từ máy chi nhánh: mở <code>https://www.campus.internal/whoami</code>, ping liên site.</li>
+<li>Telegram: <code>/health</code> trên NetOps Bot.</li>
+</ol>
+<p><b>Nếu video lỗi:</b> chuyển ngay sang ảnh chụp trên slide, không dừng lại sửa trước hội đồng. <b>Nếu hội đồng muốn xem lab mà lab chưa bật:</b>
+"Dạ, lab cần vài chục phút để controller và đường hầm lên đủ, nhóm em xin mời thầy cô xem đoạn quay thật này."</p>
+
+<p><b>Checklist trước buổi bảo vệ:</b></p>
+<ul class="check">
+<li>Bật lab trước ít nhất 30 phút (vManage và Windows khởi động chậm); kiểm 10/10 vEdge có control + BFD.</li>
+<li>Kiểm Console: 6/6 switch, 13/13 link.</li>
+<li>Kiểm trang Alarms của vManage; nếu vẫn lỗi thì chỉ dùng trang Events khi demo. <span class="new">[mới]</span></li>
+<li>Chép 3 video lớn vào máy trình chiếu và USB; tua sẵn tới mốc 02:16 của video SDN. <span class="new">[mới]</span></li>
+<li>Mở sẵn các tab: Console, vManage, slide, video, báo cáo PDF.</li>
+<li>Kiểm tra video phát được trên máy trình chiếu (có tiếng/không).</li>
+<li>Tập nói toàn bài có bấm giờ ít nhất 2 lần, tập cả 7 lần chuyển lượt.</li>
+<li>Thuộc bảng "Số liệu cần thuộc lòng", bảng "Số liệu lệch" và vẽ lại được sơ đồ kiến trúc trên bảng.</li>
+<li>Hai bạn hỏi chéo nhau toàn bộ mục "Câu hỏi hội đồng hay hỏi"; thống nhất câu trả lời về phân công.</li>
+<li>Mang bản in báo cáo và poster.</li>
+</ul>
+<div class="note"><b>Mẹo trả lời:</b> trả lời bằng con số đã đo; không biết thì nói thẳng phần nào chưa đo và hướng sẽ làm; bị hỏi về hạn chế thì
+nêu hạn chế + cách khắc phục, không biện hộ. Câu hỏi thuộc phần SDN để Nhân trả lời trước, SD-WAN để Hào trả lời trước, người kia bổ sung.</div>
+
+<!-- ============================================================ -->
+<h2>13. Thuật ngữ viết tắt <span class="new">[mới]</span></h2>
+<table>
+<tr><th style="width:15%">Viết tắt</th><th style="width:38%">Tiếng Anh</th><th>Nghĩa trong đồ án</th></tr>
+<tr><td>AAR</td><td>App-Aware Routing</td><td>Chọn đường hầm theo SLA cho từng lớp ứng dụng</td></tr>
+<tr><td>ABR</td><td>Application-Based Routing</td><td>AAR có đường ưa thích (preferred-color) cho từng ứng dụng</td></tr>
+<tr><td>BFD</td><td>Bidirectional Forwarding Detection</td><td>Đo chất lượng, phát hiện đường hầm chết</td></tr>
+<tr><td>DIA</td><td>Direct Internet Access</td><td>Ra Internet ngay tại chi nhánh</td></tr>
+<tr><td>DSCP</td><td>Differentiated Services Code Point</td><td>Nhãn ưu tiên trong IP header (46 = thoại, 34 = video)</td></tr>
+<tr><td>DTLS</td><td>Datagram TLS</td><td>Kênh điều khiển mã hóa giữa vEdge và controller</td></tr>
+<tr><td>HA</td><td>High Availability</td><td>Cặp tường lửa Active/Standby</td></tr>
+<tr><td>LLQ</td><td>Low Latency Queuing</td><td>Hàng đợi ưu tiên tuyệt đối cho thoại</td></tr>
+<tr><td>MOS</td><td>Mean Opinion Score</td><td>Điểm chất lượng thoại 1–5, ước lượng theo E-model</td></tr>
+<tr><td>OMP</td><td>Overlay Management Protocol</td><td>Giao thức phân phối tuyến, TLOC, khóa giữa vSmart và vEdge</td></tr>
+<tr><td>OVS</td><td>Open vSwitch</td><td>Switch mềm do Ryu điều khiển</td></tr>
+<tr><td>PKI</td><td>Public Key Infrastructure</td><td>Root CA riêng ký chứng thư cho từng Edge</td></tr>
+<tr><td>SLA</td><td>Service Level Agreement</td><td>Ngưỡng mất gói, trễ, jitter cho lớp ứng dụng</td></tr>
+<tr><td>TLOC</td><td>Transport Locator</td><td>Điểm cuối đường hầm: System-IP + color + encapsulation</td></tr>
+<tr><td>VRRP</td><td>Virtual Router Redundancy Protocol</td><td>Gateway ảo dự phòng giữa hai Core</td></tr>
+</table>
+
+</body>
+</html>
