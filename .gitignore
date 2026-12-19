@@ -32,3 +32,8 @@ __pycache__/
 
 # Bản sao base image EVE (lớn, có bản quyền) — không commit
 images/
+
+# Video demo co thuyet minh (>100 MB, vuot gioi han GitHub) - chi luu tren may
+baocao/video-demo/Demo_SDN_Site100_15-12-2026_thuyet-minh.mp4
+baocao/video-demo/Demo_SDWAN_16-12-2026.mp4
+baocao/video-demo/Demo_SDWAN_16-12-2026_thuyet-minh.mp4
