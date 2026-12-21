@@ -290,7 +290,7 @@
                     \item \textbf{Hybrid SDN:} SDN cho Distribution/Access; Core và tường lửa giữ cơ chế truyền thống.
                     \item Triển khai \textbf{từ dưới lên}: underlay $\rightarrow$ controller $\rightarrow$ hạ tầng $\rightarrow$ dịch vụ $\rightarrow$ chính sách.
                     \item Kiểm thử, chẩn đoán \textbf{theo lớp}; kết luận dựa trên \texttt{show}, thống kê, bắt gói.
-                    \item Cấu hình mọi thiết bị quản lý bằng Git; phép đo tự động hóa bằng script.
+                    \item Cấu hình mọi thiết bị và tự động hóa bằng script.
                     \item Ngoài phạm vi: mạng không dây, 802.1X.
                 \end{itemize}
             \end{card}
@@ -870,7 +870,7 @@
             \begin{card}{Nguyên tắc}
                 \scriptsize
                 \begin{itemize}\compactlist
-                    \item Thiết kế, topology và cấu hình \textbf{thống nhất}, quản lý bằng Git.
+                    \item Thiết kế, topology và cấu hình \textbf{thống nhất}; sao lưu và đối chiếu cấu hình đang chạy để phát hiện sai lệch.
                     \item \textbf{Từ dưới lên:} underlay trước overlay, kết nối trước chính sách.
                     \item \textbf{Chẩn đoán theo lớp}, dừng ở lớp đầu tiên sai, có bằng chứng.
                     \item Phép đo lặp lại bằng \textbf{script}; cắt liên kết \textbf{thật} trên máy chủ.

@@ -4,7 +4,7 @@ Chương này trình bày việc hiện thực thiết kế ở Chương~\ref{se
 
 \subsection{Môi trường và phương pháp triển khai}
 
-Hệ thống chạy trong một lab EVE-NG gồm 74 node và 107 phân đoạn mạng (Bảng~\ref{tab:nen_tang_trien_khai_ch4}). Việc triển khai tuân theo các nguyên tắc: địa chỉ, VLAN, Site-ID và ánh xạ cổng thống nhất giữa thiết kế, topology và cấu hình, mỗi thiết bị có tệp cấu hình nguồn quản lý bằng Git; triển khai từ dưới lên (underlay trước overlay, hạ tầng trước dịch vụ, kết nối trước chính sách); chẩn đoán theo lớp và dừng ở lớp đầu tiên sai; các phép đo lặp lại được tự động hóa bằng script; không đưa tài khoản, mật khẩu, khóa riêng vào báo cáo.
+Hệ thống chạy trong một lab EVE-NG gồm 74 node và 107 phân đoạn mạng (Bảng~\ref{tab:nen_tang_trien_khai_ch4}). Việc triển khai tuân theo các nguyên tắc: địa chỉ, VLAN, Site-ID và ánh xạ cổng thống nhất giữa thiết kế, topology và cấu hình, mỗi thiết bị có tệp cấu hình nguồn làm chuẩn, cấu hình đang chạy được sao lưu và đối chiếu với tệp này để phát hiện sai lệch; triển khai từ dưới lên (underlay trước overlay, hạ tầng trước dịch vụ, kết nối trước chính sách); chẩn đoán theo lớp và dừng ở lớp đầu tiên sai; các phép đo lặp lại được tự động hóa bằng script; không đưa tài khoản, mật khẩu, khóa riêng vào báo cáo.
 
 \begin{table}[!htbp]
     \centering
