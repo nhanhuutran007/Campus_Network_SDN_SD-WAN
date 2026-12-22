@@ -18,8 +18,8 @@ EMU = 12700  # per pt
 
 # ---------- images ----------
 IMG = {
-    "topo": os.path.join(REPO, "baocao/slide_final/image/topo_logic_site.png"),
-    "s100": os.path.join(REPO, "baocao/slide_final/image/topo_site100.png"),
+    "topo": os.path.join(REPO, "baocao/poster/image/topo_logic_site.png"),
+    "s100": os.path.join(REPO, "baocao/poster/image/topo_site100.png"),
     "fail": os.path.join(REPO, "baocao/cuoi-ky/image/bd-failover-4site-don-gian.png"),
 }
 media = {}

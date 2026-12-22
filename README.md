@@ -230,7 +230,8 @@ Bảng đầy đủ nằm trong [`campus_network_sdn_sdwan.md`](campus_network_s
     ├── cuoi-ky/                      # Báo cáo đồ án cuối kỳ (LaTeX)
     ├── giua-ky/                      # Báo cáo giữa kỳ (LaTeX)
     ├── baocao-tuan/                  # Báo cáo tiến độ tuần (LaTeX + PDF)
-    └── slide_final/                  # Slide bảo vệ cuối kỳ + kịch bản thuyết trình
+    ├── video-demo/                   # Video demo, clip cắt sẵn theo kịch bản
+    └── KichBan_ThuyetTrinh_Canva.docx  # Kịch bản thuyết trình (slide nằm trên Canva)
 ```
 
 ---
